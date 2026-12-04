@@ -183,6 +183,29 @@ function ruleParenWidth(line, no, push) {
   }
 }
 
+// R8 預告式導覽語:先宣告「接下來要講什麼」再講(作者點名「太 AI」:先放結果、先講清楚一件事、規則很單純：)。
+// 只抓這幾個固定句型,寧可漏不要吵;只建議,不改字。
+const SIGNPOSTS = [
+  /先(?:放|給|看|講|說)(?:一下)?(?:結果|結論|成果)/,        // 先放結果
+  /先(?:講|說|交代|提)(?:清楚|一下)?(?:[一二兩三四五]件事)?[:：]/, // 先講清楚：/先講一件事：
+  /(?:講|說|交代|提)(?:清楚|一下)?[一二兩三四五]件事/,         // 先講清楚一件事
+  /[一二兩三]件事[、，,]/,                                     // 一件事、兩件事
+  /(?:很單純|很簡單|並不複雜|其實不難)[:：]/,                   // 規則很單純：
+];
+function ruleSignpost(line, no, push) {
+  for (const re of SIGNPOSTS) {
+    const m = re.exec(line);
+    if (m) {
+      push({
+        rule: 'signpost', line: no, column: m.index + 1, snippet: clip(line.slice(m.index)),
+        message: `「${m[0]}」是預告式導覽語(先宣告要講什麼再講),讀起來像 AI 的教學文。`,
+        suggestion: '直接講內容本身,把預告那句拿掉。',
+      });
+      return;
+    }
+  }
+}
+
 // R6 段落過長:整段中文字太多或句數太多 → 提醒切開留喘息空間(只建議,不替你切)。
 function ruleLongParagraph(block, push) {
   const cjk = (block.text.match(/[一-鿿]/g) || []).length;
@@ -247,6 +270,7 @@ export function lintStyle(md, opts = {}) {
 
   lines.forEach((l, idx) => {
     ruleColonParallel(l.text, l.no, push);
+    ruleSignpost(l.text, l.no, push);
     const isTail = idx >= tailFrom;
     for (const { s, offset } of sentences(l.text)) {
       ruleTripleParallel(s, l.no, offset, push);
@@ -267,6 +291,7 @@ export const RULE_LABELS = {
   'colon-parallel': '冒號對仗列舉',
   'triple-parallel': '三段式排比',
   grandiose: '浮誇/口號',
+  signpost: '預告式導覽語',
   'repeated-buzzword': '流行詞反覆',
   'absolute-tone': '絕對口吻',
   'long-paragraph': '段落過長',
