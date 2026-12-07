@@ -90,7 +90,7 @@ $$
 
 <figure>
   <img src="/bloger/images/rune-factorization/distribution-json.png" alt="194 萬組合跑完的分布數據，JSON 格式">
-  <figcaption>totalCombinations 1,942,800；唯一破口最多（728,640），高命定只有 91,440（4.7%）；估計全部預先生成 JSON 是 1.9 GB。</figcaption>
+  <figcaption>totalCombinations 1,942,800；唯一破口最多（728,640），高命定只有 91,440（4.7%）；圖裡估計全部預先生成 JSON 是 1.9 GB，後來實際跑完是 5.60 GB。</figcaption>
 </figure>
 
 意外的是唯一破口（3 正 1 逆）居然是五種焦點裡**數量最多**的，高命定反而只佔 4.7%——大環境完全主導的局面其實是少數。
