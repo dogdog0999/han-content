@@ -1,12 +1,13 @@
 ---
 title: 沉浸式占卜
 date: 2026-12-04
-category: 觀察實驗
+category: 盧恩符石
 tags: [互動設計, 符石 , 沉浸式 , AI , side project]
 wordCount: 92
 readingTime: 1
 excerpt: 沉浸式占卜。先放一段錄影，看看實際的樣子。
 badge: 互動
+cover: /bloger/images/rune-cover.webp
 ---
 
 之前做了一個符石占卜的頁面，這次想試試把「沉浸式」。

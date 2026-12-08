@@ -1,12 +1,13 @@
 ---
 title: 把開場動畫寫成一張時間表
 date: 2026-12-08
-category: 經驗學習
+category: 盧恩符石
 tags: [GSAP, Timeline, 動畫, 時間軸, 分鏡, side project]
 wordCount: 500
 readingTime: 2
 excerpt: 占卜網站的開場動畫約 26 秒，我把它寫成一份「第幾毫秒、誰切到什麼狀態」的資料，文件也從同一份資料產生。
 badge: 時間軸
+cover: /bloger/images/rune-cover.webp
 ---
 
 占卜網站的開場動畫大約 26 秒，銀河、奇點、星光隧道、旁白、音樂輪流上場。如果時間點寫成一串 `setTimeout`，要回答「第 12 秒畫面上有什麼」，只能把每個元件翻一遍。
