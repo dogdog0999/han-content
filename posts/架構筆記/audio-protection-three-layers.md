@@ -4,12 +4,12 @@ date: 2026-12-09
 category: 架構筆記
 tags: [Cloudflare Workers, MSE, Cache Storage, 簽名 URL, 前端]
 wordCount: 1500
-readingTime: 5
+readingTime: 6
 excerpt: 不讓人直接右鍵存檔背景音樂。
 badge: MSE
 ---
 
-我做的占卜網站有一段背景音樂，原本就是一個普通的 mp3，放在 `assets/audio/` 底下。打開 F12 的 Network 面板，對著它按右鍵就能存下來。
+我做的「盧恩符石」占卜網站有一段背景音樂，原本就是一個普通的 mp3，放在 `assets/audio/` 底下。打開 F12 的 Network 面板，對著它按右鍵就能存下來。
 
 我想讓這件事難一點。
 
