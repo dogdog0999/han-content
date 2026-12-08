@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a9a8f"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b98a3e"/></marker>
+  </defs>
+  <rect width="900" height="720" rx="18" fill="#faf9f3"/>
+
+  <!-- GitHub Actions -->
+  <text x="30" y="52" font-size="17" font-weight="700" fill="#2b3a30">GitHub Actions</text>
+  <text x="30" y="75" font-size="13" fill="#6b7a70">push 到 main 後，</text>
+  <text x="30" y="93" font-size="13" fill="#6b7a70">兩條 workflow 各自部署</text>
+  <rect x="300" y="24" width="530" height="74" rx="12" fill="#ffffff" stroke="#d9d6c3"/>
+  <rect x="316" y="36" width="190" height="50" rx="8" fill="#f1f0e6" stroke="#8a9a8f"/>
+  <text x="411" y="56" font-size="14.5" font-weight="700" fill="#2b3a30" text-anchor="middle">前端 workflow</text>
+  <text x="411" y="75" font-size="12" fill="#6b7a70" text-anchor="middle">test → build → deploy</text>
+  <rect x="596" y="36" width="218" height="50" rx="8" fill="#f1f0e6" stroke="#8a9a8f"/>
+  <text x="705" y="56" font-size="14.5" font-weight="700" fill="#2b3a30" text-anchor="middle">Worker workflow</text>
+  <text x="705" y="75" font-size="12" fill="#6b7a70" text-anchor="middle">workers/** 有改動才跑</text>
+  <line x1="411" y1="98" x2="411" y2="148" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <line x1="705" y1="98" x2="705" y2="148" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="421" y="130" font-size="12" fill="#8a9a8f">wrangler pages deploy</text>
+  <text x="715" y="130" font-size="12" fill="#8a9a8f">wrangler deploy</text>
+
+  <!-- 瀏覽器 -->
+  <rect x="30" y="150" width="220" height="370" rx="14" fill="#ffffff" stroke="#c9c6b0"/>
+  <text x="140" y="177" font-size="14" font-weight="700" fill="#6b7a70" text-anchor="middle">瀏覽器(使用者裝置)</text>
+  <rect x="46" y="195" width="188" height="96" rx="10" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.6"/>
+  <text x="140" y="224" font-size="17" font-weight="700" fill="#2b3a30" text-anchor="middle">前端 JS</text>
+  <text x="140" y="248" font-size="13" fill="#6b7a70" text-anchor="middle">SoundManager</text>
+  <text x="140" y="268" font-size="13" fill="#6b7a70" text-anchor="middle">AmbientMusicMSE</text>
+  <rect x="46" y="410" width="188" height="88" rx="10" fill="#fbf3e0" stroke="#b98a3e" stroke-width="2"/>
+  <text x="140" y="445" font-size="17" font-weight="700" fill="#4a3a14" text-anchor="middle">Cache Storage</text>
+  <text x="140" y="469" font-size="13" fill="#7a6a3a" text-anchor="middle">rune-audio-v1</text>
+  <line x1="140" y1="293" x2="140" y2="408" stroke="#8a9a8f" stroke-width="1.8" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <text x="152" y="343" font-size="13" fill="#6b7a70">先查快取</text>
+  <text x="152" y="363" font-size="13" fill="#6b7a70">命中免出門</text>
+
+  <!-- Pages -->
+  <rect x="300" y="150" width="220" height="150" rx="14" fill="#ffffff" stroke="#c9c6b0"/>
+  <text x="410" y="177" font-size="14" font-weight="700" fill="#6b7a70" text-anchor="middle">Cloudflare Pages</text>
+  <rect x="316" y="195" width="188" height="88" rx="10" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.6"/>
+  <text x="410" y="222" font-size="17" font-weight="700" fill="#2b3a30" text-anchor="middle">靜態資源</text>
+  <text x="410" y="246" font-size="13" fill="#6b7a70" text-anchor="middle">HTML · CSS · JS</text>
+  <text x="410" y="266" font-size="13" fill="#6b7a70" text-anchor="middle">公開的 mp3 備援檔</text>
+  <line x1="234" y1="240" x2="314" y2="240" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="274" y="230" font-size="13" fill="#6b7a70" text-anchor="middle">載入網頁</text>
+
+  <!-- Worker -->
+  <rect x="570" y="150" width="260" height="420" rx="14" fill="#ffffff" stroke="#c9c6b0"/>
+  <text x="700" y="177" font-size="14" font-weight="700" fill="#6b7a70" text-anchor="middle">Cloudflare Worker · rune-ai</text>
+  <rect x="590" y="195" width="220" height="70" rx="10" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.6"/>
+  <text x="700" y="225" font-size="16" font-weight="700" fill="#2b3a30" text-anchor="middle">設定與限流</text>
+  <text x="700" y="247" font-size="13" fill="#6b7a70" text-anchor="middle">KV · Rate Limiter · Secrets</text>
+  <rect x="590" y="330" width="220" height="116" rx="10" fill="#3f6b4f" stroke="#2f5239" stroke-width="2"/>
+  <text x="700" y="360" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">API 與音訊路由</text>
+  <text x="700" y="384" font-size="13" fill="#dfeadf" text-anchor="middle">/api/audio-token</text>
+  <text x="700" y="403" font-size="13" fill="#dfeadf" text-anchor="middle">/private-audio/*</text>
+  <text x="700" y="422" font-size="13" fill="#dfeadf" text-anchor="middle">/api/interpret · /admin</text>
+  <rect x="590" y="486" width="220" height="70" rx="10" fill="#fbf3e0" stroke="#b98a3e" stroke-width="2"/>
+  <text x="700" y="516" font-size="16" font-weight="700" fill="#4a3a14" text-anchor="middle">受保護的音檔</text>
+  <text x="700" y="538" font-size="13" fill="#7a6a3a" text-anchor="middle">ASSETS binding</text>
+  <line x1="700" y1="330" x2="700" y2="267" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <line x1="700" y1="447" x2="700" y2="484" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+
+  <!-- 外部 LLM -->
+  <rect x="590" y="610" width="220" height="90" rx="12" fill="#ffffff" stroke="#9aa79e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="700" y="640" font-size="16" font-weight="700" fill="#4a5a50" text-anchor="middle">外部 LLM API</text>
+  <text x="700" y="663" font-size="13" fill="#6b7a70" text-anchor="middle">NVIDIA(主要)</text>
+  <text x="700" y="682" font-size="13" fill="#6b7a70" text-anchor="middle">Anthropic(備援)</text>
+  <path d="M810 410 H856 V655 H812" fill="none" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="864" y="532" font-size="13" fill="#6b7a70" text-anchor="start">AI</text>
+  <text x="864" y="550" font-size="13" fill="#6b7a70" text-anchor="start">解讀</text>
+
+  <!-- 要 token / 抓音檔(重點線) -->
+  <path d="M234 268 H276 V388 H588" fill="none" stroke="#b98a3e" stroke-width="2.6" stroke-dasharray="8 5" marker-end="url(#ad)"/>
+  <text x="432" y="346" font-size="15" font-weight="700" fill="#4a3a14" text-anchor="middle">要 token、抓音檔</text>
+  <text x="432" y="368" font-size="13" fill="#7a6a3a" text-anchor="middle">只有快取沒命中才走</text>
+</svg>
