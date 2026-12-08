@@ -4,7 +4,7 @@ date: 2026-12-09
 category: 架構筆記
 tags: [Cloudflare Workers, MSE, Cache Storage, 簽名 URL, 前端]
 wordCount: 1500
-readingTime: 6
+readingTime: 5
 excerpt: 不讓人直接右鍵存檔背景音樂。
 badge: MSE
 ---
@@ -30,7 +30,7 @@ badge: MSE
 | 改成單一串流 | 2 次 |
 | 再加瀏覽器快取（同一個瀏覽器重播） | 0 次 |
 
-在正式站清掉快取重新整理，剛好 2 次請求，token 58ms、音檔 59ms；快取命中時是 0 次，音樂照樣從 `blob:` 網址播出來。Dashboard 的 24 小時窗口是 587 次 Worker 執行，只用掉免費額度 10 萬次的 0.6%。
+在正式站清掉快取重新整理，剛好 2 次請求，token 58ms、音檔 59ms；快取命中時是 0 次，音樂照樣從 `blob:` 網址播出來。
 
 ## 第一層：簽名網址 + MSE
 
