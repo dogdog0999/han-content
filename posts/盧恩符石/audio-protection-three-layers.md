@@ -1,7 +1,7 @@
 ---
 title: 背景音樂不讓人隨手存檔 — 簽名網址、串流、快取三層怎麼疊 
 date: 2026-12-09
-category: 架構筆記
+category: 盧恩符石
 tags: [Cloudflare Workers, MSE, Cache Storage, 簽名 URL, 前端]
 wordCount: 1500
 readingTime: 6
@@ -18,7 +18,7 @@ badge: MSE
 後來疊了三層技術，真正有保護作用的只有第一層，後兩層都是在替它省資源。
 
 <figure>
-<img src="/bloger/images/audio-protection-three-layers/audio-protection-deployment.svg" alt="部署架構圖：瀏覽器、Cloudflare Pages、Cloudflare Worker、外部 LLM API 與 GitHub Actions，一條金色虛線從瀏覽器指向 Worker，標示只有快取沒命中才會走" />
+<img src="/bloger/images/盧恩符石/audio-protection-three-layers/audio-protection-deployment.svg" alt="部署架構圖：瀏覽器、Cloudflare Pages、Cloudflare Worker、外部 LLM API 與 GitHub Actions，一條金色虛線從瀏覽器指向 Worker，標示只有快取沒命中才會走" />
 <figcaption>金色虛線只有在瀏覽器快取沒命中時才會走，命中的話一次都不用敲 Worker。</figcaption>
 </figure>
 
@@ -39,7 +39,7 @@ Worker 會發一個 token，內容是 `<檔名>.<過期時間>` 再用 HMAC-SHA2
 前端也不是 `<audio src="….mp3">`。我改用 MediaSource Extensions（MSE）：平常 audio 標籤會自己去抓檔案，MSE 則是由 JS 自己抓資料、一塊塊餵給播放器。Network 面板最後看到的是 `blob:` 網址，沒有一個固定的 mp3 網址可以右鍵存。
 
 <figure>
-<img src="/bloger/images/audio-protection-three-layers/audio-protection-devtools-blob.png" alt="Chrome DevTools 的 Network 面板，篩選 Media 後只剩兩筆 blob:https://rune-ai.corewise.me/ 開頭的請求，右側 Headers 顯示 Request URL 是 blob 網址、狀態 206 Partial Content、Content-Type 為 audio/mpeg" />
+<img src="/bloger/images/盧恩符石/audio-protection-three-layers/audio-protection-devtools-blob.png" alt="Chrome DevTools 的 Network 面板，篩選 Media 後只剩兩筆 blob:https://rune-ai.corewise.me/ 開頭的請求，右側 Headers 顯示 Request URL 是 blob 網址、狀態 206 Partial Content、Content-Type 為 audio/mpeg" />
 <figcaption>實際打開 Network 面板、篩到 Media，看到的只有 `blob:` 開頭的網址，沒有一個能直接右鍵存檔的 mp3 連結。</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ Workers 免費方案有兩個上限：**每天 10 萬次請求，每個請求 10
 存檔是在播放的同時、背景做的，不會拖慢第一次播放。存失敗、或瀏覽器不支援，就當作沒存過，照原本的流程去抓，不影響播放。
 
 <figure>
-<img src="/bloger/images/audio-protection-three-layers/audio-protection-playback.svg" alt="播放流程圖：先看瀏覽器裡有沒有存過這首音樂，有就直接讀本機，沒有就跟 Worker 要 token 再抓整個檔案並順手存一份，之後一小塊一小塊餵給播放器，等使用者按播放才開始播" />
+<img src="/bloger/images/盧恩符石/audio-protection-three-layers/audio-protection-playback.svg" alt="播放流程圖：先看瀏覽器裡有沒有存過這首音樂，有就直接讀本機，沒有就跟 Worker 要 token 再抓整個檔案並順手存一份，之後一小塊一小塊餵給播放器，等使用者按播放才開始播" />
 <figcaption>快取命中和沒命中，最後都是一小塊一小塊餵給播放器，差別只在資料從哪來。</figcaption>
 </figure>
 
