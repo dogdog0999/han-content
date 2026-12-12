@@ -15,7 +15,7 @@ pinned: true
 先放結果：
 
 <figure style="margin:1.5rem 0">
-  <img src="/bloger/images/semantic-search.gif" alt="在首頁搜尋「怎麼把網站搬到自己的主機」，點第一筆結果就進到 CI/CD 搬家那篇文章" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(35,42,30,.13)">
+  <img src="/bloger/images/semantic-search-architecture/semantic-search.gif" alt="在首頁搜尋「怎麼把網站搬到自己的主機」，點第一筆結果就進到 CI/CD 搬家那篇文章" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(35,42,30,.13)">
   <figcaption style="font-size:.85rem;color:#5b6354;margin-top:.5rem">打查詢 → 跳出結果 → 點進文章。整段用線上站實錄；查詢字一個關鍵字都沒對到，CI/CD 那篇照樣排第一。</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ pinned: true
 一次搜尋，其實是三個角色接力：
 
 <figure style="margin:1.5rem 0">
-  <img src="/bloger/images/architecture-vps-vs-offload.svg" alt="原架構把 embedding 跟排序都放在 VPS；新架構把 embedding 外移到 NVIDIA、排序交給 Cloudflare Worker，VPS 只放索引不運算" style="width:100%;height:auto">
+  <img src="/bloger/images/semantic-search-architecture/architecture-vps-vs-offload.svg" alt="原架構把 embedding 跟排序都放在 VPS；新架構把 embedding 外移到 NVIDIA、排序交給 Cloudflare Worker，VPS 只放索引不運算" style="width:100%;height:auto">
   <figcaption style="font-size:.85rem;color:#5b6354;margin-top:.5rem">原本想在 VPS 上扛，後來把運算全部推出去。</figcaption>
 </figure>
 
