@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="582" viewBox="0 0 900 582" role="img" aria-label="選滿三顆 → 結果頁揭曉（t0 ＝ 選滿第 3 顆）">
+  <rect width="900" height="582" rx="14" fill="#faf9f3"/>
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" fill="#2f3a33" font-size="13">
+    <text x="32" y="34" font-size="16" font-weight="600">選滿三顆 → 結果頁揭曉（t0 ＝ 選滿第 3 顆）</text>
+    <text x="32" y="56" font-size="12" fill="#6b7468">6.7 秒結果頁完全顯示；每張卡上浮 650ms，之後常駐</text>
+    <rect x="680" y="22" width="14" height="14" rx="3" fill="#3f6b4f"/><text x="700" y="34" font-size="12" fill="#6b7468">穩定的狀態</text>
+    <rect x="782" y="22" width="14" height="14" rx="3" fill="#a9c4b2"/><text x="802" y="34" font-size="12" fill="#6b7468">轉場、淡入淡出</text>
+    <line x1="32" y1="152" x2="868" y2="152" stroke="#ece9dc"/>
+    <line x1="32" y1="198" x2="868" y2="198" stroke="#ece9dc"/>
+    <line x1="32" y1="244" x2="868" y2="244" stroke="#ece9dc"/>
+    <line x1="32" y1="290" x2="868" y2="290" stroke="#ece9dc"/>
+    <line x1="32" y1="336" x2="868" y2="336" stroke="#ece9dc"/>
+    <line x1="32" y1="382" x2="868" y2="382" stroke="#ece9dc"/>
+    <line x1="32" y1="428" x2="868" y2="428" stroke="#ece9dc"/>
+    <line x1="32" y1="474" x2="868" y2="474" stroke="#ece9dc"/>
+    <g stroke="#b98a3e" stroke-width="1.5" stroke-dasharray="4 4">
+      <line x1="564" y1="82" x2="564" y2="538"/>
+      <line x1="662.6" y1="82" x2="662.6" y2="538"/>
+      <line x1="810.4" y1="82" x2="810.4" y2="538"/>
+    </g>
+    <g font-size="12" font-weight="600" fill="#8a6521">
+      <text x="568" y="76">黑幕蓋住</text>
+      <text x="666.6" y="76">切到結果頁</text>
+      <text x="814.4" y="76">完全顯示</text>
+    </g>
+    <text x="32" y="131" font-size="13.5">選石畫面</text>
+    <text x="32" y="147" font-size="11" fill="#6b7468">board</text>
+    <rect x="150" y="118" width="414" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="157" y="134.5" font-size="12" fill="#faf9f3">停止落石，石頭與槽位</text>
+    <text x="150" y="113" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">0s</text>
+    <text x="568" y="113" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">4.2s</text>
+    <text x="32" y="177" font-size="13.5">「整體」槽位</text>
+    <text x="32" y="193" font-size="11" fill="#6b7468">overall</text>
+    <rect x="219" y="164" width="98.6" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="226" y="180.5" font-size="12" fill="#2f3a33">感應脈動</text>
+    <text x="219" y="159" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">0.7s</text>
+    <text x="321.6" y="159" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">1.7s</text>
+    <text x="32" y="223" font-size="13.5">系統石頭</text>
+    <text x="32" y="239" font-size="11" fill="#6b7468">system</text>
+    <rect x="317.6" y="210" width="246.4" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="324.6" y="226.5" font-size="12" fill="#faf9f3">金色虛線圈亮起、停留</text>
+    <text x="317.6" y="205" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">1.7s</text>
+    <text x="568" y="205" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">4.2s</text>
+    <text x="32" y="269" font-size="13.5">黑幕</text>
+    <text x="32" y="285" font-size="11" fill="#6b7468">veil</text>
+    <rect x="564" y="256" width="98.6" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="571" y="272.5" font-size="12" fill="#2f3a33">淡入</text>
+    <text x="564" y="251" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">4.2s</text>
+    <rect x="662.6" y="256" width="147.8" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="669.6" y="272.5" font-size="12" fill="#2f3a33">淡出</text>
+    <text x="662.6" y="251" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.2s</text>
+    <text x="814.4" y="251" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.7s</text>
+    <text x="32" y="315" font-size="13.5">符石卡：過去</text>
+    <text x="32" y="331" font-size="11" fill="#6b7468">card1</text>
+    <rect x="672.4" y="302" width="64.1" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="679.4" y="318.5" font-size="12" fill="#2f3a33">上浮</text>
+    <text x="672.4" y="297" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.3s</text>
+    <rect x="736.5" y="302" width="103.5" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,302 851,314 839,326" fill="#3f6b4f"/>
+    <text x="743.5" y="318.5" font-size="12" fill="#faf9f3">顯示</text>
+    <text x="736.5" y="297" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.95s</text>
+    <text x="32" y="361" font-size="13.5">符石卡：現在</text>
+    <text x="32" y="377" font-size="11" fill="#6b7468">card2</text>
+    <rect x="692.1" y="348" width="64.1" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="699.1" y="364.5" font-size="12" fill="#2f3a33">上浮</text>
+    <text x="692.1" y="343" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.5s</text>
+    <rect x="756.2" y="348" width="83.8" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,348 851,360 839,372" fill="#3f6b4f"/>
+    <text x="763.2" y="364.5" font-size="12" fill="#faf9f3">顯示</text>
+    <text x="756.2" y="343" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.15s</text>
+    <text x="32" y="407" font-size="13.5">符石卡：未來</text>
+    <text x="32" y="423" font-size="11" fill="#6b7468">card3</text>
+    <rect x="711.9" y="394" width="64" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="718.9" y="410.5" font-size="12" fill="#2f3a33">上浮</text>
+    <text x="711.9" y="389" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.7s</text>
+    <rect x="775.9" y="394" width="64.1" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,394 851,406 839,418" fill="#3f6b4f"/>
+    <text x="782.9" y="410.5" font-size="12" fill="#faf9f3">顯示</text>
+    <text x="775.9" y="389" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.35s</text>
+    <text x="32" y="453" font-size="13.5">符石卡：整體</text>
+    <text x="32" y="469" font-size="11" fill="#6b7468">card4</text>
+    <rect x="731.6" y="440" width="64" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="738.6" y="456.5" font-size="12" fill="#2f3a33">上浮</text>
+    <text x="731.6" y="435" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">5.9s</text>
+    <rect x="795.6" y="440" width="44.4" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,440 851,452 839,464" fill="#3f6b4f"/>
+    <text x="802.6" y="456.5" font-size="12" fill="#faf9f3">顯示</text>
+    <text x="795.6" y="435" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.55s</text>
+    <text x="32" y="499" font-size="13.5">解讀區塊</text>
+    <text x="32" y="515" font-size="11" fill="#6b7468">reading</text>
+    <rect x="751.3" y="486" width="64.1" height="24" rx="4" fill="#a9c4b2" stroke="#faf9f3" stroke-width="1.5"/>
+    <text x="758.3" y="502.5" font-size="12" fill="#2f3a33">上浮</text>
+    <text x="751.3" y="481" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.1s</text>
+    <rect x="815.4" y="486" width="24.6" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,486 851,498 839,510" fill="#3f6b4f"/>
+    <text x="815.4" y="481" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">6.75s</text>
+    <line x1="150" y1="538" x2="840" y2="538" stroke="#9aa396"/>
+    <g fill="#6b7468" font-size="12" text-anchor="middle">
+      <text x="150" y="558">0</text>
+      <text x="248.6" y="558">1</text>
+      <text x="347.1" y="558">2</text>
+      <text x="445.7" y="558">3</text>
+      <text x="544.3" y="558">4</text>
+      <text x="642.9" y="558">5</text>
+      <text x="741.4" y="558">6</text>
+      <text x="840" y="558">7</text>
+      <text x="854" y="558">秒</text>
+    </g>
+  </g>
+</svg>
