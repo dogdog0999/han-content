@@ -3,14 +3,14 @@ name: AI 影片解說觸發
 # 【只能手動】重掃「全部」有 ai-video-made 標籤的文章並重新生成 AI 影片。
 # 平常 push 後的 AI 影片(只做這次改動的文章)已經在 publish.yml 的 ② 步驟,不用來這裡。
 # 這支只在「播放器格式改了、要讓舊影片套新格式/字幕」這類情況手動跑。
-# 注意:force 預設 true = 忽略快取、全部重做,會花 Claude + Google TTS 的錢,跑之前想清楚。
+# 注意:force 勾選 = 忽略快取、全部重做,會花 Claude + Google TTS 的錢。預設不勾,要全部重做才自己勾。
 on:
   workflow_dispatch:
     inputs:
       force:
         description: 強制重生成(忽略快取)
         type: boolean
-        default: true
+        default: false
 
 jobs:
   trigger:
@@ -32,7 +32,7 @@ jobs:
           fi
           # 手動 Run 預設強制重生成;push 走快取
           FORCE=false
-          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ] && [ "${FORCE_INPUT:-true}" = "true" ]; then FORCE=true; fi
+          if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ] && [ "${FORCE_INPUT:-false}" = "true" ]; then FORCE=true; fi
           # 手動 Run:重掃全部文章;push:只看這次改動的(core.quotepath=false 才不會把中文檔名變成 \xxx)
           if [ "${GITHUB_EVENT_NAME:-}" = "workflow_dispatch" ]; then
             changed="$(find posts -name '*.md')"
@@ -44,8 +44,8 @@ jobs:
 
           echo "$changed" | while IFS= read -r f; do
             [ -z "$f" ] && continue
-            # 只處理有 ai-video-made 標籤的(標籤寫在同一行 tags: [...])
-            if ! grep -qE '^tags:.*ai-video-made' "$f"; then
+            # 只處理有 ai-video-made 標籤的(tags 行內 [a, b] 或區塊 - a 兩種寫法都認)
+            if ! sed -n '2,/^---[[:space:]]*$/p' "$f" | grep -qE '^(tags:.*|[[:space:]]*-[[:space:]]*["'"'"']?)ai-video-made'; then
               echo "跳過(無 ai-video-made):$f"; continue
             fi
             slug="${f#posts/}"; slug="${slug%.md}"
