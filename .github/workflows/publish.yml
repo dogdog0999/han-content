@@ -42,6 +42,19 @@ jobs:
             fi
             git -c core.quotepath=false diff --name-only --diff-filter=AM "$before" HEAD -- 'posts/**/*.md' > "$RUNNER_TEMP/changed.txt" || true
           fi
+          # 已下架(frontmatter status: archived)的文章不校正、不做 AI 影片。站台那邊另外會在建置前刪掉它。
+          if [ -s "$RUNNER_TEMP/changed.txt" ]; then
+            : > "$RUNNER_TEMP/changed.live.txt"
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              if sed -n '2,/^---[[:space:]]*$/p' "$f" | grep -qE "^status:[[:space:]]*[\"']?archived[\"']?[[:space:]]*$"; then
+                echo "略過(已下架):$f"
+              else
+                echo "$f" >> "$RUNNER_TEMP/changed.live.txt"
+              fi
+            done < "$RUNNER_TEMP/changed.txt"
+            mv "$RUNNER_TEMP/changed.live.txt" "$RUNNER_TEMP/changed.txt"
+          fi
           echo "改動的文章:"; cat "$RUNNER_TEMP/changed.txt"
 
       # ⓪ 發文前風格把關(style-gate,工具 vendored 在 .github/scripts/style-gate/,純 Node、零依賴)。
@@ -125,7 +138,8 @@ jobs:
           if [ -z "$changed" ]; then echo "沒有文章變動。"; exit 0; fi
           echo "$changed" | while IFS= read -r f; do
             [ -z "$f" ] && continue
-            if ! grep -qE '^tags:.*ai-video-made' "$f"; then
+            # tags 可能是行內 [a, b] 或區塊 - a 兩種寫法,只看 frontmatter 範圍
+            if ! sed -n '2,/^---[[:space:]]*$/p' "$f" | grep -qE '^(tags:.*|[[:space:]]*-[[:space:]]*["'"'"']?)ai-video-made'; then
               echo "跳過(無 ai-video-made):$f"; continue
             fi
             slug="${f#posts/}"; slug="${slug%.md}"
