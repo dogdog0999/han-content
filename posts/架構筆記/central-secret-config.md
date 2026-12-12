@@ -40,7 +40,7 @@ $ npm run check:secrets
 我把設定拆成兩種，因為它們「該放哪」本來就不一樣。
 
 <figure>
-<img src="/bloger/images/central-secret-config.svg" alt="左邊是公開 repo：一份 han-blog.workers.json 當設定的單一真相，跑 gen:workers 把值烤進三個 wrangler.toml 的生成區塊；右邊是 Cloudflare Secrets Store，金鑰的值留在這裡，repo 只用虛線綁定名稱過去，一把共用 AI key 由三個 Worker 共用" />
+<img src="/bloger/images/central-secret-config/central-secret-config.svg" alt="左邊是公開 repo：一份 han-blog.workers.json 當設定的單一真相，跑 gen:workers 把值烤進三個 wrangler.toml 的生成區塊；右邊是 Cloudflare Secrets Store，金鑰的值留在這裡，repo 只用虛線綁定名稱過去，一把共用 AI key 由三個 Worker 共用" />
 <figcaption>設定值會落進 repo（實線）；金鑰的值留在 Cloudflare，repo 只拿到名字（虛線）。</figcaption>
 </figure>
 

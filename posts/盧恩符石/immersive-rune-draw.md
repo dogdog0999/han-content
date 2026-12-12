@@ -7,7 +7,7 @@ wordCount: 92
 readingTime: 1
 excerpt: 沉浸式占卜。先放一段錄影，看看實際的樣子。
 badge: 互動
-cover: /bloger/images/rune-cover.webp
+cover: /bloger/images/_shared/rune-cover.webp
 ---
 
 之前做了一個符石占卜的頁面，這次想試試把「沉浸式」。

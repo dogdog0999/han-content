@@ -43,7 +43,7 @@ excerpt: 偷懶貼進來的 AI 自由 HTML，跟整站格格不入。我讓部�
 - **Layer 3：AI 格式校正**。跑在 Cloudflare Worker，push 後由 webhook 觸發，整理完自動 commit 回來。
 
 <figure>
-  <img src="/bloger/images/style-autofix-flow.svg" alt="三層樣式校正的流程圖：push 後由 GitHub Actions 建置，同時 webhook 通知 Cloudflare Worker 讓 AI 整理格式，校正版 commit 回 repo 後再建置一次" />
+  <img src="/bloger/images/deploy-style-autofix/style-autofix-flow.svg" alt="三層樣式校正的流程圖：push 後由 GitHub Actions 建置，同時 webhook 通知 Cloudflare Worker 讓 AI 整理格式，校正版 commit 回 repo 後再建置一次" />
   <figcaption>整體流程。金色是 AI 校正，綠色的建置清理一定會跑。</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ excerpt: 偷懶貼進來的 AI 自由 HTML，跟整站格格不入。我讓部�
 觸發靠 GitHub 的 push webhook：Worker 驗簽、挑出改動的文章、請 AI 整理，再用 GitHub API 把乾淨版 commit 回去，部署流程就再 build 一次。
 
 <figure>
-  <img src="/bloger/images/style-autofix-ci.svg" alt="自動校正的時序圖：我 push 文章後，GitHub 觸發 webhook，Cloudflare Worker 驗簽並呼叫 NVIDIA 讓 AI 整理格式，逐字比對通過後把校正版 commit 回 GitHub，再建置一次上線" />
+  <img src="/bloger/images/deploy-style-autofix/style-autofix-ci.svg" alt="自動校正的時序圖：我 push 文章後，GitHub 觸發 webhook，Cloudflare Worker 驗簽並呼叫 NVIDIA 讓 AI 整理格式，逐字比對通過後把校正版 commit 回 GitHub，再建置一次上線" />
   <figcaption>一次 push 之後，各方各做了什麼。</figcaption>
 </figure>
 

@@ -23,7 +23,7 @@ badge: CI
 AI 影片沒被誤觸發，bot 的 commit 之後也沒再跑第二次 `Publish`。
 
 <figure>
-<img src="/bloger/images/ci-central-trigger.svg" alt="改之前：webhook 直接打 style-autofix Worker 並由它 commit 回 repo，dispatch.yml 通知站台佈署，ai-video.yml 呼叫 AI 影片 Worker，三條各自開跑；改之後：push 只觸發 Publish 一條 workflow，依序做結構校正、AI 影片、通知佈署，兩個 Worker 只收 POST、不碰 GitHub" />
+<img src="/bloger/images/ci-central-trigger/ci-central-trigger.svg" alt="改之前：webhook 直接打 style-autofix Worker 並由它 commit 回 repo，dispatch.yml 通知站台佈署，ai-video.yml 呼叫 AI 影片 Worker，三條各自開跑；改之後：push 只觸發 Publish 一條 workflow，依序做結構校正、AI 影片、通知佈署，兩個 Worker 只收 POST、不碰 GitHub" />
 <figcaption>上面三條各自開跑，下面一條照順序走。</figcaption>
 </figure>
 

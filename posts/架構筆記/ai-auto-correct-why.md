@@ -16,7 +16,7 @@ badge: AI
 先放結果：
 
 <figure>
-<img src="/bloger/images/ai-rag-trigger.svg" alt="一篇文章送出前先過 Lane A 機械校正(用詞、標點、金鑰，不燒 AI)，再過 Lane B 偵測(排比、浮誇、絕對口吻、段落，只建議)，只有真的要語意判斷的才交給右邊金色的 AI + RAG，建議回給人；底下一條金色虛線是 RAG 畢業：AI 學到、作者反覆接受的改法沉澱成例子再變成機械規則" />
+<img src="/bloger/images/ai-auto-correct-why/ai-rag-trigger.svg" alt="一篇文章送出前先過 Lane A 機械校正(用詞、標點、金鑰，不燒 AI)，再過 Lane B 偵測(排比、浮誇、絕對口吻、段落，只建議)，只有真的要語意判斷的才交給右邊金色的 AI + RAG，建議回給人；底下一條金色虛線是 RAG 畢業：AI 學到、作者反覆接受的改法沉澱成例子再變成機械規則" />
 <figcaption>能機械做的先做掉，越往右（金色那塊 AI）輪到的越少。</figcaption>
 </figure>
 

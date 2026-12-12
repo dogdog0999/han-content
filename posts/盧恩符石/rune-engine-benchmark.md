@@ -7,7 +7,7 @@ wordCount: 700
 readingTime: 3
 excerpt: 數學引擎算一次只要 2 微秒出頭，194 萬組寫成檔案卻花了 48 秒。
 badge: 效能改善
-cover: /bloger/images/rune-cover.webp
+cover: /bloger/images/_shared/rune-cover.webp
 ---
 
 上一篇把四石陣的解讀拆成四個加法模組，由數學引擎先算出草稿。它到底多快、整批跑完要多久，我一直沒量過，這次補上。

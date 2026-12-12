@@ -42,7 +42,7 @@ inline `style` 全不見、`h1` 變 `h2`，**文字一個字都沒少**。整段
 `push` 到 `main` → GitHub 發一個 webhook 打到 Worker → Worker 校正這次改動的文章 → 用 token 把乾淨版 commit 回 repo → 既有的部署照常跑。
 
 <figure>
-<img src="/bloger/images/style-autofix-webhook-flow.svg" alt="push 到 main 後 GitHub 發 webhook 給 Cloudflare Worker;Worker 驗簽章、檢查是不是自己的 commit,用 ctx.waitUntil 把校正丟到背景並馬上回 202;背景讀檔、AI 校正、逐字比對後 commit 回 repo,這個 push 再打一次 webhook 時會被標記擋掉" />
+<img src="/bloger/images/deploy-style-autofix-webhook/style-autofix-webhook-flow.svg" alt="push 到 main 後 GitHub 發 webhook 給 Cloudflare Worker;Worker 驗簽章、檢查是不是自己的 commit,用 ctx.waitUntil 把校正丟到背景並馬上回 202;背景讀檔、AI 校正、逐字比對後 commit 回 repo,這個 push 再打一次 webhook 時會被標記擋掉" />
 <figcaption>Worker 分兩段:前面同步的先回 202,後面讀檔、校正、commit 在背景做;自己 commit 的 push 會再打一次 webhook,靠 commit 訊息的標記擋掉。</figcaption>
 </figure>
 

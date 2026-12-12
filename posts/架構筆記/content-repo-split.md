@@ -14,7 +14,7 @@ excerpt: 文章與站台拆成兩個 repo,push 一篇 .md 會用 repository_disp
 ## 先看整體
 
 <figure>
-<img src="/bloger/images/github-pages-deploy-dns.svg" alt="站台 repo 把建置結果推到 han-content 的 gh-pages 由 GitHub Pages 發佈;DuckDNS 新網址的 A 記錄指到 GitHub,舊網址由 VPS 的 nginx 301 轉到新網址" />
+<img src="/bloger/images/content-repo-split/github-pages-deploy-dns.svg" alt="站台 repo 把建置結果推到 han-content 的 gh-pages 由 GitHub Pages 發佈;DuckDNS 新網址的 A 記錄指到 GitHub,舊網址由 VPS 的 nginx 301 轉到新網址" />
 <figcaption>建置結果推到 gh-pages 由 Pages 發佈;新網址的 A 記錄指到 GitHub,舊網址留在 VPS 只做 301。</figcaption>
 </figure>
 
@@ -69,7 +69,7 @@ on:
 submodule 是 git 內建的功能,可以把另一個 repo 掛進主 repo 的某個資料夾,像這樣把文章 repo 掛在 `posts/` 底下。但主 repo 記的不是對方的檔案,只是「指到它的哪一個 commit」。所以內容 repo 每多一篇文章,主 repo 還得再 commit 一次,把指標更新過去,感覺沒有真的拆開。
 
 <figure>
-<img src="/bloger/images/submodule-pointer.svg" alt="submodule 下每多一篇文章,內容 repo 多一個 commit,主 repo 也得多一個更新指標的 commit" />
+<img src="/bloger/images/content-repo-split/submodule-pointer.svg" alt="submodule 下每多一篇文章,內容 repo 多一個 commit,主 repo 也得多一個更新指標的 commit" />
 <figcaption>內容 repo 每多一篇,主 repo 就得多一個「更新指標」的 commit(金色那幾個)。</figcaption>
 </figure>
 

@@ -7,7 +7,7 @@ wordCount: 1700
 readingTime: 6
 excerpt: 25 顆符石組出 194 萬種四石陣，每種都要寫解讀根本不可能。後來想通了：這是個數學問題，可以拆。
 badge: 排列組合
-cover: /bloger/images/rune-cover.webp
+cover: /bloger/images/_shared/rune-cover.webp
 ---
 
 最近在做命理系統的底層算法，想幫每組四石陣自動生成解讀文字。四石陣是抽四顆盧恩符石（Rune），對應「總體建議、過去、當下、未來」，25 顆符石含正逆位共 41 種狀態，四個位置各取一顆，組合數大概長這樣：
