@@ -3,6 +3,8 @@ title: 給自己做了個產影片的小工具
 date: 2026-11-25
 category: 架構筆記
 tags: [AI, 影片生成, Text-to-Speech, side project]
+wordCount: 300
+readingTime: 2
 excerpt: 不想每次都先寫一篇文章才生得出影片，所以拆了一個獨立的小頁面：丟一句主題，一分鐘就長出一支會旁白、還自己畫圖的小影片。
 badge: AI
 ---

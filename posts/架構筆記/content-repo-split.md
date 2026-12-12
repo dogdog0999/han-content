@@ -3,6 +3,8 @@ title: 內容 repo 與站台 repo 分離,達成 0 伺服器 & 私有網域 & 部
 date: 2026-11-25
 category: 架構筆記
 tags: [GitHub Actions, CI/CD, repository_dispatch, GitHub Pages, DuckDNS, 架構]
+wordCount: 900
+readingTime: 4
 badge: CI
 excerpt: 文章與站台拆成兩個 repo,push 一篇 .md 會用 repository_dispatch 觸發建置,結果發佈到 GitHub Pages,不用自己養伺服器。
 ---
