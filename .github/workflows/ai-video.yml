@@ -1,0 +1,55 @@
+name: AI 影片解說(手動,指定一篇)
+
+# 【只能手動】幫「一篇」文章做 AI 影片。文章 push 不會自動做影片(會花 Claude + Google TTS 的錢),
+# 要做就到 Actions 手動跑這支,填文章識別碼(分類/slug,例如 架構筆記/semantic-search-architecture)。
+# 做好後站台下一次佈署(手動跑 Publish 即可)就會在那篇文章底下顯示播放器:有沒有影片以 Worker 的 R2 有沒有 manifest 為準,
+# 文章不需要任何標籤。
+# 注意:force 勾選 = 忽略快取、整篇重做;預設不勾,文章內容沒變會直接走快取。
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 文章識別碼(分類/slug,不含 .md)
+        type: string
+        required: true
+      force:
+        description: 強制重生成(忽略快取)
+        type: boolean
+        default: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 產生這一篇的 AI 影片
+        env:
+          WORKER_URL: ${{ secrets.AI_VIDEO_WORKER_URL }}       # 例:https://han-ai-video.xxx.workers.dev
+          TRIGGER_TOKEN: ${{ secrets.AI_VIDEO_TRIGGER_TOKEN }} # 跟 Worker 的 TRIGGER_TOKEN 一致
+          SLUG: ${{ github.event.inputs.slug }}
+          FORCE_INPUT: ${{ github.event.inputs.force }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WORKER_URL:-}" ] || [ -z "${TRIGGER_TOKEN:-}" ]; then
+            echo "::error::尚未設定 AI_VIDEO_WORKER_URL / AI_VIDEO_TRIGGER_TOKEN"; exit 1
+          fi
+          case "$SLUG" in
+            *..*|/*|*.md) echo "::error::識別碼要像 分類/slug,不含 .. 或 .md:$SLUG"; exit 1 ;;
+          esac
+          f="posts/${SLUG}.md"
+          if [ ! -f "$f" ]; then echo "::error::找不到 $f"; exit 1; fi
+          FORCE=false; [ "${FORCE_INPUT:-false}" = "true" ] && FORCE=true
+          echo "觸發生成:$SLUG (force=$FORCE)"
+          # 連文章內容一起送,避免 Worker 去抓 raw 拿到快取舊版
+          status=$(jq -n --arg slug "$SLUG" --rawfile content "$f" --argjson force "$FORCE" \
+                   '{slug:$slug, content:$content, force:$force}' \
+            | curl -sS -X POST "$WORKER_URL/generate" \
+                -H "x-trigger-token: $TRIGGER_TOKEN" \
+                -H "content-type: application/json" \
+                --data-binary @- -o "$RUNNER_TEMP/out.json" -w '%{http_code}')
+          cat "$RUNNER_TEMP/out.json"; echo
+          # 失敗要讓這一步標紅(以前這裡吞掉錯誤,看起來像成功)
+          if [ "$status" -lt 200 ] || [ "$status" -ge 300 ]; then
+            echo "::error::Worker 回 HTTP $status:$(head -c 400 "$RUNNER_TEMP/out.json")"; exit 1
+          fi
