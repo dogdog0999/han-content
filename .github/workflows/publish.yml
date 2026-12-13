@@ -1,15 +1,15 @@
-name: Publish(校正 → AI 影片 → 佈署)
+name: Publish(校正 → 佈署)
 
 # push 到 main 之後,依序做幾件事。全部在這一條 workflow 裡,有順序、每一步看得到:
 #  ⓪ 風格把關(style-gate):先掃金鑰(偵測到真實金鑰值就擋佈署,fail-closed),
 #     再把大陸→台灣用詞與 CJK 間半形標點正規化後 commit 回 main([style-gate]),Lane B 風格建議出 ::notice。
 #  ① 結構校正:對這次改動的文章呼叫 style-autofix Worker;有變動就用 CI 內建身分 commit 回 main
 #     (內建身分 push 的 commit 不會再觸發任何 workflow,所以不會迴圈)
-#  ② AI 影片:對這次改動、且有 ai-video-made 標籤的文章呼叫 AI 影片 Worker(Worker 有 hash 快取)
+#  ② (已移除)push 不再自動做 AI 影片。要做影片請手動跑 ai-video.yml,或用 han-ai-video 的 /studio、/editor
 #  ③ 佈署:通知站台 repo vps-blogger 重建(repository_dispatch)
-# 沒設對應的 secret,該步會自己略過;①②失敗不擋③,但 ⓪ 金鑰 fail-closed 失敗會擋③(別讓金鑰上站)。
-# 手動 Run(workflow_dispatch):①②沒有「改動的文章」所以不做事,只做③ 佈署。
-# 要「重做全部 AI 影片」請用 ai-video.yml(手動)。
+# 沒設對應的 secret,該步會自己略過;①失敗不擋③,但 ⓪ 金鑰 fail-closed 失敗會擋③(別讓金鑰上站)。
+# 手動 Run(workflow_dispatch):①沒有「改動的文章」所以不做事,只做③ 佈署。
+# AI 影片只在手動跑 ai-video.yml 時才會做(會花 Claude + TTS 的錢)。
 on:
   push:
     branches: [main]
@@ -42,7 +42,7 @@ jobs:
             fi
             git -c core.quotepath=false diff --name-only --diff-filter=AM "$before" HEAD -- 'posts/**/*.md' > "$RUNNER_TEMP/changed.txt" || true
           fi
-          # 已下架(frontmatter status: archived)的文章不校正、不做 AI 影片。站台那邊另外會在建置前刪掉它。
+          # 已下架(frontmatter status: archived)的文章不校正。站台那邊另外會在建置前刪掉它。
           if [ -s "$RUNNER_TEMP/changed.txt" ]; then
             : > "$RUNNER_TEMP/changed.live.txt"
             while IFS= read -r f; do
@@ -123,38 +123,8 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: ② AI 影片(有 ai-video-made 標籤的變動文章)
-        if: ${{ !contains(github.event.head_commit.message, '[style-autofix]') && !contains(github.event.head_commit.message, '[style-gate]') }}
-        continue-on-error: true
-        env:
-          WORKER_URL: ${{ secrets.AI_VIDEO_WORKER_URL }}
-          TRIGGER_TOKEN: ${{ secrets.AI_VIDEO_TRIGGER_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${WORKER_URL:-}" ] || [ -z "${TRIGGER_TOKEN:-}" ]; then
-            echo "尚未設定 AI_VIDEO_WORKER_URL / AI_VIDEO_TRIGGER_TOKEN,略過。"; exit 0
-          fi
-          changed="$(cat "$RUNNER_TEMP/changed.txt")"
-          if [ -z "$changed" ]; then echo "沒有文章變動。"; exit 0; fi
-          echo "$changed" | while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            # tags 可能是行內 [a, b] 或區塊 - a 兩種寫法,只看 frontmatter 範圍
-            if ! sed -n '2,/^---[[:space:]]*$/p' "$f" | grep -qE '^(tags:.*|[[:space:]]*-[[:space:]]*["'"'"']?)ai-video-made'; then
-              echo "跳過(無 ai-video-made):$f"; continue
-            fi
-            slug="${f#posts/}"; slug="${slug%.md}"
-            echo "觸發生成:$slug"
-            # 連文章內容(已是校正後的版本)一起送,避免 Worker 去抓 raw 拿到快取舊版
-            jq -n --arg slug "$slug" --rawfile content "$f" \
-                 '{slug:$slug, content:$content, force:false}' \
-              | curl -sS -X POST "$WORKER_URL/generate" \
-                  -H "x-trigger-token: $TRIGGER_TOKEN" \
-                  -H "content-type: application/json" \
-                  --data-binary @- -w ' → HTTP %{http_code}\n' || echo "  (這篇觸發失敗,略過)"
-          done
-
       - name: ③ 通知站台佈署(repository_dispatch)
-        # ①② 失敗不擋佈署,但 ⓪a 金鑰 fail-closed 失敗時不佈署(別讓含金鑰的內容上站)。
+        # ① 失敗不擋佈署,但 ⓪a 金鑰 fail-closed 失敗時不佈署(別讓含金鑰的內容上站)。
         if: ${{ always() && steps.secretgate.outcome != 'failure' }}
         run: |
           curl -sf -X POST \
