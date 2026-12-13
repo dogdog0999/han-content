@@ -13,6 +13,11 @@ name: Publish(校正 → 佈署)
 on:
   push:
     branches: [main]
+    # 日記公開資料寫在 daily/(由 han-daily 後台的 PAT push)。它由 han-daily-pub Worker
+    # 的 /pub 端點即時供應、不靠站台重建,所以「只動 daily/」的 push 不需要跑這條(省掉空重建)。
+    # 只要同一個 push 也動到別的路徑(例如 posts/**),就照常觸發。
+    paths-ignore:
+      - 'daily/**'
   workflow_dispatch:
 
 concurrency:
