@@ -3,8 +3,8 @@ title: 盧恩符石網站的 SEO 策略
 date: 2026-12-15
 category: 盧恩符石
 tags: [SEO, 盧恩符石, JSON-LD, sitemap, 結構化資料, side project]
-wordCount: 1100
-readingTime: 4
+wordCount: 1200
+readingTime: 5
 excerpt: 占卜網站原本一打開就是算命畫面，搜尋引擎沒什麼文字可讀。這篇記我們補了哪些頁面、結構化資料和 sitemap，還沒有成效數據。
 badge: SEO
 cover: /bloger/images/_shared/rune-cover.webp
@@ -25,38 +25,41 @@ cover: /bloger/images/_shared/rune-cover.webp
 
 ## 先把入口分成兩個
 
-根目錄 `/` 原本直接進算命 app。
-現在 `/` 是一頁介紹頁，有 H1「盧恩符石占卜」和一段 FAQ。
-算命 app 搬到 `/app`，用乾淨網址。
+網站首頁（`rune-ai.corewise.me` 後面什麼都不加）原本直接進算命 app。
+現在首頁是一頁介紹頁，有 H1「盧恩符石占卜」和一段 FAQ。
+算命 app 搬到 `rune-ai.corewise.me/app`，用乾淨網址。
+
+後面文中像 `/app`、`/runes/fehu` 這種開頭是斜線的寫法，都是接在網域後面的網址路徑。
 
 導覽列只留兩項，一個動作只有一個入口，介紹頁負責被搜到，app 負責占卜。
 
 <figure>
   <img src="/bloger/images/rune-seo-strategy/landing-hero.webp" alt="盧恩符石占卜介紹頁：星空背景、一顆符石、H1「盧恩符石占卜」與「開始占卜」按鈕，右上角只有「符石圖鑑」和語系選單">
-  <figcaption>現在的 /。導覽列只有「符石圖鑑」和語系選單，主要動作是「開始占卜」。</figcaption>
+  <figcaption>首頁。導覽列只有「符石圖鑑」和語系選單，主要動作是「開始占卜」。</figcaption>
 </figure>
 
 ## 每顆符石一個頁面
 
-24 顆 Elder Futhark 符石加 Wyrd 空白符石，各有一頁（例如 `/runes/fehu`），再加一個圖鑑目錄頁 `/runes/`。內容有詞源、北歐神話、感情／事業／財富三個面向，以及正位與逆位的解析，h2 標題照這個順序排。
+24 顆 Elder Futhark 符石加 Wyrd 空白符石，各有一頁（例如 Fehu 的網址是 `rune-ai.corewise.me/runes/fehu`），再加一個圖鑑目錄頁（`/runes/`）。內容有詞源、北歐神話、感情／事業／財富三個面向，以及正位與逆位的解析，h2 標題照這個順序排。
 
 這 25 頁不是手寫的。`scripts/generate-rune-pages.mjs` 從單一資料來源 `runes-data.js` 生成，要改內容就改資料再重跑，不去動 HTML。
 
 <figure>
   <img src="/bloger/images/rune-seo-strategy/rune-page-fehu.webp" alt="Fehu 符石頁：頁首有麵包屑，下面依序是正位與逆位、感情事業財富三個面向、詞源與歷史、北歐神話連結、古代盧恩詩">
-  <figcaption>/runes/fehu。正位、逆位、三個面向、詞源、神話、詩，各自是一個 h2。</figcaption>
+  <figcaption>Fehu 符石頁。正位、逆位、三個面向、詞源、神話、詩，各自是一個 h2。</figcaption>
 </figure>
 
 <figure>
   <img src="/bloger/images/rune-seo-strategy/runes-index.webp" alt="符石圖鑑目錄頁：Elder Futhark 24 個符石加 Wyrd 空白符石的卡片格狀列表">
-  <figcaption>/runes/ 目錄頁，每張卡片連到對應的符石頁。</figcaption>
+  <figcaption>圖鑑目錄頁，每張卡片連到對應的符石頁。</figcaption>
 </figure>
 
-符石分組的名稱也改過。原本用音譯的「弗雷阿特」，一般人看不懂也不會拿去搜，所以改成白話的「弗雷族」，第二組順便改用神祇名「海姆達爾族」。
+符石分組，原本用音譯的「弗雷阿特」，一般人看不懂也不會拿去搜，所以改成白話的「弗雷族」，第二組順便改用神祇名「海姆達爾族」。
 
 ## 乾淨網址與 canonical
 
-Cloudflare Pages 會把 `.html` 用 308 轉到沒有副檔名的網址。為了不讓同一頁有兩個網址，canonical、`og:url`、sitemap 和站內連結全部統一寫乾淨網址。
+Cloudflare Pages 會把 `.html` 用 308 轉到沒有副檔名的網址。
+為了不讓同一頁有兩個網址，canonical、`og:url`、sitemap 和站內連結全部統一寫乾淨網址。
 
 ## 結構化資料 (JSON-LD)
 
@@ -89,14 +92,14 @@ SEO、Open Graph、Twitter、favicon、PWA 這些 meta 集中在 `inject-meta.mj
 
 sitemap 由 `generate-sitemap.mjs` 從同一份符石資料產出，共 28 個網址：
 
-| 網址 | priority | changefreq |
+| 頁面（網址路徑） | priority | changefreq |
 | --- | --- | --- |
-| `/` | 1.0 | weekly |
-| `/app` | 0.9 | weekly |
-| `/runes/` | 0.8 | monthly |
+| 首頁（`/`） | 1.0 | weekly |
+| 占卜 app（`/app`） | 0.9 | weekly |
+| 圖鑑目錄（`/runes/`） | 0.8 | monthly |
 | 25 個符石頁 | 0.7 | monthly |
 
-`robots.txt` 指向 sitemap；`_headers` 替 `/app` 和 `/` 分別設了 CSP。
+`robots.txt` 指向 sitemap；`_headers` 替占卜 app（`/app`）和首頁（`/`）分別設了 CSP。
 
 <figure>
   <img src="/bloger/images/rune-seo-strategy/seo-structure.svg" alt="上半：runes-data.js 經 generate-rune-pages.mjs 產出 25 個符石頁與目錄頁，經 generate-sitemap.mjs 產出 28 個網址的 sitemap。下半：canonical、og:url、sitemap、站內連結都指向 /runes/fehu，/runes/fehu.html 以 308 轉過來">
@@ -105,7 +108,8 @@ sitemap 由 `generate-sitemap.mjs` 從同一份符石資料產出，共 28 個�
 
 ## 語系與內部連結
 
-介紹頁和符石頁有中英切換（資料裡也有日文），首頁依瀏覽器語言判斷，進 app 時用 `?lang` 把語系帶過去。i18n 抽成共用的 `i18n-core`，語系的 key、偵測、記憶都只有一個來源。
+介紹頁和符石頁有中英切換（資料裡也有日文），首頁依瀏覽器語言判斷，進 app 時用 `?lang` 把語系帶過去。
+i18n 抽成共用的 `i18n-core`，語系的 key、偵測、記憶都只有一個來源。
 
 內部連結的部分，首頁補了符石圖鑑的連結，符石頁之間互相連。
 

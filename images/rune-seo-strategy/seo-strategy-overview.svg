@@ -6,7 +6,7 @@
   <text x="56" y="113" font-size="12.5" fill="#dbe8df">搜尋引擎能走到每一頁</text>
   <rect x="40" y="136" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
   <circle cx="56" cy="154" r="3.5" fill="#3f6b4f"/>
-  <text x="70" y="159" font-size="13.5" fill="#2b2b2b">入口拆成 / 和 /app</text>
+  <text x="70" y="159" font-size="13.5" fill="#2b2b2b">首頁（介紹）和 /app（占卜）分開</text>
   <rect x="40" y="180" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
   <circle cx="56" cy="198" r="3.5" fill="#3f6b4f"/>
   <text x="70" y="203" font-size="13.5" fill="#2b2b2b">sitemap.xml(28 個網址)</text>
