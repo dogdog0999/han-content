@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3f6b4f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b98a3e"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" rx="16" fill="#faf9f3"/>
+
+  <!-- A -->
+  <text x="40" y="44" font-size="15" font-weight="700" fill="#2f4f3a">A　頁面和 sitemap 從同一份資料長出來</text>
+
+  <rect x="40" y="90" width="230" height="86" rx="10" fill="#f6ecd6" stroke="#b98a3e" stroke-width="2"/>
+  <text x="155" y="125" font-size="17" font-weight="700" fill="#2b2b2b" text-anchor="middle" font-family="Consolas,'Courier New',monospace">runes-data.js</text>
+  <text x="155" y="151" font-size="13" fill="#6b5a35" text-anchor="middle">24 符石 + Wyrd，唯一資料來源</text>
+
+  <path d="M270 112 H446 Q456 112 456 102 V82 Q456 72 466 72 H468" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M270 154 H446 Q456 154 456 164 V174 Q456 184 466 184 H468" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="285" y="102" font-size="11" fill="#3f6b4f" font-family="Consolas,'Courier New',monospace">generate-rune-pages.mjs</text>
+  <text x="285" y="177" font-size="11" fill="#3f6b4f" font-family="Consolas,'Courier New',monospace" dy="12">generate-sitemap.mjs</text>
+
+  <rect x="470" y="44" width="450" height="64" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+  <text x="490" y="72" font-size="15" font-weight="700" fill="#2b2b2b">25 個符石頁 + /runes/ 目錄頁</text>
+  <text x="490" y="94" font-size="13" fill="#5b5b52">h2 結構、JSON-LD、麵包屑、每頁各自的 description</text>
+
+  <rect x="470" y="150" width="450" height="64" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+  <text x="490" y="178" font-size="15" font-weight="700" fill="#2b2b2b">sitemap.xml</text>
+  <text x="490" y="200" font-size="13" fill="#5b5b52">28 個網址，帶 priority 與 changefreq</text>
+
+  <line x1="40" y1="240" x2="920" y2="240" stroke="#e3dfcb" stroke-width="1.5"/>
+
+  <!-- B -->
+  <text x="40" y="272" font-size="15" font-weight="700" fill="#2f4f3a">B　每一頁只有一種網址寫法</text>
+
+  <g font-size="14" fill="#2b2b2b">
+    <rect x="40" y="300" width="200" height="40" rx="8" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+    <text x="140" y="325" text-anchor="middle">canonical</text>
+    <rect x="260" y="300" width="200" height="40" rx="8" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+    <text x="360" y="325" text-anchor="middle">og:url</text>
+    <rect x="40" y="354" width="200" height="40" rx="8" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+    <text x="140" y="379" text-anchor="middle">sitemap</text>
+    <rect x="260" y="354" width="200" height="40" rx="8" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+    <text x="360" y="379" text-anchor="middle">站內連結</text>
+  </g>
+
+  <rect x="28" y="288" width="444" height="116" rx="12" fill="none" stroke="#b9b7a4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M472 346 H548" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="550" y="304" width="370" height="62" rx="10" fill="#f6ecd6" stroke="#b98a3e" stroke-width="2"/>
+  <text x="735" y="342" font-size="18" font-weight="700" fill="#2b2b2b" text-anchor="middle" font-family="Consolas,'Courier New',monospace">/runes/fehu</text>
+
+  <path d="M735 424 V374" fill="none" stroke="#b98a3e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <rect x="550" y="426" width="370" height="30" rx="8" fill="#ecebe0" stroke="#b9b7a4" stroke-width="1.2"/>
+  <text x="735" y="446" font-size="14" fill="#6a6a5c" text-anchor="middle" font-family="Consolas,'Courier New',monospace">/runes/fehu.html</text>
+  <text x="750" y="402" font-size="12" font-weight="700" fill="#8a6a2a">308 轉過來</text>
+</svg>
