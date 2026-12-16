@@ -1,12 +1,13 @@
 ---
 title: 幫盧恩占卜站做一輪 Cloudflare 資安防護
 date: 2026-12-16
-category: 架構筆記
+category: 盧恩符石
 tags: [Cloudflare, 資安, Workers]
 wordCount: 600
 readingTime: 3
 excerpt: 我的盧恩占卜站放在 Cloudflare 上，後面接了 LLM。這次把防護盤點一輪，也記下看到機器人流量之後，我決定先不做的事。
 badge: CF
+cover: /bloger/images/_shared/rune-cover.webp
 ---
 
 盧恩符石占卜的小站，前端放 Cloudflare Pages，API 是一支 Cloudflare Worker，解讀的部分會呼叫 LLM。
