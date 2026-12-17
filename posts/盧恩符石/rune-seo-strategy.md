@@ -3,7 +3,7 @@ title: 盧恩符石網站的 SEO 策略
 date: 2026-12-15
 category: 盧恩符石
 tags: [SEO, 盧恩符石, JSON-LD, sitemap, 結構化資料, side project]
-wordCount: 1200
+wordCount: 1300
 readingTime: 5
 excerpt: 占卜網站原本一打開就是算命畫面，搜尋引擎沒什麼文字可讀。這篇記我們補了哪些頁面、結構化資料和 sitemap，還沒有成效數據。
 badge: SEO
@@ -88,16 +88,13 @@ Article 用 `about` 指向這個 term，麵包屑也補成可以點。
 
 ## meta 與 sitemap 都由腳本產生
 
-SEO、Open Graph、Twitter、favicon、PWA 這些 meta 集中在 `inject-meta.mjs` 和 `inject-home-seo.mjs` 生成，favicon 的 `<head>` 區塊抽成一個共用常數。`og:image` 用 1200×1200 的方圖，每頁的 description 各自客製。
+SEO、Open Graph、Twitter、favicon、PWA 這些 meta 集中在 `inject-meta.mjs` 和 `inject-home-seo.mjs` 生成，favicon 的 `<head>` 區塊抽成一個共用常數。`og:image` 用 1200×630 的橫圖（Article 的結構化資料另外附一張方圖），每頁的 description 各自客製。
 
 sitemap 由 `generate-sitemap.mjs` 從同一份符石資料產出，共 28 個網址：
 
-| 頁面（網址路徑） | priority | changefreq |
-| --- | --- | --- |
-| 首頁（`/`） | 1.0 | weekly |
-| 占卜 app（`/app`） | 0.9 | weekly |
-| 圖鑑目錄（`/runes/`） | 0.8 | monthly |
-| 25 個符石頁 | 0.7 | monthly |
+網址有首頁（`/`）、占卜 app（`/app`）、圖鑑目錄（`/runes/`）和 25 個符石頁。每個網址只帶 `lastmod`，取該頁來源檔最後一次 commit 的日期。
+
+一開始我還寫了 `priority` 和 `changefreq`，後來拿掉了，因為 Google 不採用這兩個欄位，留著只會誤導維護者。
 
 `robots.txt` 指向 sitemap；`_headers` 替占卜 app（`/app`）和首頁（`/`）分別設了 CSP。
 
@@ -131,4 +128,4 @@ i18n 抽成共用的 `i18n-core`，語系的 key、偵測、記憶都只有一�
 
 ## 接下來想做（計畫，還沒做）
 
-- 到 Search Console 看收錄與查詢的實際數據，再決定下一步。
+- 到 Search Console 看收錄與查詢的實際數據，再決定下一步。（提交 sitemap 與網址審查的實際操作，記在[另一篇](/bloger/posts/盧恩符石/rune-search-indexing/)。）
