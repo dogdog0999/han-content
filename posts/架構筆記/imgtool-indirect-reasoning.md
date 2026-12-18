@@ -6,7 +6,7 @@ tags: [AI, 間接推理, imgtool, 色塊分析]
 wordCount: 700
 readingTime: 3
 excerpt: imgtool 只吐出文字、框和色塊，要拼成答案得靠 AI 自己推。這篇記下我一路糾正 pi 學到的幾件事：裁的範圍、集合差集、兩個線索打架時怎麼辦，還有它對同一個範圍連跑 110 次的那天。
-badge: AI
+badge: 間接讀圖
 ---
 
 imgtool 吐出來的只有碎片，像是幾段文字、幾個框和幾個顏色。要拼成答案，得靠 pi 自己推。工具本身的來由在 [我的本地模型看不到圖，所以我給它一組讀圖的工具](/bloger/posts/架構筆記/imgtool-read-image-without-vlm/)，零件在 [imgtool 裡面裝了什麼：幾個 CPU 跑得動的小零件，各吃多少資源](/bloger/posts/架構筆記/imgtool-architecture/)。

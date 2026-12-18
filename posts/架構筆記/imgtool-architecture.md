@@ -6,7 +6,7 @@ tags: [AI, OCR, imgtool, CPU, 插件架構]
 wordCount: 500
 readingTime: 2
 excerpt: imgtool 是我給本地 AI 讀圖用的指令列工具。每個零件都只能挑 CPU 跑得動的，這篇記下選了哪些、實測各吃多少記憶體，以及怎麼拆成可以抽換的插件。
-badge: AI
+badge: 間接讀圖
 ---
 
 我的電腦是 32GB 記憶體、AMD Radeon 890M，沒有 CUDA。所以 imgtool 的每個零件，都只能挑 CPU 上跑得動的。為什麼要做這個工具，寫在 [我的本地模型看不到圖，所以我給它一組讀圖的工具](/bloger/posts/架構筆記/imgtool-read-image-without-vlm/)。
