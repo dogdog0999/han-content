@@ -101,6 +101,11 @@ cover: /bloger/images/cama-standby-animation/cover.webp
 
 開機時先走載入畫面：吉祥物從 19 個動作裡隨機輪替（不會連續兩次一樣），圓環填滿就代表載入進度，下面寫百分比。載完它揮一下手，淡入待機錶面，進到「喚醒」。
 
+<figure>
+  <img src="/bloger/images/cama-standby-animation/loading-to-standby.gif" alt="手機上錄下的圓形螢幕：載入畫面顯示 100%，紅貓熊揮手，接著淡入待機錶面，出現日期、時間和站在地平線上的吉祥物。">
+  <figcaption>從載入畫面到待機錶面。在手機上跑網頁假板子的實錄，不是實體板子。</figcaption>
+</figure>
+
 待機裡有喚醒、變暗、夜間三個顯示狀態。變暗和夜間時碰一下，**這一下只負責喚醒**，不會順便觸發走路或進頁籤。新訊息進來就不管這些，直接跳到「新訊息」。
 
 ## 版面怎麼對齊：三套截圖
