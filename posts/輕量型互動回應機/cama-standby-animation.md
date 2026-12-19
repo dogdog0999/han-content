@@ -3,7 +3,7 @@ title: 輕量型互動回應機 - 待機動畫設計
 date: 2026-12-19
 category: 輕量型互動回應機
 tags: [cama, 待機動畫, UI 設計, 狀態機, 像素風]
-wordCount: 1700
+wordCount: 1800
 readingTime: 6
 excerpt: 我在做一台圓形螢幕的小機器，客人在 LINE 下單、店員在板子上按 OK 或拒絕。沒有訂單的時候，板子上有一隻會發呆、走路、睡覺的像素貓熊。這篇記它的待機動畫怎麼設計，以及我怎麼把版面對齊。
 badge: UI
@@ -118,7 +118,7 @@ cover: /bloger/images/cama-standby-animation/cover.webp
 
 <figure>
   <img src="/bloger/images/cama-standby-animation/buttons-overview.webp" alt="按鈕驅動總覽：九個板子畫面（斷線的待機頁、新訊息清單、新訊息詳情、回復紀錄、確認拒絕、選預計時間、自訂分鐘、跳頁、傳送失敗），每顆按鈕外面有虛線框，框的顏色代表按鈕意義，框上標著控制項 id。">
-  <figcaption>按鈕驅動只標按鈕，框的顏色是按鈕的意義，綠是確認、紅是拒絕、黃是待你處理、白是中性、藍是不屬於色塊的東西（整列、頁籤、箭頭）。</figcaption>
+  <figcaption>每個可以按的東西都有一個虛線框，框色跟著按鈕本身的顏色走：綠色是確認、紅色是拒絕、黃色是待處理、白色是中性的按鈕。藍框是沒有色塊的可按區域，像整列清單、頁籤、箭頭。</figcaption>
 </figure>
 
 每顆按鈕按下去會送出訂單動作、只切畫面，還是只是讓系統重連，我都列在對照表裡。
