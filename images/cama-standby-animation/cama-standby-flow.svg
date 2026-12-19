@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="836" viewBox="0 0 960 836" font-family="'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif">
+<defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#5b6354"/></marker><marker id="aV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#3f6b4f"/></marker><marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#b98a3e"/></marker></defs>
+<rect x="1" y="1" width="958" height="834" rx="20" fill="#faf9f3" stroke="#e7e3d5" stroke-width="1"/>
+<text x="480" y="36" text-anchor="middle" fill="#2d5139" font-size="18" font-weight="bold">流程圖:待機錶面的行為</text>
+<rect x="20" y="60" width="296" height="470" rx="14" fill="#fdfcf8" stroke="#e7e3d5" stroke-width="1.5"/>
+<text x="36" y="86" text-anchor="start" fill="#8a6520" font-size="14" font-weight="bold">① 習性:喚醒時自己動</text>
+<rect x="88" y="100" width="160" height="32" rx="16" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="168" y="120.9" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">發呆 idle</text>
+<polyline points="168,132 168,156" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="88" y="158" width="160" height="30" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="168" y="177.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">等 2.2 ~ 5.2 秒</text>
+<polyline points="168,188 168,206" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polygon points="168,206 244,238 168,270 92,238" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="168" y="242.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">隨機挑一個</text>
+<polyline points="110,254 110,300" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="104" y="282" text-anchor="end" fill="#5b6354" font-size="11.5" font-weight="normal">走路 42</text>
+<polyline points="226,254 226,300" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="232" y="282" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">其他 44</text>
+<rect x="52" y="302" width="106" height="60" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="105" y="319.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">走路</text>
+<text x="105" y="336.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">走到隨機位置</text>
+<text x="105" y="353.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">約 40 px/s</text>
+<rect x="178" y="302" width="106" height="60" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="231" y="319.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">動作</text>
+<text x="231" y="336.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">咖啡、看書、跳舞</text>
+<text x="231" y="353.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">吃、轉圈、開心</text>
+<polyline points="105,362 105,386" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polyline points="231,362 231,386" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="88" y="388" width="160" height="30" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="168" y="407.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">發呆 1.0 ~ 3.2 秒</text>
+<polyline points="88,403 36,403 36,116 86,116" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#aV)" stroke-linejoin="round"/>
+<text x="168" y="448" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">時段加權:6–11 時咖啡 ×3</text>
+<text x="168" y="466" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">12–14 時吃 ×3 · 14–18 時看書 ×2</text>
+<text x="168" y="494" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">整點(8 秒內)改揮手,見 ③</text>
+<rect x="332" y="60" width="296" height="470" rx="14" fill="#fdfcf8" stroke="#e7e3d5" stroke-width="1.5"/>
+<text x="348" y="86" text-anchor="start" fill="#8a6520" font-size="14" font-weight="bold">② 手勢:店員碰</text>
+<rect x="440" y="100" width="160" height="32" rx="16" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="520" y="120.9" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">碰一下螢幕</text>
+<polyline points="520,132 520,160" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polygon points="520,160 600,194 520,228 440,194" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="520" y="198.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">變暗或夜間?</text>
+<polyline points="440,194 412,194" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="426" y="186" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">是</text>
+<rect x="342" y="172" width="70" height="44" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="377" y="190.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">只喚醒</text>
+<text x="377" y="206.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">不做別的</text>
+<polyline points="520,228 520,262" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="528" y="250" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">否</text>
+<polygon points="520,262 600,296 520,330 440,296" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="520" y="300.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">碰在哪?</text>
+<polyline points="520,330 520,350 382,350 382,370" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polyline points="520,350 480,350 480,370" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polyline points="520,350 578,350 578,370" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="337" y="372" width="90" height="92" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="382" y="396.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="bold">點空白處</text>
+<text x="382" y="413.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">吉祥物走過去</text>
+<text x="382" y="430.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">到了發呆一下</text>
+<text x="382" y="447.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">再接回 ①</text>
+<rect x="435" y="372" width="90" height="92" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="480" y="396.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="bold">點吉祥物</text>
+<text x="480" y="413.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">隨機打招呼</text>
+<text x="480" y="430.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">嗨、跳舞、</text>
+<text x="480" y="447.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">開心、轉圈</text>
+<rect x="533" y="372" width="90" height="92" rx="10" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="578" y="396.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="bold">點日期、時間</text>
+<text x="578" y="413.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">或下半部上滑</text>
+<text x="578" y="430.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">進頁籤</text>
+<text x="578" y="447.35" text-anchor="middle" fill="#232a20" font-size="11" font-weight="normal">(見 ④)</text>
+<text x="345" y="484" text-anchor="start" fill="#5b6354" font-size="11" font-weight="normal">上滑:起點在下半部、</text>
+<text x="345" y="500" text-anchor="start" fill="#5b6354" font-size="11" font-weight="normal">≥ 60px、0.8 秒內才算</text>
+<text x="345" y="516" text-anchor="start" fill="#5b6354" font-size="11" font-weight="normal">輕點:0.5 秒內才算點</text>
+<rect x="644" y="60" width="296" height="470" rx="14" fill="#fdfcf8" stroke="#e7e3d5" stroke-width="1.5"/>
+<text x="660" y="86" text-anchor="start" fill="#8a6520" font-size="14" font-weight="bold">③ 系統自己發生</text>
+<rect x="692" y="100" width="100" height="30" rx="15" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="742" y="119.55" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">整點</text>
+<polyline points="742,130 742,148" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="664" y="150" width="156" height="44" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="742" y="167.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="bold">吉祥物揮手(hi)</text>
+<text x="742" y="184.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">變暗、夜間時不揮</text>
+<rect x="692" y="214" width="100" height="30" rx="15" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="742" y="233.375" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="bold">沒人碰 30 秒</text>
+<polyline points="742,244 742,260" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polygon points="742,260 812,292 742,324 672,292" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="742" y="288.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">夜間時段?</text>
+<text x="742" y="303.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">23–6 時</text>
+<polyline points="690,308 690,346" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="684" y="330" text-anchor="end" fill="#5b6354" font-size="11.5" font-weight="normal">否</text>
+<polyline points="794,308 794,346" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="800" y="330" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">是</text>
+<rect x="654" y="348" width="114" height="66" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="711" y="368.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">變暗 dim</text>
+<text x="711" y="385.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">亮度 0.42</text>
+<text x="711" y="402.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">吉祥物只發呆</text>
+<rect x="772" y="348" width="160" height="66" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="852" y="368.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">夜間 night</text>
+<text x="852" y="385.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">亮度 0.3</text>
+<text x="852" y="402.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">睡覺、冒 zzz</text>
+<text x="792" y="438" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">碰一下 → 回喚醒(見 ②)</text>
+<rect x="692" y="456" width="100" height="30" rx="15" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="742" y="475.375" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="bold">新訊息進來</text>
+<rect x="814" y="452" width="118" height="38" rx="10" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="873" y="467.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="bold">跳到新訊息</text>
+<text x="873" y="483.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">不管亮度</text>
+<polyline points="792,471 812,471" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="20" y="548" width="920" height="268" rx="14" fill="#fdfcf8" stroke="#e7e3d5" stroke-width="1.5"/>
+<text x="36" y="574" text-anchor="start" fill="#8a6520" font-size="14" font-weight="bold">④ 頁籤與回到錶面</text>
+<rect x="540" y="600" width="180" height="56" rx="10" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="630" y="622.875" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">頁籤</text>
+<text x="630" y="641.875" text-anchor="middle" fill="#232a20" font-size="12.5" font-weight="normal">新訊息 | 回復紀錄</text>
+<polyline points="578,464 578,598" fill="none" stroke="#b98a3e" stroke-width="2" marker-end="url(#aD)" stroke-linejoin="round"/>
+<polyline points="873,490 873,566 690,566 690,598" fill="none" stroke="#b98a3e" stroke-width="2" marker-end="url(#aD)" stroke-linejoin="round"/>
+<text x="700" y="584" text-anchor="start" fill="#8a6520" font-size="11" font-weight="normal">新訊息進來也會到這</text>
+<polyline points="540,628 464,628" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<polygon points="332,588 462,628 332,668 202,628" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="332" y="623.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">店員正在處理訂單?</text>
+<text x="332" y="640.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">(詳情、確認拒絕、選時間…)</text>
+<polyline points="202,628 182,628" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="192" y="618" text-anchor="middle" fill="#5b6354" font-size="11.5" font-weight="normal">否</text>
+<rect x="26" y="604" width="156" height="48" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="104" y="623.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">放著不動 12 秒</text>
+<text x="104" y="640.7" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">或往下滑</text>
+<polyline points="104,652 104,708" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<rect x="26" y="710" width="156" height="64" rx="10" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="104" y="728.2" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="bold">回到待機錶面</text>
+<text x="104" y="746.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="normal">狀態:喚醒</text>
+<text x="104" y="764.2" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="normal">接回 ① 發呆</text>
+<polyline points="332,668 332,708" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="340" y="692" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">是</text>
+<rect x="222" y="710" width="220" height="64" rx="10" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="332" y="728.025" text-anchor="middle" fill="#232a20" font-size="13" font-weight="bold">不自動回</text>
+<text x="332" y="746.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">避免處理到一半被拉走而漏回訂單</text>
+<text x="332" y="764.025" text-anchor="middle" fill="#232a20" font-size="11.5" font-weight="normal">店員處理完或自己返回才離開</text>
+<rect x="520" y="696" width="400" height="100" rx="10" fill="#fdfcf8" stroke="#e7e3d5" stroke-width="1"/>
+<text x="540" y="720" text-anchor="start" fill="#232a20" font-size="12" font-weight="bold">哪些算「處理中」(watchface-behavior.json 登記)</text>
+<text x="540" y="744" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">處理中(不自動回):新訊息詳情、確認拒絕、選預計時間、</text>
+<text x="540" y="762" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">自訂分鐘、跳頁、送出中、傳送失敗</text>
+<text x="540" y="780" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">沒操作(自動回):待機、新訊息清單、回復紀錄、回復紀錄詳情</text>
+</svg>
