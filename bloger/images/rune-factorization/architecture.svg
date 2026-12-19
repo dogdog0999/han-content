@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="664" viewBox="0 0 1200 664" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#3f6b4f"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#8a8672"/>
+    </marker>
+  </defs>
+
+  <!-- 底 -->
+  <rect width="1200" height="664" rx="16" fill="#faf9f3"/>
+
+  <!-- 標題 -->
+  <text x="600" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#2b3a31">四石陣 194 萬種組合：因式分解架構</text>
+
+  <!-- 上：硬窮舉 -->
+  <rect x="40" y="80" width="1120" height="104" rx="12" fill="#ece9dc" stroke="#cfcbb6"/>
+  <text x="64" y="108" font-size="18" font-weight="700" fill="#6b6753">硬窮舉（乘法）</text>
+  <rect x="1036" y="92" width="100" height="26" rx="13" fill="#b98a3e"/>
+  <text x="1086" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">無法預先窮舉</text>
+
+  <!-- 四顆符石 -->
+  <g fill="#f1f0e6" stroke="#cfcbb6">
+    <rect x="64" y="122" width="40" height="46" rx="8"/>
+    <rect x="140" y="122" width="40" height="46" rx="8"/>
+    <rect x="216" y="122" width="40" height="46" rx="8"/>
+    <rect x="292" y="122" width="40" height="46" rx="8"/>
+  </g>
+  <g fill="none" stroke="#3f6b4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 130 V160"/>
+    <path d="M150 130 V160 M150 130 L170 142 V160"/>
+    <path d="M226 130 V160 M226 130 L244 138 L226 145 L244 153 L226 160"/>
+    <path d="M302 130 V160 M302 143 L320 132 M302 155 L320 144"/>
+  </g>
+  <g font-size="22" fill="#8a8672" text-anchor="middle">
+    <text x="122" y="154">×</text>
+    <text x="198" y="154">×</text>
+    <text x="274" y="154">×</text>
+  </g>
+  <text x="384" y="140" font-size="17" fill="#4a4a3d">25 顆符石、41 種狀態，四個位置各取一顆</text>
+  <text x="384" y="170" font-size="22" font-weight="700" fill="#2b3a31">= 1,942,800 種組合，每種一篇解讀</text>
+
+  <!-- 往下 -->
+  <path d="M600 190 V216" stroke="#3f6b4f" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+  <text x="618" y="209" font-size="15" fill="#3f6b4f" font-weight="700">拆成互不干涉的加法模組</text>
+
+  <!-- 下：因式分解 -->
+  <rect x="40" y="222" width="1120" height="418" rx="12" fill="#eaf1ea" stroke="#b9cdbd"/>
+  <text x="64" y="254" font-size="18" font-weight="700" fill="#3f6b4f">因式分解：乘法 → 加法，194 萬篇縮成 284 段素材（約 6,800 倍）</text>
+
+  <!-- 輸入 -->
+  <rect x="64" y="322" width="184" height="240" rx="10" fill="#ffffff" stroke="#b9cdbd"/>
+  <text x="156" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#2b3a31">輸入四石陣</text>
+  <g fill="#f1f0e6" stroke="#cfcbb6">
+    <rect x="82" y="372" width="148" height="36" rx="8"/>
+    <rect x="82" y="418" width="148" height="36" rx="8"/>
+    <rect x="82" y="464" width="148" height="36" rx="8"/>
+    <rect x="82" y="510" width="148" height="36" rx="8"/>
+  </g>
+  <g font-size="15" fill="#4a4a3d" text-anchor="middle">
+    <text x="156" y="396">總體建議</text>
+    <text x="156" y="442">過去</text>
+    <text x="156" y="488">當下</text>
+    <text x="156" y="534">未來</text>
+  </g>
+
+  <path d="M250 442 H292" stroke="#3f6b4f" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 四個加法模組 -->
+  <rect x="296" y="272" width="440" height="340" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="2"/>
+  <text x="516" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#3f6b4f">四個加法模組</text>
+
+  <g fill="#f1f0e6" stroke="#cfcbb6">
+    <rect x="314" y="316" width="404" height="46" rx="8"/>
+    <rect x="314" y="368" width="404" height="46" rx="8"/>
+    <rect x="314" y="420" width="404" height="46" rx="8"/>
+    <rect x="314" y="472" width="404" height="46" rx="8"/>
+  </g>
+  <g font-size="16" fill="#2b3a31">
+    <text x="332" y="345">單石位置語庫</text>
+    <text x="332" y="397">趨勢斜率骨架</text>
+    <text x="332" y="449">元素互動矩陣</text>
+    <text x="332" y="501">衝突係數總結</text>
+  </g>
+  <g font-size="15" font-weight="700" fill="#3f6b4f" text-anchor="end">
+    <text x="700" y="345">41 × 4 = 164 段</text>
+    <text x="700" y="397">3 × 3 = 9 種</text>
+    <text x="700" y="449">5 × 5 = 25 組</text>
+    <text x="700" y="501">3 × 2 = 6 框架</text>
+  </g>
+
+  <rect x="314" y="530" width="404" height="64" rx="8" fill="#f7efdc" stroke="#b98a3e"/>
+  <text x="516" y="557" text-anchor="middle" font-size="14" fill="#6b5320">每個模組備 k = 3 種語氣</text>
+  <text x="516" y="582" text-anchor="middle" font-size="18" font-weight="700" fill="#6b5320">164 + 3 × (9 + 25 + 6) = 284 段</text>
+
+  <path d="M738 442 H776" stroke="#3f6b4f" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 引擎草稿 -->
+  <rect x="780" y="366" width="172" height="152" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="2"/>
+  <text x="866" y="402" text-anchor="middle" font-size="18" font-weight="700" fill="#2b3a31">引擎草稿</text>
+  <g font-size="14" fill="#4a4a3d" text-anchor="middle">
+    <text x="866" y="436">依牌組挑素材</text>
+    <text x="866" y="460">串成結構化 draft</text>
+    <text x="866" y="484">不判斷好壞</text>
+  </g>
+
+  <path d="M954 442 H990" stroke="#3f6b4f" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- 小型 AI -->
+  <rect x="994" y="366" width="146" height="152" rx="10" fill="#3f6b4f"/>
+  <text x="1067" y="402" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">小型 AI 潤飾</text>
+  <g font-size="14" fill="#e6efe8" text-anchor="middle">
+    <text x="1067" y="436">補文采與隱喻</text>
+    <text x="1067" y="460">詮釋空間</text>
+    <text x="1067" y="484">留給模型</text>
+  </g>
+</svg>

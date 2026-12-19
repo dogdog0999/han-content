@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="630" viewBox="0 0 800 630" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b6a5f"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#3f6b4f"/>
+    </marker>
+  </defs>
+
+  <!-- 底 -->
+  <rect width="800" height="630" rx="16" fill="#faf9f3"/>
+
+  <!-- 列 1：寫入 -->
+  <rect x="30" y="40" width="130" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="95" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">手機（我）</text>
+  <text x="95" y="92" text-anchor="middle" font-size="12" fill="#6b6a5f">Daily 發文頁</text>
+
+  <rect x="250" y="40" width="210" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="355" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">han-daily Worker</text>
+  <text x="355" y="92" text-anchor="middle" font-size="12" fill="#6b6a5f">Access 擋門，Worker 再驗 JWT</text>
+
+  <rect x="560" y="40" width="210" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="665" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">私有 repo</text>
+  <text x="665" y="92" text-anchor="middle" font-size="12" fill="#6b6a5f">專用分支：四種狀態、圖片原檔</text>
+
+  <line x1="162" y1="80" x2="248" y2="80" stroke="#6b6a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="205" y="70" text-anchor="middle" font-size="12" fill="#6b6a5f">發文／管理</text>
+  <line x1="462" y1="80" x2="558" y2="80" stroke="#6b6a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="510" y="70" text-anchor="middle" font-size="12" fill="#6b6a5f">全部都存</text>
+
+  <!-- 列 2：公開時才發生的事（唯一的強調色）＋ 規劃中的排程 -->
+  <rect x="30" y="180" width="130" height="80" rx="10" fill="#faf9f3" stroke="#8a8776" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="95" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">Cron Triggers</text>
+  <text x="95" y="232" text-anchor="middle" font-size="12" fill="#6b6a5f">規劃中，尚未設定</text>
+  <path d="M160 220H205V100H248" fill="none" stroke="#6b6a5f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="195" y="156" text-anchor="end" font-size="12" fill="#6b6a5f">定時呼叫</text>
+
+  <line x1="355" y1="122" x2="355" y2="178" stroke="#3f6b4f" stroke-width="2" marker-end="url(#g)"/>
+  <text x="367" y="155" font-size="12" font-weight="700" fill="#3f6b4f">按「發布」</text>
+
+  <rect x="250" y="180" width="210" height="80" rx="10" fill="#e8efe9" stroke="#3f6b4f" stroke-width="2"/>
+  <text x="355" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#3f6b4f">只留 5 欄</text>
+  <text x="355" y="228" text-anchor="middle" font-size="12" fill="#2d2d2a">id、text、images</text>
+  <text x="355" y="244" text-anchor="middle" font-size="12" fill="#2d2d2a">createdAt、publishedAt</text>
+
+  <line x1="462" y1="220" x2="558" y2="220" stroke="#3f6b4f" stroke-width="2" marker-end="url(#g)"/>
+  <text x="510" y="210" text-anchor="middle" font-size="12" font-weight="700" fill="#3f6b4f">背景複製</text>
+
+  <rect x="560" y="180" width="210" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="665" y="212" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">han-content（公開 repo）</text>
+  <text x="665" y="232" text-anchor="middle" font-size="12" fill="#6b6a5f">只有已公開的副本與圖</text>
+
+  <!-- 列 3：讀取 -->
+  <rect x="30" y="320" width="130" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="95" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">訪客</text>
+  <text x="95" y="372" text-anchor="middle" font-size="12" fill="#6b6a5f">只看得到公開的</text>
+
+  <rect x="250" y="320" width="210" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="355" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">前台頁 /bloger/daily/</text>
+  <text x="355" y="372" text-anchor="middle" font-size="12" fill="#6b6a5f">靜態頁，不直接碰 GitHub</text>
+
+  <rect x="560" y="320" width="210" height="80" rx="10" fill="#ffffff" stroke="#8a8776" stroke-width="1.5"/>
+  <text x="665" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">han-daily-pub Worker</text>
+  <text x="665" y="372" text-anchor="middle" font-size="12" fill="#6b6a5f">只讀公開檔，轉給前台</text>
+
+  <line x1="162" y1="360" x2="248" y2="360" stroke="#6b6a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="205" y="350" text-anchor="middle" font-size="12" fill="#6b6a5f">開啟</text>
+  <line x1="462" y1="360" x2="558" y2="360" stroke="#6b6a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="510" y="350" text-anchor="middle" font-size="12" fill="#6b6a5f">要資料</text>
+
+  <line x1="665" y1="318" x2="665" y2="262" stroke="#6b6a5f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="677" y="294" font-size="12" fill="#6b6a5f">讀 raw 檔</text>
+
+  <!-- 列 4：外部影片平台（只存在於連結裡） -->
+  <line x1="355" y1="402" x2="355" y2="448" stroke="#6b6a5f" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="367" y="430" font-size="12" fill="#6b6a5f">點連結卡離站</text>
+
+  <rect x="250" y="450" width="210" height="80" rx="10" fill="#faf9f3" stroke="#8a8776" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="355" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d2a">外部影片平台</text>
+  <text x="355" y="502" text-anchor="middle" font-size="12" fill="#6b6a5f">只以網址存在於文字裡，不儲存</text>
+
+  <!-- 底部備註 -->
+  <line x1="30" y1="552" x2="770" y2="552" stroke="#d9d6c3" stroke-width="1"/>
+  <text x="30" y="577" font-size="12" fill="#6b6a5f">● 只有通過 Access 的我能呼叫寫入端點；GitHub 金鑰放在 Cloudflare，瀏覽器看不到</text>
+  <text x="30" y="597" font-size="12" fill="#6b6a5f">● 欄位白名單、10 張圖上限、JPEG 檢查都在 Worker 擋，前端繞不過</text>
+  <text x="30" y="617" font-size="12" fill="#6b6a5f">● 寫入衝突自動重試；資料格式不對就停寫，不覆蓋</text>
+</svg>

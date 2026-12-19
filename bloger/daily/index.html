@@ -1,0 +1,2136 @@
+<!doctype html>
+<!--
+  ══════════════════════════════════════════════════════════════
+  Daily 前台 — 設定只改這裡（也在下方程式碼最上方的 CONFIG）
+  只要改兩個值：
+    1. owner  ：你的 GitHub 帳號
+    2. branch ：han-content 裡放公開貼文的固定分支名
+  repo 預設 han-content、postsPath 預設 data/posts.json，通常不用改。
+  也可以先用網址參數測試，不改檔案： ?owner=你的帳號&branch=分支名
+  ══════════════════════════════════════════════════════════════
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Daily — 日常短文與照片，公開日記。" />
+<link rel="icon" type="image/svg+xml" href="/bloger/assets/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet" />
+<title>Daily</title>
+<style>
+
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5f0; --surface:#fffefa; --surface-2:#f1eee6;
+    --text:#403d38; --text-2:#8b857b; --text-3:#b6b0a4;
+    --line:#e9e5db; --line-soft:#f0ede4; --chip:#f0ede5; --chip-text:#5d594f;
+    --input-bg:#f1eee6; --skeleton:#ece8de; --skeleton-2:#f4f1ea;
+    --accent:#7d9c8a; --accent-deep:#5f8271; --accent-soft:rgba(125,156,138,.13); --on-accent:#fffefa;
+    --error-bg:#faf1ee; --error-text:#9c5a4c; --error-line:#ecd5cd;
+    --shadow:0 1px 2px rgba(74,66,52,.04),0 6px 18px rgba(74,66,52,.05);
+    --overlay:rgba(32,32,30,.94);
+    --star-alt:#b98a3e;                       /* 點擊灑星的第二色(金),亮暗模式共用 */
+    --num-halo:rgba(255,254,250,.92);         /* 月曆日期數字的底光:跟 --surface 同色,壓住後面的浮水印 */
+    --sun:#c08552;                            /* 月曆星期列的「日」 */
+    --yt-red:#e2574c; --yt-red-deep:#cf463a;  /* 歌單封面的播放鈕(YouTube 紅,亮暗共用) */
+    --radius:18px;
+    --serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;
+    --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Microsoft JhengHei",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#262624; --surface:#2f2f2d; --surface-2:#353532;
+      --text:#e9e7e1; --text-2:#a3a099; --text-3:#74716b;
+      --line:#3d3d3a; --line-soft:#363633; --chip:#353532; --chip-text:#cfccc4;
+      --input-bg:#353532; --skeleton:#353532; --skeleton-2:#3d3d3a;
+      --accent:#9dbfab; --accent-deep:#b3cdbb; --accent-soft:rgba(157,191,171,.14); --on-accent:#262624;
+      --error-bg:#38291f; --error-text:#e0a894; --error-line:#57403a;
+      --shadow:0 1px 2px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.22);
+      --num-halo:rgba(47,47,45,.92);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; height:100%}
+  /* 頁面滾軸:比照主站 base.css(細、圓、半透明),顏色換成日記的鼠尾草綠;橫向卷軸自己用 display:none 藏 */
+  html{scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--accent) 50%, transparent) transparent}
+  ::-webkit-scrollbar{width:11px; height:11px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{
+    background:color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius:999px; border:3px solid var(--bg); background-clip:padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb, var(--accent) 70%, transparent); background-clip:padding-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans);
+    line-height:1.8; font-size:16px; font-weight:400;
+    height:100%; overflow:hidden;   /* 整頁不捲:捲動的是中間的 .scroller(下方 .app 外殼) */
+  }
+  button,[role="button"]{min-height:44px; min-width:44px}
+  a{color:inherit; text-decoration:underline; text-underline-offset:3px; word-break:break-all}
+
+  .wrap{max-width:700px; margin:0 auto; padding:0 20px 72px}
+
+  /* App 外殼(IG 式):上方站名列固定、下方 footer 固定,只有中間的內容區在捲。
+     月份圈跟著內容捲走,日記/照片/月曆分頁捲到上緣就黏住。
+     --sbw(捲軸寬)、--scroller-h、--tabs-h 由頁面底部的 syncShell() 量出來寫進 :root。 */
+  .app{height:100vh; height:100dvh; display:flex; flex-direction:column}
+  .topbar{flex:none; background:var(--bg); border-bottom:1px solid var(--line-soft); padding-right:var(--sbw,0px)}
+  .topbar .wrap{padding-bottom:6px}
+  .scroller{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+  .tabs-bar{position:sticky; top:0; z-index:4; background:var(--bg); padding:14px 0 10px}
+  @media (max-width:480px){ .wrap{padding-left:16px; padding-right:16px} }
+
+  /* Cover header */
+  header.top{padding:8px 2px 0; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .wordmark{font-size:30px; font-weight:500; letter-spacing:.03em; line-height:1.2; margin:0; white-space:nowrap}
+  .brand{display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:inherit; flex:none}
+  .brand-logo{display:block; width:36px; height:36px; flex:none}
+  .brand:hover .wordmark{opacity:.72}
+  .backlink{display:inline-block; margin:16px 2px 2px; color:var(--text-2); text-decoration:none; font-size:14px; letter-spacing:.04em; transition:color .15s ease}
+  .backlink:hover{color:var(--text)}
+
+
+  /* Search — 右上角可展開的小搜尋框（比照主站放大鏡 → 往左展開膠囊） */
+  .headsearch{position:relative; flex:0 1 auto; min-width:0}   /* 窄螢幕展開搜尋時由搜尋框讓出寬度,站名不換行 */
+  .search-wrap{display:flex; align-items:center; min-width:0; border-radius:999px; background:transparent; transition:background .2s ease}
+  .hs-toggle{
+    flex:none; width:38px; height:38px; min-width:38px; border:none; background:none; color:var(--text-2);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:50%; padding:0; transition:color .2s ease;
+  }
+  .hs-toggle svg{width:18px; height:18px}
+  .hs-toggle:hover{color:var(--accent-deep)}
+  #searchInput{
+    width:0; min-width:0; height:38px; border:none; background:none; color:var(--text); outline:none;
+    font-size:15px; font-family:inherit; padding:0; opacity:0; appearance:none; -webkit-appearance:none;
+    transition:width .26s ease, opacity .2s ease, padding .26s ease;
+  }
+  #searchInput::placeholder{color:var(--text-3)}
+  #searchInput::-webkit-search-cancel-button,#searchInput::-webkit-search-decoration{display:none;-webkit-appearance:none}
+  #clearSearch{
+    flex:none; width:30px; height:30px; min-width:30px; border:none; border-radius:50%; background:transparent;
+    color:var(--text-2); font-size:14px; cursor:pointer; display:none; align-items:center; justify-content:center;
+  }
+  .headsearch.is-open .search-wrap{background:var(--input-bg)}
+  .headsearch.is-open .hs-toggle{color:var(--accent-deep)}
+  .headsearch.is-open #searchInput{width:clamp(150px,42vw,230px); opacity:1; padding:0 2px 0 14px}
+  .headsearch.is-open #clearSearch.show{display:flex}
+
+  /* Calendar */
+  .cal-section{margin-top:18px; border-radius:var(--radius); padding:8px 16px 14px; background:var(--surface); box-shadow:var(--shadow)}
+  .cal-topbar{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .cal-toggle{
+    border:none; background:transparent; color:var(--text); font-family:inherit; font-size:15px; font-weight:500; letter-spacing:.06em;
+    padding:6px 4px; cursor:pointer; display:flex; align-items:center; gap:7px; min-height:44px;
+  }
+  .cal-toggle .chev{font-size:11px; color:var(--text-3); transition:transform .18s ease; display:inline-block}
+  .cal-section.closed .cal-toggle .chev{transform:rotate(-90deg)}
+  .cal-top-summary{color:var(--text-3); font-size:13px; white-space:nowrap}
+  .cal-body{padding-top:2px}
+  .cal-section.closed .cal-body{display:none}
+  .cal-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .cal-nav{
+    width:44px; height:44px; border:none; border-radius:50%; background:transparent; color:var(--text-2);
+    font-size:24px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .cal-nav:active{background:var(--input-bg)}
+  .cal-title{text-align:center; flex:1; min-width:0}
+  .cal-title h2{font-size:16px; font-weight:500; margin:0; display:inline; letter-spacing:.04em}
+  .cal-title .cal-count{color:var(--text-3); font-size:13px; margin-left:8px; white-space:nowrap}
+  .cal-today-btn{
+    display:none; margin:2px auto 0; border:1px solid var(--accent); background:transparent; color:var(--accent-deep);
+    font-size:12.5px; font-weight:500; padding:0 12px; height:30px; min-height:30px; border-radius:999px; cursor:pointer;
+  }
+  .cal-today-btn.show{display:block}
+  .cal-week{display:grid; grid-template-columns:repeat(7,1fr); margin-top:8px}
+  .cal-week span{text-align:center; font-size:12px; color:var(--text-3); padding:4px 0}
+  .cal-week span:first-child{color:var(--sun)}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr)}
+  .cal-cell{min-height:48px}
+  /* 有日記的日子:數字後面墊一張超淡浮水印風景,依當日篇數分三階(1 嫩芽 / 2 小丘 / 3 篇以上森林)。
+     沒有圓點、圓底或圈;今天只把浮水印染暖,點選=數字加粗+浮水印略深。 */
+  .cal-day{
+    position:relative; width:100%; min-width:0; height:48px; min-height:48px; border:none; background:transparent; color:var(--text);
+    display:grid; place-items:center; padding:0; cursor:pointer; border-radius:12px; font-family:inherit;
+  }
+  .cal-day.no-post{cursor:default}
+  .cal-day .cal-num{
+    position:relative; z-index:1; font-size:14px; line-height:1; font-weight:600;
+    text-shadow:0 0 5px var(--num-halo), 0 0 9px var(--num-halo), 0 1px 2px var(--num-halo);
+  }
+  .cal-day.muted{cursor:default}
+  .cal-day.muted .cal-num{color:var(--text-3); font-weight:500; text-shadow:none}
+  .cal-day .wm{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; overflow:hidden;
+    display:grid; place-items:center; pointer-events:none;
+  }
+  .cal-day .wm img{
+    display:block; width:38px; height:38px; object-fit:contain; opacity:.20;
+    filter:saturate(.32) brightness(1.14) contrast(.86);
+  }
+  .cal-day.today .wm img{opacity:.42; filter:saturate(.55) sepia(.28) brightness(1.08) contrast(.9)}
+  .cal-day.selected .cal-num{font-weight:800}
+  .cal-day.selected .wm img{opacity:.5}
+  .cal-day.today.selected .wm img{opacity:.58}
+  @media (hover:hover){ .cal-day.has-post:hover{background:var(--surface-2)} }
+  .cal-hint{min-height:20px; margin:4px 0 0; text-align:center; font-size:12.5px; color:var(--text-3)}
+  @media (prefers-reduced-motion: reduce){ .cal-toggle .chev{transition:none} }
+
+  .day-filter{
+    margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--accent-soft); border-radius:12px; padding:8px 8px 8px 16px; font-size:14px;
+  }
+  .day-filter .df-label{color:var(--text); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .day-filter .df-count{color:var(--text-2); font-weight:400; font-size:13px; margin-left:6px}
+  .day-filter button{
+    border:none; background:var(--surface); color:var(--text); font-size:13.5px; font-weight:500;
+    border-radius:999px; padding:0 14px; height:36px; min-height:36px; cursor:pointer; flex:0 0 auto;
+  }
+
+
+  /* Month circles */
+  .circles{margin-top:16px}
+  .circles-row{
+    display:flex; gap:14px; overflow-x:auto; padding:4px 2px 8px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .circles-row::-webkit-scrollbar{display:none}
+  .circle-item{
+    flex:0 0 auto; width:62px; border:none; background:transparent; padding:0; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:6px; min-height:0;
+  }
+  .circle-ring{
+    width:56px; height:56px; border-radius:50%; padding:2.5px;
+    border:1.5px solid var(--line); background:transparent; display:block;
+  }
+  .circle-item.selected .circle-ring{border-color:var(--accent)}
+  .circle-face{
+    width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--chip);
+    display:flex; align-items:center; justify-content:center;
+    font-size:17px; font-weight:500; color:var(--text-2);
+  }
+  .circle-face img{width:100%; height:100%; object-fit:cover; display:block}
+  .circle-face.all{font-size:13px; font-weight:500; color:var(--text-2)}
+  .circle-label{font-size:12px; color:var(--text-2); line-height:1.2; white-space:nowrap}
+  .circle-item.selected .circle-label{color:var(--accent-deep); font-weight:500}
+
+  /* Tabs — soft segmented control */
+  .tabs{
+    display:flex; gap:4px; background:var(--chip); border-radius:999px; padding:4px;
+  }
+  .tab{
+    flex:1; border:none; background:transparent; color:var(--text-2); cursor:pointer;
+    font-size:14.5px; font-weight:500; font-family:inherit; letter-spacing:.06em; padding:8px 0; min-height:42px;
+    border-radius:999px;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .tab svg{width:16px; height:16px}
+  .tab.active{color:var(--text); background:var(--surface); box-shadow:0 1px 4px rgba(74,66,52,.1)}
+
+  /* Photo wall */
+  .photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px}
+  .photo-cell{
+    border:none; padding:0; margin:0; background:var(--surface-2); cursor:zoom-in; display:block;
+    aspect-ratio:1; overflow:hidden; border-radius:12px; min-height:0; min-width:0; position:relative;
+  }
+  .photo-cell img{width:100%; height:100%; object-fit:cover; display:block}
+  .photo-cell .time-badge{
+    position:absolute; top:8px; right:8px; color:#fff; font-size:11px; font-weight:500;
+    background:rgba(40,38,34,.5); border-radius:999px; padding:1px 7px; pointer-events:none;
+  }
+
+  article.post.flash{animation:flashBg 1.8s ease}
+  @keyframes flashBg{0%{background:var(--accent-soft)}100%{background:var(--surface)}}
+  @media (prefers-reduced-motion: reduce){ article.post.flash{animation:none} }
+  .lb-jump{
+    margin-top:10px; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff;
+    font-size:13.5px; font-weight:500; border-radius:999px; padding:0 16px; height:38px; min-height:38px; cursor:pointer;
+  }
+
+  /* Month divider — quiet label */
+  .month-divider{
+    display:flex; align-items:center; gap:12px; margin:44px 2px 2px;
+  }
+  .month-divider:first-child{margin-top:30px}
+  .month-divider::after{content:""; flex:1; border-top:1px solid var(--line)}
+  .md-label{font-size:14px; font-weight:500; letter-spacing:.1em; color:var(--text-2); white-space:nowrap}
+
+  /* Day header — small, quiet date */
+  .day-page{margin-top:4px}
+  .day-head{
+    display:flex; align-items:center; gap:12px; margin:26px 2px 0;
+  }
+  .day-page:first-of-type .day-head{margin-top:18px}
+  .day-head.has-album{cursor:pointer}
+  .day-date{font-size:15.5px; font-weight:500; letter-spacing:.03em; white-space:nowrap}
+  .day-dow{font-size:13px; font-weight:300; color:var(--text-2); white-space:nowrap}
+  .day-rel{
+    font-size:11.5px; font-weight:500; color:var(--accent-deep); background:var(--accent-soft);
+    border-radius:999px; padding:2px 9px; white-space:nowrap;
+  }
+  .album-link{
+    flex:0 0 auto; margin-left:auto; border:none; background:var(--chip); color:var(--text-2);
+    font-size:13px; font-weight:500; border-radius:999px; padding:0 14px; height:36px; min-height:36px; cursor:pointer; white-space:nowrap;
+  }
+  .album-link:active{background:var(--accent-soft); color:var(--accent-deep)}
+
+  /* Photo tab date segments */
+  .photo-day-section{margin-top:24px}
+  .photo-day-section:first-child{margin-top:10px}
+  .photo-day-head{
+    width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:none; background:transparent; color:var(--text); padding:8px 2px 10px; cursor:pointer; text-align:left; min-height:48px; font-family:inherit;
+  }
+  .photo-day-head.no-album{cursor:default}
+  .photo-day-head .pd-left{display:flex; align-items:baseline; gap:9px; min-width:0}
+  .photo-day-head .pd-date{font-size:15.5px; font-weight:500}
+  .photo-day-head .pd-dow{color:var(--text-2); font-weight:300; font-size:13px}
+  .photo-day-head .pd-right{color:var(--text-3); font-size:12.5px; white-space:nowrap}
+  .photo-day-head .pd-right strong{color:var(--text-2); font-weight:500}
+  .photo-grid-seg{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:4px}
+
+  /* Day album overlay */
+  .album-view{
+    position:fixed; inset:0; z-index:90; background:var(--bg); color:var(--text);
+    overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  }
+  .album-view[hidden]{display:none !important}
+  .album-inner{max-width:680px; margin:0 auto; padding:0 20px 72px}
+  .album-top{
+    position:sticky; top:0; z-index:5; background:var(--bg);
+    display:flex; align-items:flex-start; gap:10px; padding:16px 0 12px;
+  }
+  .album-back{
+    flex:0 0 auto; border:none; background:var(--chip); color:var(--text);
+    font-size:14px; font-weight:500; border-radius:999px; padding:0 16px; height:40px; min-height:40px; cursor:pointer;
+  }
+  .album-title-wrap{flex:1; min-width:0; padding-top:4px}
+  .album-title-wrap h2{font-size:20px; font-weight:500; margin:0; line-height:1.35}
+  .album-title-wrap p{margin:2px 0 0; color:var(--text-2); font-weight:300; font-size:13.5px; line-height:1.5}
+  .album-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px}
+  .album-note{color:var(--text-3); font-size:12.5px; margin:14px 0 0; line-height:1.6}
+
+  /* 相簿時間軸：依發文時間分組 */
+  .album-timeline{margin-top:14px; position:relative}
+  .album-tl-group{position:relative; padding-left:24px; margin-top:26px}
+  .album-tl-group:first-child{margin-top:4px}
+  .album-tl-group::before{content:""; position:absolute; left:5px; top:9px; bottom:-26px; width:2px; background:var(--line); border-radius:2px}
+  .album-tl-group:last-child::before{bottom:auto; height:calc(100% - 9px)}
+  .album-tl-head{position:relative; display:flex; align-items:baseline; gap:10px; margin:0 0 10px}
+  .album-tl-head::before{content:""; position:absolute; left:-24px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--accent-deep); box-shadow:0 0 0 3px var(--bg)}
+  .tl-time{font-size:15px; font-weight:500; color:var(--text); letter-spacing:.02em; white-space:nowrap}
+  .tl-count{margin-left:auto; font-size:12.5px; font-weight:300; color:var(--text-3); white-space:nowrap}
+  .album-tl-group .album-grid{margin-top:0}
+
+  /* Post — soft card */
+  article.post{
+    background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:18px 20px 20px; margin-top:12px;
+    scroll-margin-top:calc(var(--tabs-h,66px) + 12px);   /* 「在日記中查看」捲到定位時,別被黏住的分頁列蓋住 */
+  }
+  .post-time{
+    color:var(--text-3); font-size:12.5px; font-weight:300; letter-spacing:.04em;
+    margin:0 0 7px; display:block;
+  }
+  .post-text{font-size:16px; line-height:1.9; font-weight:300; white-space:pre-wrap; word-break:break-word; margin:0}
+  .post-text a{color:var(--accent-deep); text-decoration-color:var(--accent)}
+
+  /* Link cards — simple and soft */
+  .link-cards{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+  .link-card{
+    display:flex; align-items:center; gap:12px; min-width:0;
+    border-radius:14px; padding:12px 14px; background:var(--surface-2); color:var(--text); text-decoration:none;
+  }
+  .link-card:active{background:var(--chip)}
+  .lc-ico{
+    flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--surface);
+    display:flex; align-items:center; justify-content:center; color:var(--text-2);
+  }
+  .lc-ico svg{width:18px; height:18px}
+  .lc-main{flex:1; min-width:0; display:flex; flex-direction:column}
+  .lc-site{font-size:14.5px; font-weight:500; line-height:1.35}
+  .lc-url{font-size:12.5px; color:var(--text-2); line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lc-arrow{flex:0 0 auto; color:var(--text-3); font-size:18px; line-height:1}
+  .link-card.yt{flex-direction:column; align-items:stretch; gap:0; padding:0; overflow:hidden}
+  .lc-thumb{position:relative; display:block; aspect-ratio:16/9; background:#2b2b29}
+  .lc-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .lc-play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:52px; height:52px; border-radius:50%; background:rgba(30,30,28,.55); color:#fff;
+    display:flex; align-items:center; justify-content:center; pointer-events:none;
+  }
+  .lc-play svg{width:24px; height:24px; margin-left:2px}
+  .lc-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--surface-2)}
+  .lc-open{font-size:13px; color:var(--accent-deep); font-weight:500; white-space:nowrap}
+
+  /* Carousel — clean rounded photos */
+  .carousel{margin-top:20px; position:relative}
+  .track{
+    display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .track::-webkit-scrollbar{display:none}
+  .slide{
+    flex:0 0 100%; scroll-snap-align:start; border-radius:14px; overflow:hidden; background:var(--surface-2); cursor:zoom-in; border:none;
+    padding:0; min-height:0; min-width:0; display:block; position:relative;
+  }
+  .track.multi .slide{flex-basis:86%}
+  /* 單圖也收窄、置中(比照多圖寬度),讓圖不佔滿整列,和短文字更平衡。 */
+  .track.single{justify-content:center}
+  .track.single .slide{flex:0 0 86%}
+  .slide img{width:100%; height:100%; display:block; object-fit:cover; aspect-ratio:4/3}
+  /* 單張與多張用同一種卡：固定 4/3、圓角、cover。單張就是一張滿版的 slide。 */
+  .counter{
+    position:absolute; top:10px; right:10px; background:rgba(40,38,34,.5); color:#fff;
+    font-size:12px; font-weight:500; padding:3px 9px; border-radius:999px; pointer-events:none; letter-spacing:.03em; z-index:3;
+  }
+  /* IG 風格翻頁:白色圓形箭頭,滑鼠移上去才淡入(觸控用滑動);到頭/到尾該側淡出。 */
+  .car-nav{
+    position:absolute; top:50%; transform:translateY(-50%); width:30px; height:30px;
+    border:none; border-radius:50%; background:rgba(255,255,255,.92); color:#262626;
+    cursor:pointer; z-index:4; padding:0; display:none; align-items:center; justify-content:center;
+    opacity:0; box-shadow:0 1px 5px rgba(0,0,0,.2); transition:opacity .15s ease, background .15s ease;
+  }
+  .car-nav:hover{background:#fff}
+  .car-nav:active{transform:translateY(-50%) scale(.92)}
+  .car-prev{left:12px}
+  .car-next{right:12px}
+  @media (hover:hover) and (pointer:fine){
+    .carousel.is-multi:hover .car-nav{display:flex; opacity:1}
+    .carousel.is-multi:hover .car-nav.is-end{opacity:0; pointer-events:none}
+  }
+  /* IG 風格底部圓點指示 */
+  .car-dots{display:flex; gap:0; justify-content:center; margin-top:6px}
+  /* 點可點:外框 16px 透明當加大點擊區,內用 ::before 畫 6px 小圓點(視覺不變)。 */
+  /* 格子寬度固定(容得下數字藥丸),目前這張變寬也不會推擠旁邊 → 不閃。 */
+  .car-dot{width:22px; height:16px; padding:0; border:0; background:transparent; cursor:pointer;
+    -webkit-appearance:none; appearance:none; display:inline-flex; align-items:center; justify-content:center}
+  .car-dot::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--text-3);
+    transition:background .2s ease, transform .2s ease}
+  /* 目前這張:圓點變成帶張數的小藥丸,一眼看出在第幾張。 */
+  .car-dot.on::before{content:attr(data-n); width:auto; min-width:16px; height:16px; padding:0 5px;
+    border-radius:999px; background:var(--accent); color:var(--on-accent);
+    font-size:10px; font-weight:600; line-height:16px; text-align:center; transform:none}
+  /* 多圖時只顯示一段視窗的點(最多 5 顆),其餘收起;視窗邊緣若還有更多,那顆縮小當「還有」提示。整排寬度固定,不跑版。 */
+  .car-dot.hide{display:none}
+  .car-dot.edge::before{transform:scale(.5)}
+
+  .state{padding:56px 8px; text-align:center; color:var(--text-2)}
+  .state .big{font-size:17px; font-weight:500; color:var(--text); margin:0 0 6px}
+  .state p{margin:0; font-size:14px; line-height:1.7; font-weight:300}
+  .retry-btn{
+    margin-top:18px; border:none; background:var(--accent); color:var(--on-accent);
+    font-size:15px; font-weight:500; padding:0 26px; border-radius:999px; cursor:pointer; height:46px;
+  }
+  .error-card{
+    margin-top:24px; background:var(--error-bg); border:1px solid var(--error-line); color:var(--error-text);
+    border-radius:14px; padding:18px; font-size:14px; line-height:1.7; text-align:left; word-break:break-all;
+  }
+  .error-card .big{font-weight:500; font-size:15px; margin:0 0 4px}
+  .error-card p{margin:0}
+  .error-card .retry-btn{background:var(--error-text); color:var(--error-bg)}
+
+  .skel{padding:20px 0}
+  .skel .bar{height:14px; border-radius:6px; background:linear-gradient(90deg,var(--skeleton) 25%,var(--skeleton-2) 50%,var(--skeleton) 75%); background-size:200% 100%; animation:shimmer 1.3s infinite}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  @media (prefers-reduced-motion: reduce){ .skel .bar{animation:none} }
+  .skel .w30{width:30%}.skel .w90{width:90%; margin-top:12px}.skel .w70{width:70%; margin-top:8px}
+  .skel .img{height:210px; margin-top:14px; border-radius:var(--radius)}
+
+  footer.bottom{
+    flex:none; background:var(--bg); border-top:1px solid var(--line-soft); color:var(--text-3);
+    font-size:12.5px; font-weight:300; letter-spacing:.04em; line-height:1.6; text-align:center;
+    padding:8px calc(16px + var(--sbw,0px)) calc(8px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))) 16px;
+  }
+  footer.bottom a{color:inherit; text-decoration:underline; text-underline-offset:2px}
+  .hidden{display:none !important}
+
+  .lightbox{
+    position:fixed; inset:0; z-index:100; background:var(--overlay); display:none;
+    flex-direction:column; align-items:center; justify-content:center;
+  }
+  .lightbox.open{display:flex}
+  .lb-img-wrap{flex:1; width:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:56px 0 8px}
+  .lb-img-wrap img{max-width:100%; max-height:100%; object-fit:contain; display:block}
+  .lb-top{position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:10px 8px calc(10px + env(safe-area-inset-top,0px)); color:#fff}
+  .lb-count{font-size:14px; font-weight:500; padding-left:12px}
+  .lb-btn{
+    background:rgba(255,255,255,.12); color:#fff; border:none; border-radius:50%;
+    width:44px; height:44px; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .lb-nav{position:absolute; top:50%; transform:translateY(-50%); display:flex; width:100%; justify-content:space-between; padding:0 8px; pointer-events:none}
+  .lb-nav .lb-btn{pointer-events:auto; font-size:24px}
+  .lb-caption{color:rgba(255,255,255,.75); font-size:13px; padding:10px 16px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); text-align:center; max-width:680px}
+  @media (max-width:480px){ .lb-nav{display:none} }
+
+  /* ── Desktop (≥900px)：用欄位消化寬度，不把單欄拉長 ── */
+  @media (min-width:900px){
+    .wrap{max-width:1140px; padding:0 36px 88px}
+
+    /* 頁首橫向展開：站名在左、標語靠右，統計與月份圈用滿整列 */
+    header.top{padding-top:12px; align-items:center; gap:24px}
+    .wordmark{font-size:34px}
+    .circles{margin-top:18px}
+    .circles-row{flex-wrap:wrap; overflow-x:visible; gap:16px 18px; padding-bottom:4px}
+    .circle-item{width:66px}
+    .circle-ring{width:60px; height:60px}
+
+    /* 分頁列與搜尋列跟隨新寬度 */
+    .tab{font-size:15px; min-height:44px}
+
+    /* 日記在桌機也維持單欄：閱讀區置中、收在易讀寬度，避免兩欄高度差造成右欄開天窗。
+       上方分頁／統計維持寬版(照片、月曆要用)，只有日記閱讀欄收窄。 */
+    #panel-diary .day-filter,
+    #feed{max-width:480px; margin-left:auto; margin-right:auto}
+    .day-page .day-head{margin:30px 2px 0}
+    .day-page:first-of-type .day-head{margin-top:20px}
+    .month-divider{margin-top:52px}
+    .month-divider:first-child{margin-top:34px}
+    article.post{padding:20px 22px 22px}
+
+    /* 照片牆：桌面增為 6 欄 */
+    .photo-grid,.photo-grid-seg{grid-template-columns:repeat(6,1fr); gap:10px}
+    .photo-day-section{margin-top:30px}
+
+    /* 當日相簿：跟隨桌面寬度，5 欄 */
+    .album-inner{max-width:1100px; padding:0 36px 88px}
+    .album-grid{grid-template-columns:repeat(5,1fr); gap:10px}
+
+    /* 月曆：置中放大，格子更舒展 */
+    #panel-cal .cal-section{max-width:880px; margin:26px auto 0; padding:14px 30px 20px}
+    .cal-cell{min-height:66px}
+    .cal-day{height:66px; min-height:66px}
+    .cal-day .cal-num{font-size:15px}
+    .cal-day .wm{width:52px; height:52px}
+    .cal-day .wm img{width:46px; height:46px}
+    .cal-week span{font-size:13px; padding:6px 0}
+    .cal-title h2{font-size:17px}
+  }
+
+  /* ── 版面:桌面 ≥1200px 三欄(左:月曆/索引/統計,中:日記,右:歌單/詩句/回憶);<1200px 只留中欄 ── */
+  .rail{display:none}
+  .center-col{min-width:0}
+  .rcard{background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+  .rail-title{
+    font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--text-2); margin:0 0 12px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .rail-title .plain{letter-spacing:0; font-weight:500}
+  .rail :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+  /* 側欄的按鈕:先歸零(零權重,各元件自己的樣式照常蓋過) */
+  :where(.rail) button{border:none; background:transparent; color:inherit; font:inherit; cursor:pointer; padding:0}
+
+  /* 左欄:迷你月曆(只留月份、星期列、日期格;格子與浮水印同大月曆,只是縮小) */
+  .mini-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+  .mini-head .ym{font-size:15px; font-weight:700}
+  .mini-nav{display:flex; gap:2px}
+  .mini-nav .cal-nav{width:36px; height:36px; min-width:0; min-height:0; font-size:16px; color:var(--text-3)}
+  .mini-nav .cal-nav:hover{background:var(--surface-2); color:var(--text)}
+  .rail-left .cal-week{margin-top:0}
+  .rail-left .cal-week span{font-size:11px; padding:3px 0}
+  .cal-grid.mini{gap:2px}
+  .cal-grid.mini .cal-cell{min-height:34px}
+  .cal-grid.mini .cal-day{height:34px; min-height:34px; border-radius:50%}
+  .cal-grid.mini .cal-num{font-size:12.5px}
+  .cal-grid.mini .wm{width:30px; height:30px}
+  .cal-grid.mini .wm img{width:26px; height:26px}
+
+  /* 左欄:月份索引、紀錄統計 */
+  .month-index{list-style:none; margin:0; padding:0}
+  .month-index button{
+    width:100%; min-width:0; min-height:42px; display:flex; align-items:center; justify-content:space-between;
+    padding:4px 8px; border-radius:10px; font-size:14px; font-family:inherit; text-align:left;
+  }
+  .month-index button:hover{background:var(--surface-2)}
+  .month-index button.current{color:var(--accent-deep); font-weight:700}
+  .month-index .count{font-size:12.5px; color:var(--text-3); font-weight:400}
+  .month-index button.current .count{color:var(--accent)}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center}
+  .stat b{display:block; font-size:21px; font-weight:700; line-height:1.25}
+  .stat b em{font-style:normal; font-size:12px; font-weight:500; color:var(--text-2); margin-left:2px}
+  .stat span{font-size:11.5px; color:var(--text-2)}
+
+  /* 右欄:最近在聽(封面 facade:點了才載入播放器,iframe 不在初始頁面裡) */
+  .yt-embed{position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/9; border:1px solid var(--line); background:#000}
+  .yt-embed iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+  .yt-cover{position:absolute; inset:0; width:100%; height:100%; min-width:0; min-height:0; padding:0; display:block; text-align:left; color:#fff}
+  .yt-cover img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .yt-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,16,30,.04), rgba(20,16,30,.42))}
+  .yt-play{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:60px; height:44px; border-radius:12px;
+    background:var(--yt-red); display:grid; place-items:center; box-shadow:0 5px 16px rgba(0,0,0,.38);
+  }
+  .yt-play::before{content:""; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; margin-left:3px}
+  .yt-cover:hover .yt-play, .yt-cover:focus-visible .yt-play{background:var(--yt-red-deep)}
+  .yt-cover-label{
+    position:absolute; left:12px; bottom:10px; color:#fff; font-size:12.5px; font-weight:700;
+    letter-spacing:.08em; text-shadow:0 1px 5px rgba(0,0,0,.55);
+  }
+  .song-caption{margin:12px 2px 0; display:flex; flex-direction:column; gap:1px}
+  .song-caption b{font-size:14px; font-weight:700}
+  .song-caption span{font-size:12.5px; color:var(--text-3)}
+  .yt-open{display:inline-block; margin:12px 2px 0; font-size:12.5px; font-weight:500; color:var(--accent-deep); text-decoration:none; word-break:normal}
+  .yt-open:hover{text-decoration:underline}
+
+  /* 右欄:詩句卡(多句左右切換:箭頭、圓點、滑動、方向鍵;卡上不放標籤) */
+  .poem-card{position:relative; padding:20px 18px 16px; overflow:hidden}
+  .poem-stage{
+    position:relative; min-height:148px; display:flex; align-items:center; justify-content:center;
+    padding:18px 30px 6px; cursor:pointer; touch-action:pan-y;
+  }
+  .poem-body{text-align:center; transition:opacity .28s ease, transform .28s ease; will-change:opacity, transform}
+  .poem-body.leaving-next{opacity:0; transform:translateX(-8px)}
+  .poem-body.leaving-prev{opacity:0; transform:translateX(8px)}
+  .poem-body.entering-next{opacity:0; transform:translateX(8px); transition:none}
+  .poem-body.entering-prev{opacity:0; transform:translateX(-8px); transition:none}
+  .poem-text{margin:0; font-family:var(--serif); font-size:19px; font-weight:500; line-height:2; letter-spacing:.08em; color:var(--text)}
+  .poem-source{margin:14px 0 0; text-align:right; font-size:12px; letter-spacing:.06em; color:var(--text-3); font-family:var(--serif)}
+  .poem-source-wrap{width:100%; max-width:210px; margin:0 auto}
+  .poem-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:32px; height:32px; min-width:0; min-height:32px;
+    border-radius:50%; display:grid; place-items:center; color:var(--text-3); font-size:20px; line-height:1; opacity:.75;
+  }
+  .poem-arrow:hover{background:var(--surface-2); color:var(--text-2); opacity:1}
+  .poem-arrow-prev{left:8px}
+  .poem-arrow-next{right:8px}
+  .poem-controls{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:6px}
+  .poem-dots{display:flex; align-items:center; gap:2px}
+  .poem-dot{width:22px; height:22px; min-width:0; min-height:22px; padding:0; border-radius:50%; display:grid; place-items:center; background:transparent}
+  .poem-dot::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .2s ease, transform .2s ease}
+  .poem-dot:hover::before{background:var(--text-3)}
+  .poem-dot.active::before{background:var(--accent); transform:scale(1.2)}
+  .poem-next-btn{min-width:0; min-height:32px; padding:2px 12px; border-radius:999px; font-size:12.5px; font-family:inherit; color:var(--text-3)}
+  .poem-next-btn:hover{background:var(--surface-2); color:var(--text-2)}
+  @media (prefers-reduced-motion: reduce){ .poem-body, .poem-dot::before{transition:none} }
+
+  /* 右欄:隨機回憶(從公開日記的照片隨機挑一張) */
+  .memory-photo{
+    display:block; width:100%; min-width:0; min-height:0; padding:0; border-radius:14px; overflow:hidden;
+    border:1px solid var(--line); aspect-ratio:28/15; background:var(--surface-2); cursor:zoom-in;
+  }
+  .memory-photo img{display:block; width:100%; height:100%; object-fit:cover}
+  .memory-cap{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px}
+  .memory-cap .txt{min-width:0}
+  .memory-cap .txt b{display:block; font-size:13.5px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .memory-cap .txt span{font-size:12px; color:var(--text-3)}
+  .shuffle-btn{
+    flex:0 0 auto; min-width:0; min-height:38px; padding:4px 14px; border-radius:999px; background:var(--chip);
+    color:var(--text-2); font-size:13px; font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+  }
+  .shuffle-btn:hover{color:var(--text)}
+
+  @media (min-width:1200px){
+    .wrap{max-width:1400px; padding:0 32px 88px}
+    .layout{display:grid; grid-template-columns:272px minmax(0,1fr) 304px; gap:30px; align-items:start; margin-top:30px}
+    .rail{
+      display:flex; flex-direction:column; gap:18px; min-width:0;
+      position:sticky; top:calc(var(--tabs-h,66px) + 12px); max-height:calc(var(--scroller-h,100vh) - var(--tabs-h,66px) - 24px);
+      overflow-y:auto; scrollbar-width:none; padding:2px 2px 12px;
+    }
+    .rail::-webkit-scrollbar{display:none}
+    .rail > *{flex:none}   /* 視窗比側欄矮時,卡片不要被壓扁(詩句卡 overflow:hidden 會把下半截切掉);改成側欄自己捲動 */
+    .center-col{max-width:680px; width:100%; justify-self:center}
+    /* 月曆入口只留左欄迷你月曆:上方分頁只剩日記／照片 */
+    .tab[data-tab="cal"], #panel-cal{display:none !important}
+    #panel-diary .day-filter, #feed{max-width:none}
+    .photo-grid, .photo-grid-seg{grid-template-columns:repeat(3,1fr)}
+  }
+
+  /* ── Daily 專屬可愛游標：月牙 + 點擊灑星（藏系統箭頭，月牙是唯一游標）
+     （主站 han-bloger 用的是「實心點＋外環」，這裡刻意換成月牙，兩邊不一樣）
+     只在細指標裝置啟用，尊重 reduced-motion ── */
+  html.cfx-on, html.cfx-on *{ cursor:none !important }   /* 藏掉系統箭頭，月牙是唯一游標 */
+  .cfx-moon{ position:fixed; top:0; left:0; pointer-events:none; z-index:2147483646; will-change:transform; color:var(--accent-deep); transition:color .2s ease }
+  .cfx-moon svg{ display:block; width:100%; height:100% }
+  .cfx-moon.cfx-off{ opacity:0 }                    /* 游標本體：月牙，平順跟隨、不縮放 */
+  body.cfx-hot .cfx-moon{ color:var(--accent) }     /* 移到可點的東西上換淺綠 */
+  body.cfx-embed .cfx-moon{ opacity:0 }             /* 游標在歌單播放器(iframe)上:iframe 吃掉滑鼠事件、月牙追不到,先收起來 */
+
+  .cfx-star{                                         /* 點擊灑出的星星 */
+    position:fixed; top:0; left:0; pointer-events:none; z-index:2147483646; color:var(--accent-deep);
+    animation:cfxStar .62s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  .cfx-star.alt{ color:var(--star-alt) }
+  .cfx-star svg{ display:block; width:100%; height:100% }
+  @keyframes cfxStar{
+    0%{ transform:translate(0,0) scale(.2) rotate(0deg); opacity:0 }
+    26%{ opacity:1 }
+    100%{ transform:translate(var(--dx),var(--dy)) scale(1) rotate(70deg); opacity:0 }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cfx-moon,.cfx-star{ display:none !important }
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar" id="topbar"><div class="wrap">
+  <a class="backlink" href="/bloger/">‹‹ 技術文章</a>
+  <header class="top">
+    <a class="brand" href="/bloger/daily/" aria-label="Daily 首頁">
+      <img class="brand-logo" src="/bloger/assets/logo.svg" width="36" height="36" alt="HAN logo" />
+      <h1 class="wordmark">Daily</h1>
+    </a>
+    <div class="headsearch" id="headsearch">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜尋日記…" aria-label="搜尋日記" autocomplete="off" />
+        <button id="clearSearch" type="button" aria-label="清除搜尋">✕</button>
+        <button class="hs-toggle" id="hsToggle" type="button" aria-label="搜尋" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+</div></div>
+
+<div class="scroller" id="scroller"><div class="wrap">
+  <div class="circles hidden" id="circlesWrap">
+    <div class="circles-row" id="circlesRow"></div>
+  </div>
+
+  <div class="tabs-bar" id="tabsBar">
+  <nav class="tabs" role="tablist" aria-label="檢視切換">
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="diary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6"/></svg>日記
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="photos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>照片
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="cal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>月曆
+    </button>
+  </nav>
+  </div>
+
+<div class="layout">
+  <!-- 左欄(僅桌面 ≥1200px):迷你月曆、月份索引、紀錄統計 -->
+  <aside class="rail rail-left" aria-label="導覽欄">
+    <section class="rcard" aria-label="迷你月曆">
+      <div class="mini-head">
+        <span class="ym" id="miniTitle"></span>
+        <span class="mini-nav">
+          <button class="cal-nav" id="miniPrev" type="button" aria-label="上個月">‹</button>
+          <button class="cal-nav" id="miniNext" type="button" aria-label="下個月">›</button>
+        </span>
+      </div>
+      <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="cal-grid mini" id="miniGrid" role="group" aria-label="迷你月曆"></div>
+    </section>
+    <section class="rcard hidden" id="monthIndexCard">
+      <h3 class="rail-title">月份索引</h3>
+      <ul class="month-index" id="monthIndex"></ul>
+    </section>
+    <section class="rcard hidden" id="statsCard">
+      <h3 class="rail-title">紀錄統計</h3>
+      <div class="stats" id="stats"></div>
+    </section>
+  </aside>
+
+  <div class="center-col">
+  <section id="panel-diary">
+
+  <div class="day-filter hidden" id="dayFilterBar">
+    <span class="df-label" id="dayFilterLabel"></span>
+    <button type="button" id="dayFilterClear">顯示全部</button>
+  </div>
+
+  <main id="feed" aria-live="polite"></main>
+  <div id="stateBox"></div>
+  </section>
+
+  <section id="panel-photos" hidden>
+    <div id="photoGrid"></div>
+    <div id="photoState"></div>
+  </section>
+
+  <section id="panel-cal" hidden>
+  <section class="cal-section" id="calSection" aria-label="月份總覽">
+    <div class="cal-topbar">
+      <button class="cal-toggle" id="calToggle" type="button" aria-expanded="true" aria-controls="calBody">月曆<span class="chev" aria-hidden="true">▾</span></button>
+      <span class="cal-top-summary" id="calTopSummary"></span>
+    </div>
+    <div class="cal-body" id="calBody">
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" type="button" aria-label="上個月">‹</button>
+        <div class="cal-title"><h2 id="calTitle"></h2><span class="cal-count" id="calCount"></span></div>
+        <button class="cal-nav" id="calNext" type="button" aria-label="下個月">›</button>
+      </div>
+      <button class="cal-today-btn" id="calToday" type="button">回到本月</button>
+      <div class="cal-week" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-hint" id="calHint" aria-live="polite"></p>
+    </div>
+  </section>
+  </section>
+  </div>
+
+  <!-- 右欄(僅桌面 ≥1200px):最近在聽、詩句卡、隨機回憶 -->
+  <aside class="rail rail-right" aria-label="陪伴欄">
+    <section class="rcard" id="playlistCard">
+      <h3 class="rail-title">最近在聽 <span class="plain">YouTube 歌單</span></h3>
+      <div class="yt-embed" id="ytEmbed">
+        <button type="button" class="yt-cover" id="playlistFacade">
+          <img id="ytCoverImg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+          <span class="yt-shade" aria-hidden="true"></span>
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-cover-label" aria-hidden="true">播放 ›</span>
+        </button>
+      </div>
+      <p class="song-caption"><b id="ytTitle"></b><span>點封面開始播放，不會自動出聲。</span></p>
+      <a class="yt-open" id="ytOpen" href="#" target="_blank" rel="noopener">在 YouTube 開啟完整歌單 ›</a>
+    </section>
+
+    <section class="rcard poem-card" id="poemCard" tabindex="0" aria-label="喜歡的詩句，用左右方向鍵或左右滑動切換">
+      <button class="poem-arrow poem-arrow-prev" id="poemPrev" type="button" aria-label="上一句詩句">‹</button>
+      <button class="poem-arrow poem-arrow-next" id="poemNext" type="button" aria-label="下一句詩句">›</button>
+      <div class="poem-stage" id="poemStage" role="button" tabindex="-1" aria-label="點一下換下一句">
+        <div class="poem-body" id="poemBody" aria-live="polite">
+          <div class="poem-source-wrap">
+            <p class="poem-text" id="poemText"></p>
+            <p class="poem-source" id="poemSource"></p>
+          </div>
+        </div>
+      </div>
+      <div class="poem-controls">
+        <div class="poem-dots" id="poemDots" aria-label="詩句位置"></div>
+        <button class="poem-next-btn" id="poemNextBtn" type="button">換一句</button>
+      </div>
+    </section>
+
+    <section class="rcard hidden" id="memoryCard">
+      <h3 class="rail-title">隨機回憶</h3>
+      <button type="button" class="memory-photo" id="memoryPhoto" aria-label="放大回憶照片"><img id="memoryImg" alt="" /></button>
+      <div class="memory-cap">
+        <div class="txt"><b id="memoryTitle"></b><span id="memoryDate"></span></div>
+        <button class="shuffle-btn" id="shuffleBtn" type="button">↻ 換一張</button>
+      </div>
+    </section>
+  </aside>
+</div>
+
+</div></div>
+
+<footer class="bottom">design by Han · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer license">CC BY-NC-ND 4.0</a></footer>
+</div>
+
+<!-- Day album -->
+<div class="album-view" id="albumView" role="dialog" aria-modal="true" aria-label="當日相簿" hidden>
+  <div class="album-inner">
+    <div class="album-top">
+      <button class="album-back" id="albumBack" type="button" aria-label="返回">‹ 返回</button>
+      <div class="album-title-wrap"><h2 id="albumTitle"></h2><p id="albumSub"></p></div>
+    </div>
+    <div class="album-timeline" id="albumGrid"></div>
+    <div id="albumEmpty"></div>
+    <p class="album-note" id="albumNote"></p>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片檢視">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-btn" id="lbClose" type="button" aria-label="關閉">✕</button>
+  </div>
+  <div class="lb-img-wrap" id="lbWrap"><img id="lbImg" alt="" /></div>
+  <div class="lb-nav">
+    <button class="lb-btn" id="lbPrev" type="button" aria-label="上一張">‹</button>
+    <button class="lb-btn" id="lbNext" type="button" aria-label="下一張">›</button>
+  </div>
+  <div class="lb-caption"><span id="lbCaption">左右滑動或點按箭頭切換</span><br /><button class="lb-jump hidden" id="lbJump" type="button">在日記中查看</button></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   CONFIG — 只改這裡
+   owner ：你的 GitHub 帳號（必填，沒填會進入示範模式）
+   branch：han-content 裡放公開貼文的固定分支名（必填）
+   repo / postsPath 通常不用改。
+   測試用網址參數：?owner=帳號&branch=分支名（&repo= &path= 也可）
+   ══════════════════════════════════════════════════════════════ */
+var CONFIG = {
+  // 公開日記唯讀端點（han-daily-pub Worker）。整站唯一要設定的值。
+  // 不直接碰 GitHub：清單走 <workerBase>/pub/posts.json、圖走 <workerBase>/pub/img/<key>。
+  workerBase: "https://han-daily-pub.dogr2487.workers.dev"
+};
+
+/* ══════════════════════════════════════════════════════════════
+   SITE — 站內內容設定(會換字、換圖的東西;連線設定在上面的 CONFIG)
+   watermark：月曆浮水印,依「當日篇數」分三階(1 篇嫩芽 / 2 篇小丘 / 3 篇以上森林)。
+              圖示來自 Flaticon(sprout_346195 / hill_15366125 / forest_119591);頁面不顯示出處,見 docs/ui-governance.md。
+   playlist ：右欄「最近在聽」。只放歌單 id 與名稱,不列曲目(歌單會換,列了會過期)。
+   poems    ：右欄詩句卡。目前是範例占位(王維、蘇軾、陶淵明、李白、杜甫各一句),拿到真清單換這裡。
+   ══════════════════════════════════════════════════════════════ */
+var SITE = {
+  watermark: {
+    1: "/bloger/assets/daily/wm-sprout.png",
+    2: "/bloger/assets/daily/wm-hill.png",
+    3: "/bloger/assets/daily/wm-forest.png"
+  },
+  playlist: {
+    title: "blog 背景歌",
+    listId: "PLPCSwAjSBqeg",
+    videoId: "66DsZBFxV2I"
+  },
+  poems: [
+    { lines: ["行到水窮處，", "坐看雲起時。"], source: "王維 · 《終南別業》" },
+    { lines: ["人間有味是清歡。"], source: "蘇軾 · 《浣溪沙》" },
+    { lines: ["採菊東籬下，", "悠然見南山。"], source: "陶淵明 · 《飲酒》其五" },
+    { lines: ["舉杯邀明月，", "對影成三人。"], source: "李白 · 《月下獨酌》" },
+    { lines: ["細雨魚兒出，", "微風燕子斜。"], source: "杜甫 · 《水檻遣心》" }
+  ]
+};
+
+(function(){
+  "use strict";
+
+  /* ---------- config resolution ---------- */
+  var params = new URLSearchParams(location.search);
+  // workerBase 可用 ?base= 覆寫（測試用）；結尾斜線去掉。
+  var base = (params.get("base") || CONFIG.workerBase || "").trim().replace(/\/+$/, "");
+  var PLACEHOLDERS = ["", "https://YOUR-WORKER.workers.dev", "YOUR_WORKER_BASE"];
+  var isDemo = PLACEHOLDERS.indexOf(base) !== -1;
+
+  // 圖片載入失敗（404／壞檔）→ 退回站台預設圖，避免破圖。用 capture 監聽，涵蓋動態重繪與燈箱換圖。
+  var IMG_FALLBACK = "/bloger/assets/image-fallback.svg";
+  document.addEventListener("error", function(e){
+    var t = e.target;
+    if(!t || t.tagName !== "IMG") return;
+    var src = t.getAttribute("src") || "";
+    if(src === IMG_FALLBACK || /image-fallback\.svg$/.test(src)) return;      // 已是預設圖就不再換（防迴圈）
+    if(t.classList.contains("brand-logo") || t.closest(".lc-thumb") || t.closest(".yt-embed") || t.closest(".wm")) return;  // logo、連結卡縮圖、歌單封面維持原行為(各自 onerror 處理)
+    t.src = IMG_FALLBACK;
+  }, true);
+
+  // 公開圖片：posts.json 只存 host 無關的 key「<id>/<檔名>」，前台組成 <base>/pub/img/<key>。
+  // 已是完整網址或 data: 的就原樣用（容錯）。
+  function resolveImage(src){
+    if(!src) return "";
+    if(/^https?:\/\//i.test(src) || src.indexOf("data:") === 0) return src;
+    var clean = String(src).replace(/^\.?\/*/, "");
+    return base + "/pub/img/" + clean.split("/").map(encodeURIComponent).join("/");
+  }
+
+  /* ---------- demo data (clearly labelled, never real) ---------- */
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  /* ---------- 連結卡：內文網址抽出成卡片（只接受 http/https，不內嵌播放） ---------- */
+  var URL_RE = /https?:\/\/[^\s<>"']+/gi;
+  function splitUrlTrail(url){
+    var trail = "";
+    var m = url.match(/[.,;:!?\)\]\}，。、；：！？）】》」』]+$/);
+    if(m){ trail = m[0]; url = url.slice(0, url.length - trail.length); }
+    return [url, trail];
+  }
+  // 把網址從內文抽走（尾隨標點留在文字裡），回傳清理後文字＋不重複的連結清單
+  function parsePostBody(p){
+    var links = [], seen = {};
+    var text = postText(p).replace(URL_RE, function(m){
+      var parts = splitUrlTrail(m);
+      var url = parts[0];
+      if(/^https?:\/\/[^\s]+$/.test(url) && !seen[url]){ seen[url] = 1; links.push(url); }
+      return parts[1];
+    });
+    text = text.replace(/（\s*）/g, "").replace(/\(\s*\)/g, "")
+      .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    return { text: text, links: links };
+  }
+  function postBody(p){ if(!p._body) p._body = parsePostBody(p); return p._body; }
+  function cleanText(p){ return postBody(p).text; }
+  function youtubeId(url){
+    var u;
+    try { u = new URL(url); } catch(e){ return null; }
+    var host = u.hostname.toLowerCase(), id = "";
+    if(host === "youtu.be"){
+      id = (u.pathname.split("/")[1] || "");
+    } else if(/(^|\.)youtube\.com$/.test(host) || /(^|\.)youtube-nocookie\.com$/.test(host)){
+      if(u.pathname === "/watch") id = u.searchParams.get("v") || "";
+      else {
+        var m = u.pathname.match(/^\/(shorts|live|embed)\/([A-Za-z0-9_-]{11})/);
+        if(m) id = m[2];
+      }
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  }
+  function linkCardsHTML(links){
+    if(!links.length) return "";
+    var cards = links.map(function(url){
+      var yid = youtubeId(url);
+      if(yid){
+        var thumb = "https://i.ytimg.com/vi/" + yid + "/hqdefault.jpg";
+        return '<a class="link-card yt" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 開啟影片（新分頁）">' +
+          '<span class="lc-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'" />' +
+          '<span class="lc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>' +
+          '<span class="lc-meta"><span class="lc-site">YouTube</span><span class="lc-open">在 YouTube 開啟 ›</span></span></a>';
+      }
+      var host = url, disp = url;
+      try {
+        var u = new URL(url);
+        host = u.hostname.replace(/^www\./, "");
+        disp = host + (u.pathname === "/" ? "" : u.pathname) + (u.search ? "…" : "");
+      } catch(e){}
+      return '<a class="link-card" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="開啟連結 ' + esc(host) + '（新分頁）">' +
+        '<span class="lc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></span>' +
+        '<span class="lc-main"><span class="lc-site">' + esc(host) + '</span><span class="lc-url">' + esc(disp) + '</span></span>' +
+        '<span class="lc-arrow" aria-hidden="true">›</span></a>';
+    }).join("");
+    return '<div class="link-cards">' + cards + '</div>';
+  }
+  // 一律用台北時間（UTC+8，無日光節約）顯示，不管讀者在哪個時區。
+  // 把某個瞬間轉成「本地欄位剛好等於台北牆上時間」的 Date，getFullYear/getHours… 之後都讀台北。
+  var TPE_OFFSET = 8 * 60;
+  function tpe(d){ return new Date(d.getTime() + (d.getTimezoneOffset() + TPE_OFFSET) * 60000); }
+  function nowTpe(){ return tpe(new Date()); }
+  function postDate(p){
+    var d = new Date(p.publishedAt || p.createdAt || p.date || 0);
+    return isNaN(d.getTime()) ? null : tpe(d);
+  }
+  function postText(p){ return p.text || p.content || p.body || ""; }
+  function postImages(p){
+    var arr = p.images || p.imageUrls || p.photos || [];
+    if(typeof arr === "string") arr = [arr];
+    if(!Array.isArray(arr)) return [];
+    return arr.map(function(x){ return typeof x === "string" ? x : (x && (x.url || x.src)) || ""; }).filter(Boolean);
+  }
+  function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+  function dayLabel(d){
+    var now = nowTpe();
+    var yest = new Date(now); yest.setDate(now.getDate()-1);
+    var base;
+    if(sameDay(d, now)) base = "今天";
+    else if(sameDay(d, yest)) base = "昨天";
+    else if(d.getFullYear() === now.getFullYear()) base = (d.getMonth()+1) + "月" + d.getDate() + "日";
+    else base = d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+    var dow = "日一二三四五六"[d.getDay()];
+    return { label: base, dow: "星期" + dow };
+  }
+  function timeLabel(d){
+    var hh = d.getHours(), mm = ("0"+d.getMinutes()).slice(-2);
+    var ap = hh < 12 ? "上午" : "下午";
+    var h12 = hh % 12; if(h12 === 0) h12 = 12;
+    return ap + " " + h12 + ":" + mm;
+  }
+  function dateTimeLabel(d){
+    var now = nowTpe();
+    var datePart = (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "年" : "") + (d.getMonth()+1) + "月" + d.getDate() + "日";
+    return datePart + " " + timeLabel(d);
+  }
+  function isoDay(d){ return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+  function monthKey(d){ return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2); }
+  function monthLabel(key){
+    var p = key.split("-");
+    return parseInt(p[0],10) + "年" + parseInt(p[1],10) + "月";
+  }
+
+  /* ---------- state ---------- */
+  var allPosts = [];       // normalized, sorted desc
+  var query = "";
+  var feedEl = document.getElementById("feed");
+  var stateEl = document.getElementById("stateBox");
+  var searchInput = document.getElementById("searchInput");
+  var clearBtn = document.getElementById("clearSearch");
+  var scroller = document.getElementById("scroller");   // 真正在捲的容器(整頁不捲)
+  var tabsBar = document.getElementById("tabsBar");
+
+  /* ---------- calendar state ---------- */
+  var nowInit = nowTpe();
+  var calYear = nowInit.getFullYear();
+  var calMonth = nowInit.getMonth();           // 0-based
+  var calOpen = window.innerWidth >= 600;      // 手機預設收合，不佔首屏；狀態只記在本次瀏覽
+  var selectedDay = null;                      // isoDay 字串，點月曆日期後只看這一天
+  var monthFilter = null;                      // "YYYY-MM"，點月份圈後只看這個月
+  var activeTab = "diary";                     // diary | photos | cal
+  var calSection = document.getElementById("calSection");
+  var calToggle = document.getElementById("calToggle");
+  var calGrid = document.getElementById("calGrid");
+  var calTitle = document.getElementById("calTitle");
+  var calCount = document.getElementById("calCount");
+  var calTopSummary = document.getElementById("calTopSummary");
+  var calTodayBtn = document.getElementById("calToday");
+  var calHint = document.getElementById("calHint");
+  var dayFilterBar = document.getElementById("dayFilterBar");
+  var dayFilterLabel = document.getElementById("dayFilterLabel");
+  var calHintTimer = null;
+  var miniGrid = document.getElementById("miniGrid");
+  var miniTitle = document.getElementById("miniTitle");
+  var DESKTOP = window.matchMedia("(min-width:1200px)");   // 與 CSS 的三欄斷點同一個值
+
+  function dayCounts(){
+    // 月曆圓點永遠依全部日誌計算，不受搜尋或日期篩選影響
+    var map = {};
+    allPosts.forEach(function(p){
+      var d = postDate(p);
+      if(!d) return;
+      var k = isoDay(d);
+      map[k] = (map[k] || 0) + 1;
+    });
+    return map;
+  }
+
+  // 每月統計(篇數、照片數)的唯一算法:月曆標題、月份索引、紀錄統計都用它。
+  function monthCounts(){
+    var m = {};
+    allPosts.forEach(function(p){
+      var d = postDate(p);
+      if(!d) return;
+      var k = monthKey(d);
+      var e = m[k] || (m[k] = { posts: 0, photos: 0 });
+      e.posts++;
+      e.photos += postImages(p).length;
+    });
+    return m;
+  }
+
+  // 浮水印階段:1 篇=1(嫩芽)、2 篇=2(小丘)、3 篇以上=3(森林)
+  function stageOf(n){ return n <= 1 ? 1 : n === 2 ? 2 : 3; }
+  function wmHTML(n){
+    if(!n) return "";
+    return '<span class="wm" aria-hidden="true"><img src="' + esc(SITE.watermark[stageOf(n)]) + '" alt="" onerror="this.style.display=\'none\'" /></span>';
+  }
+
+  // 迷你月曆與大月曆(手機的月曆分頁)共用同一份格子,只差外層尺寸。
+  function calCellsHTML(counts, todayKey){
+    var firstDow = new Date(calYear, calMonth, 1).getDay();
+    var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    var prevDays = new Date(calYear, calMonth, 0).getDate();
+    function muted(n){ return '<div class="cal-cell" aria-hidden="true"><span class="cal-day muted"><span class="cal-num">' + n + "</span></span></div>"; }
+    var html = "";
+    for(var i = firstDow - 1; i >= 0; i--) html += muted(prevDays - i);
+    for(var day = 1; day <= daysInMonth; day++){
+      var key = isoDay(new Date(calYear, calMonth, day));
+      var n = counts[key] || 0;
+      var isToday = key === todayKey, isSel = key === selectedDay;
+      var cls = "cal-day" + (n ? " has-post" : " no-post") + (isToday ? " today" : "") + (isSel ? " selected" : "");
+      var label = (calMonth + 1) + "月" + day + "日" + (n ? "，" + n + " 篇日記" : "，沒有日記") + (isToday ? "，今天" : "");
+      html += '<div class="cal-cell"><button type="button" class="' + cls + '" data-day="' + key + '" aria-label="' + label + '"' +
+        (n ? ' aria-pressed="' + isSel + '"' : ' aria-disabled="true"') + ">" + wmHTML(n) + '<span class="cal-num">' + day + "</span></button></div>";
+    }
+    var tail = (7 - (firstDow + daysInMonth) % 7) % 7;
+    for(var j = 1; j <= tail; j++) html += muted(j);
+    return html;
+  }
+
+  function renderCalendar(){
+    var counts = dayCounts();
+    var mc = monthCounts();
+    var cur = mc[calYear + "-" + ("0" + (calMonth + 1)).slice(-2)];
+    var monthTotal = cur ? cur.posts : 0;
+    var titleText = calYear + "年" + (calMonth + 1) + "月";
+    calTitle.textContent = titleText;
+    calCount.textContent = "本月 " + monthTotal + " 篇";
+    miniTitle.textContent = calYear + " 年 " + (calMonth + 1) + " 月";
+    calTopSummary.textContent = calOpen ? "" : (titleText + " · " + monthTotal + " 篇");
+    var today = nowTpe();
+    var isCurrentMonth = calYear === today.getFullYear() && calMonth === today.getMonth();
+    calTodayBtn.classList.toggle("show", !isCurrentMonth);
+    calSection.classList.toggle("closed", !calOpen);
+    calToggle.setAttribute("aria-expanded", calOpen ? "true" : "false");
+
+    var html = calCellsHTML(counts, isoDay(today));
+    calGrid.innerHTML = html;
+    miniGrid.innerHTML = html;
+    renderRail();
+  }
+
+  /* ---------- 左欄:月份索引、紀錄統計(只在桌面 ≥1200px 看得到,資料一律從 allPosts 算) ---------- */
+  var monthIndexCard = document.getElementById("monthIndexCard");
+  var monthIndexEl = document.getElementById("monthIndex");
+  var statsCard = document.getElementById("statsCard");
+  var statsEl = document.getElementById("stats");
+
+  // 連續記錄天數:從今天往回數有日記的連續日子;今天還沒寫不算中斷(從昨天開始數)。
+  function streakDays(counts){
+    var d = nowTpe();
+    if(!counts[isoDay(d)]) d.setDate(d.getDate() - 1);
+    var n = 0;
+    while(counts[isoDay(d)]){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function renderRail(){
+    if(!allPosts.length){
+      monthIndexCard.classList.add("hidden");
+      statsCard.classList.add("hidden");
+      return;
+    }
+    var mc = monthCounts();
+    var showing = calYear + "-" + ("0" + (calMonth + 1)).slice(-2);
+    monthIndexEl.innerHTML = Object.keys(mc).sort().reverse().map(function(k){
+      var p = k.split("-");
+      return '<li><button type="button" data-month="' + k + '"' + (k === showing ? ' class="current" aria-current="true"' : "") + ">" +
+        parseInt(p[0],10) + " 年 " + parseInt(p[1],10) + ' 月<span class="count">' + mc[k].posts + " 篇</span></button></li>";
+    }).join("");
+    var thisMonth = mc[monthKey(nowTpe())] || { posts: 0, photos: 0 };
+    statsEl.innerHTML =
+      '<div class="stat"><b>' + streakDays(dayCounts()) + "<em>天</em></b><span>連續記錄</span></div>" +
+      '<div class="stat"><b>' + thisMonth.posts + "<em>篇</em></b><span>本月篇數</span></div>" +
+      '<div class="stat"><b>' + thisMonth.photos + "<em>張</em></b><span>本月照片</span></div>";
+    monthIndexCard.classList.remove("hidden");
+    statsCard.classList.remove("hidden");
+  }
+  monthIndexEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-month]");
+    if(btn) applyMonthFilter(btn.getAttribute("data-month"), true);
+  });
+
+  function showCalHint(msg){
+    calHint.textContent = msg;
+    if(calHintTimer) clearTimeout(calHintTimer);
+    calHintTimer = setTimeout(function(){ calHint.textContent = ""; }, 2200);
+  }
+
+  function onCalDayClick(key, quiet){
+    var counts = dayCounts();
+    if(!counts[key]){
+      if(!quiet) showCalHint("這天沒有日記");   // 迷你月曆只留日期格,不出提示文字
+      return;
+    }
+    calHint.textContent = "";
+    // 再點一次同一天 = 取消篩選；選了某天就跳到日記分頁看那天
+    selectedDay = (selectedDay === key) ? null : key;
+    if(selectedDay) monthFilter = null;
+    renderCalendar();
+    renderCircles();
+    renderPhotos();
+    switchTab("diary");
+    render();
+    scroller.scrollTop = 0;
+  }
+  calGrid.addEventListener("click", function(e){
+    var b = e.target.closest(".cal-day[data-day]");
+    if(b) onCalDayClick(b.getAttribute("data-day"), false);
+  });
+  miniGrid.addEventListener("click", function(e){
+    var b = e.target.closest(".cal-day[data-day]");
+    if(b) onCalDayClick(b.getAttribute("data-day"), true);
+  });
+
+  function updateDayFilterBar(){
+    if(!selectedDay && !monthFilter){
+      dayFilterBar.classList.add("hidden");
+      return;
+    }
+    var label = "", n = 0;
+    if(selectedDay){
+      var parts = selectedDay.split("-");
+      var dObj = new Date(parseInt(parts[0],10), parseInt(parts[1],10) - 1, parseInt(parts[2],10));
+      var dl = dayLabel(dObj);
+      label = "只看 " + dl.label + "（" + dl.dow + "）";
+      n = allPosts.filter(function(p){
+        var d = postDate(p);
+        return d && isoDay(d) === selectedDay;
+      }).length;
+    } else {
+      label = "只看 " + monthLabel(monthFilter);
+      n = allPosts.filter(function(p){
+        var d = postDate(p);
+        return d && monthKey(d) === monthFilter;
+      }).length;
+    }
+    dayFilterLabel.innerHTML = esc(label) + '<span class="df-count">' + n + " 篇</span>";
+    dayFilterBar.classList.remove("hidden");
+  }
+
+  calToggle.addEventListener("click", function(){
+    calOpen = !calOpen;
+    renderCalendar();
+  });
+  function calShift(delta){
+    calMonth += delta;
+    if(calMonth < 0){ calMonth = 11; calYear--; }
+    if(calMonth > 11){ calMonth = 0; calYear++; }
+    renderCalendar();
+  }
+  ["calPrev", "miniPrev"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ calShift(-1); }); });
+  ["calNext", "miniNext"].forEach(function(id){ document.getElementById(id).addEventListener("click", function(){ calShift(1); }); });
+  calTodayBtn.addEventListener("click", function(){
+    var t = nowTpe();
+    calYear = t.getFullYear(); calMonth = t.getMonth();
+    renderCalendar();
+  });
+  document.getElementById("dayFilterClear").addEventListener("click", function(){
+    selectedDay = null;
+    monthFilter = null;
+    renderCalendar();
+    renderCircles();
+    renderPhotos();
+    render();
+    scroller.scrollTop = 0;
+  });
+
+  /* ---------- month circles / tabs / photo wall ---------- */
+  var circlesWrap = document.getElementById("circlesWrap");
+  var circlesRow = document.getElementById("circlesRow");
+  var photoGrid = document.getElementById("photoGrid");
+  var photoState = document.getElementById("photoState");
+
+  function resolvedImages(p){
+    var imgs = postImages(p).map(function(s){ return isDemo ? s : resolveImage(s); });
+    p._resolved = imgs;
+    return imgs;
+  }
+
+  function renderStats(){
+    // 頂部統計列已移除：篇數／張數／月份與「月份分隔」「當天標題」重複（Threads 風精簡）。
+  }
+
+  function renderCircles(){
+    if(!allPosts.length){ circlesWrap.classList.add("hidden"); circlesRow.innerHTML = ""; return; }
+    var months = [];   // newest first (allPosts sorted desc)
+    var cover = {};
+    allPosts.forEach(function(p){
+      var d = postDate(p);
+      if(!d) return;
+      var k = monthKey(d);
+      if(months.indexOf(k) === -1) months.push(k);
+      if(!cover[k]){
+        var imgs = postImages(p);
+        if(imgs.length) cover[k] = isDemo ? imgs[0] : resolveImage(imgs[0]);
+      }
+    });
+    var thisYear = nowTpe().getFullYear();
+    var html = '<button type="button" class="circle-item" data-month="all" aria-label="全部月份">' +
+      '<span class="circle-ring"><span class="circle-face all">全部</span></span>' +
+      '<span class="circle-label">全部</span></button>';
+    months.forEach(function(k){
+      var p = k.split("-");
+      var y = parseInt(p[0],10), m = parseInt(p[1],10);
+      var label = (y === thisYear) ? (m + "月") : (y + "/" + m);
+      var face = cover[k]
+        ? '<span class="circle-face"><img src="' + esc(cover[k]) + '" alt="" loading="lazy" decoding="async" /></span>'
+        : '<span class="circle-face">' + m + "</span>";
+      html += '<button type="button" class="circle-item' + (monthFilter === k ? " selected" : "") + '" data-month="' + k + '" aria-label="' + y + "年" + m + '月">' +
+        '<span class="circle-ring">' + face + "</span>" +
+        '<span class="circle-label">' + esc(label) + "</span></button>";
+    });
+    circlesRow.innerHTML = html;
+    circlesWrap.classList.remove("hidden");
+  }
+
+  // 月份篩選的唯一入口:上方月份圈、左欄月份索引都走這裡(再點一次同一個月=取消)。jump=true 時月曆一併翻到該月。
+  function applyMonthFilter(k, jump){
+    var off = (k === "all" || monthFilter === k);
+    if(off) monthFilter = null;
+    else { monthFilter = k; selectedDay = null; }
+    if(jump && !off){
+      var ym = k.split("-");
+      calYear = parseInt(ym[0],10); calMonth = parseInt(ym[1],10) - 1;
+    }
+    renderCircles();
+    renderCalendar();
+    renderPhotos();
+    if(activeTab === "cal") switchTab("diary");
+    render();
+    scroller.scrollTop = 0;
+  }
+  circlesRow.addEventListener("click", function(e){
+    var btn = e.target.closest(".circle-item");
+    if(btn) applyMonthFilter(btn.getAttribute("data-month"), false);
+  });
+
+  function renderPhotos(){
+    var visible = getPhotosVisible();
+    // 依日期分段（日期由新到舊，段內維持貼文時間由新到舊）
+    var groups = [];
+    var byDay = {};
+    visible.forEach(function(p){
+      var d = postDate(p);
+      if(!d) return;
+      var k = isoDay(d);
+      if(!byDay[k]){ byDay[k] = { key: k, date: d, posts: [] }; groups.push(byDay[k]); }
+      byDay[k].posts.push(p);
+    });
+    var totalCells = 0;
+    groups.forEach(function(g){ g.posts.forEach(function(p){ totalCells += postImages(p).length; }); });
+    if(!totalCells){
+      photoGrid.innerHTML = "";
+      photoState.innerHTML = '<div class="state"><p class="big">' + (monthFilter ? "這個月還沒有照片" : "還沒有照片") + "</p><p>" +
+        (monthFilter ? "按月份圈的「全部」可以看所有照片。" : "有照片的日記公開之後，會出現在這裡。") + "</p></div>";
+      return;
+    }
+    photoState.innerHTML = "";
+    photoGrid.innerHTML = groups.map(function(g){
+      var cells = [];
+      g.posts.forEach(function(p){
+        var imgs = resolvedImages(p);
+        var pd = postDate(p);
+        var tstr = pd ? (pd.getHours() + ":" + ("0" + pd.getMinutes()).slice(-2)) : "";
+        imgs.forEach(function(src, i){ cells.push({ pidx: allPosts.indexOf(p), img: i, src: src, time: tstr }); });
+      });
+      if(!cells.length) return "";
+      var dl = dayLabel(g.date);
+      var head = '<button type="button" class="photo-day-head" data-album-day="' + g.key + '" aria-label="開啟 ' + esc(dl.label) + ' 相簿，共 ' + cells.length + ' 張">' +
+        '<span class="pd-left"><span class="pd-date">' + esc(dl.label) + '</span><span class="pd-dow">' + esc(dl.dow) + '</span></span>' +
+        '<span class="pd-right"><strong>' + cells.length + '</strong> 張 · 相簿 ›</span></button>';
+      var grid = '<div class="photo-grid-seg">' + cells.map(function(c){
+        return '<button type="button" class="photo-cell" data-pidx="' + c.pidx + '" data-img="' + c.img + '" aria-label="放大照片">' +
+          '<img src="' + esc(c.src) + '" alt="日記照片" loading="lazy" decoding="async" />' +
+          (c.time ? '<span class="time-badge">' + c.time + "</span>" : "") + "</button>";
+      }).join("") + "</div>";
+      return '<section class="photo-day-section">' + head + grid + "</section>";
+    }).join("");
+  }
+
+  photoGrid.addEventListener("click", function(e){
+    var head = e.target.closest(".photo-day-head");
+    if(head && head.getAttribute("data-album-day")){
+      openAlbum(head.getAttribute("data-album-day"), getPhotosVisible());
+      return;
+    }
+    var cell = e.target.closest(".photo-cell");
+    if(!cell) return;
+    var p = allPosts[parseInt(cell.getAttribute("data-pidx"), 10)];
+    if(!p) return;
+    var imgs = p._resolved || resolvedImages(p);
+    var d = postDate(p);
+    var dl = d ? dayLabel(d) : null;
+    var excerpt = cleanText(p).replace(/\s+/g, " ").trim();
+    if(excerpt.length > 60) excerpt = excerpt.slice(0, 60) + "…";
+    var caption = (dl ? dl.label + " " + (d ? timeLabel(d) : "") : "") + (excerpt ? " · " + excerpt : "");
+    openLightbox(imgs, parseInt(cell.getAttribute("data-img"), 10), "日記照片",
+      { caption: caption, postIndex: allPosts.indexOf(p) });
+  });
+
+  function switchTab(name){
+    if(name === "cal" && DESKTOP.matches) name = "diary";   // 桌面(≥1200px)沒有月曆分頁:月曆在左欄
+    activeTab = name;
+    document.querySelectorAll(".tab").forEach(function(t){
+      var on = t.getAttribute("data-tab") === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.getElementById("panel-diary").hidden = name !== "diary";
+    document.getElementById("panel-photos").hidden = name !== "photos";
+    document.getElementById("panel-cal").hidden = name !== "cal";
+    if(name === "cal"){ calOpen = true; renderCalendar(); }
+    if(name === "photos") renderPhotos();
+  }
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); scroller.scrollTop = 0; });
+  });
+  // 視窗跨過 1200px 時:桌面若停在月曆分頁,切回日記,避免中央欄空白
+  DESKTOP.addEventListener("change", function(){ if(DESKTOP.matches && activeTab === "cal") switchTab("diary"); });
+
+  function refreshChrome(){
+    renderStats();
+    renderCircles();
+    renderPhotos();
+    buildMemoryPool();
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCount = document.getElementById("lbCount");
+  var lbImages = [], lbIndex = 0, lbAlt = "", lbMeta = null;
+  var lbCaptionEl = document.getElementById("lbCaption");
+  var lbJumpBtn = document.getElementById("lbJump");
+  function openLightbox(images, index, alt, meta){
+    lbImages = images; lbIndex = index; lbAlt = alt || ""; lbMeta = meta || null;
+    updateLb(); lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+  }
+  function closeLightbox(){ lb.classList.remove("open"); if(!albumView || albumView.hidden) document.body.style.overflow = ""; lbImg.removeAttribute("src"); lbMeta = null; }
+  function lbCurrentMeta(){
+    if(lbMeta && lbMeta.perImage && lbMeta.perImage[lbIndex]) return lbMeta.perImage[lbIndex];
+    return lbMeta;
+  }
+  function updateLb(){
+    lbImg.src = lbImages[lbIndex];
+    lbImg.alt = lbAlt;
+    lbCount.textContent = lbImages.length > 1 ? (lbIndex+1) + " / " + lbImages.length : "";
+    document.getElementById("lbPrev").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+    document.getElementById("lbNext").style.visibility = lbImages.length > 1 ? "visible" : "hidden";
+    var m = lbCurrentMeta();
+    if(m && m.caption){
+      lbCaptionEl.textContent = m.caption;
+      lbJumpBtn.classList.toggle("hidden", m.postIndex == null);
+    } else {
+      lbCaptionEl.textContent = "左右滑動或點按箭頭切換";
+      lbJumpBtn.classList.add("hidden");
+    }
+  }
+  lbJumpBtn.addEventListener("click", function(){
+    var m = lbCurrentMeta();
+    if(!m || m.postIndex == null) return;
+    var targetIdx = m.postIndex;
+    var p = allPosts[targetIdx];
+    closeLightbox();
+    closeAlbum(true);
+    if(!p) return;
+    var d = postDate(p);
+    if(d){ selectedDay = isoDay(d); monthFilter = null; }
+    switchTab("diary");
+    renderCalendar(); renderCircles(); render();
+    var el = feedEl.querySelector('article[data-pidx="' + targetIdx + '"]');
+    if(el){
+      el.scrollIntoView({ block:"start", behavior:"smooth" });
+      el.classList.add("flash");
+      setTimeout(function(){ el.classList.remove("flash"); }, 2000);
+    }
+  });
+  function lbGo(delta){
+    if(lbImages.length < 2) return;
+    lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
+    updateLb();
+  }
+  document.getElementById("lbClose").addEventListener("click", closeLightbox);
+  document.getElementById("lbPrev").addEventListener("click", function(){ lbGo(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ lbGo(1); });
+  lb.addEventListener("click", function(e){ if(e.target === lb || e.target.id === "lbWrap") closeLightbox(); });
+  document.addEventListener("keydown", function(e){
+    if(!lb.classList.contains("open")) return;
+    if(e.key === "Escape") closeLightbox();
+    if(e.key === "ArrowLeft") lbGo(-1);
+    if(e.key === "ArrowRight") lbGo(1);
+  });
+  var touchX = null;
+  lb.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if(Math.abs(dx) > 48) lbGo(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, {passive:true});
+
+  /* ---------- day album ---------- */
+  var albumView = document.getElementById("albumView");
+  var albumGrid = document.getElementById("albumGrid");
+  var albumTitle = document.getElementById("albumTitle");
+  var albumSub = document.getElementById("albumSub");
+  var albumNote = document.getElementById("albumNote");
+  var albumEmpty = document.getElementById("albumEmpty");
+  var albumEntries = [];
+  var albumDayKey = null;
+  var albumReturnScroll = 0;
+  var albumReturnTab = "diary";
+
+  function postCaption(p){
+    var d = postDate(p);
+    var dl = d ? dayLabel(d) : null;
+    var excerpt = cleanText(p).replace(/\s+/g, " ").trim();
+    if(excerpt.length > 60) excerpt = excerpt.slice(0, 60) + "…";
+    return (dl ? dl.label + " " + (d ? timeLabel(d) : "") : "") + (excerpt ? " · " + excerpt : "");
+  }
+  function collectDayEntries(posts, dayKey){
+    var entries = [];
+    posts.forEach(function(p){
+      var d = postDate(p);
+      if(!d || isoDay(d) !== dayKey) return;
+      var imgs = p._resolved || resolvedImages(p);
+      imgs.forEach(function(src, i){ entries.push({ src: src, pidx: allPosts.indexOf(p), img: i, post: p }); });
+    });
+    return entries;
+  }
+  function openAlbum(dayKey, sourcePosts){
+    var dayPosts = sourcePosts.filter(function(p){ var d = postDate(p); return d && isoDay(d) === dayKey; });
+    var entries = collectDayEntries(dayPosts, dayKey);
+    if(!entries.length) return;
+    albumDayKey = dayKey;
+    albumEntries = entries;
+    albumReturnScroll = scroller.scrollTop;
+    albumReturnTab = activeTab;
+    var parts = dayKey.split("-");
+    var dObj = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    var dl = dayLabel(dObj);
+    albumTitle.textContent = dl.label + "相簿";
+    albumSub.textContent = dl.dow + " · " + dayPosts.length + " 篇 · " + entries.length + " 張照片";
+    var filteredNote = "";
+    if(query.trim()) filteredNote = "此相簿依目前搜尋「" + query.trim() + "」的可見日記彙整，張數與列表一致。";
+    else if(monthFilter) filteredNote = "此相簿依目前月份篩選的可見日記彙整，張數與列表一致。";
+    albumNote.textContent = filteredNote;
+    albumEmpty.innerHTML = "";
+    // 依「發文時間（精確到分）」分組，做成時間軸：每個時間點顯示該時段有幾張照片
+    var tGroups = [];
+    var tMap = {};
+    entries.forEach(function(c, idx){
+      var d = postDate(c.post);
+      var tKey = d ? (d.getHours() * 60 + d.getMinutes()) : -1;
+      if(!tMap.hasOwnProperty(tKey)){
+        tMap[tKey] = { time: d ? timeLabel(d) : "未知時間", idxs: [] };
+        tGroups.push(tMap[tKey]);
+      }
+      tMap[tKey].idxs.push(idx);
+    });
+    albumGrid.innerHTML = tGroups.map(function(g){
+      var cells = g.idxs.map(function(idx){
+        var c = entries[idx];
+        return '<button type="button" class="photo-cell" data-album-idx="' + idx + '" aria-label="放大照片 ' + (idx+1) + '">' +
+          '<img src="' + esc(c.src) + '" alt="日記照片" loading="lazy" decoding="async" /></button>';
+      }).join("");
+      return '<div class="album-tl-group">' +
+        '<div class="album-tl-head"><span class="tl-time">' + esc(g.time) + '</span>' +
+        '<span class="tl-count">' + g.idxs.length + ' 張</span></div>' +
+        '<div class="album-grid">' + cells + '</div></div>';
+    }).join("");
+    albumView.hidden = false;
+    albumView.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    document.getElementById("albumBack").focus();
+  }
+  function closeAlbum(skipRestore){
+    if(albumView.hidden) return;
+    albumView.hidden = true;
+    albumEntries = []; albumDayKey = null;
+    if(!lb.classList.contains("open")) document.body.style.overflow = "";
+    if(!skipRestore){
+      // 回到開啟相簿前的分頁與捲動位置
+      if(activeTab !== albumReturnTab) switchTab(albumReturnTab);
+      scroller.scrollTop = albumReturnScroll;
+    }
+  }
+  document.getElementById("albumBack").addEventListener("click", function(){ closeAlbum(false); });
+  albumGrid.addEventListener("click", function(e){
+    var cell = e.target.closest("[data-album-idx]");
+    if(!cell) return;
+    var idx = parseInt(cell.getAttribute("data-album-idx"), 10);
+    var images = albumEntries.map(function(c){ return c.src; });
+    var perImage = albumEntries.map(function(c){ return { caption: postCaption(c.post), postIndex: c.pidx }; });
+    openLightbox(images, idx, "日記照片", { perImage: perImage });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !albumView.hidden && !lb.classList.contains("open")) closeAlbum(false);
+  });
+
+  function getDiaryFiltered(){
+    var q = query.trim().toLowerCase();
+    return allPosts.filter(function(p){
+      var d = postDate(p);
+      if(selectedDay){ if(!d || isoDay(d) !== selectedDay) return false; }
+      else if(monthFilter){ if(!d || monthKey(d) !== monthFilter) return false; }
+      if(q && postText(p).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function getPhotosVisible(){
+    return allPosts.filter(function(p){
+      var d = postDate(p);
+      if(monthFilter && (!d || monthKey(d) !== monthFilter)) return false;
+      return true;
+    });
+  }
+
+  /* ---------- rendering ---------- */
+  function carouselHTML(images, postIdx){
+    if(!images.length) return "";
+    var multi = images.length > 1;
+    var slides = images.map(function(src, i){
+      return '<button type="button" class="slide" data-post="' + postIdx + '" data-img="' + i + '" aria-label="放大圖片 ' + (i+1) + '">' +
+        '<img src="' + esc(src) + '" alt="日記照片 ' + (i+1) + '" loading="lazy" decoding="async" /></button>';
+    }).join("");
+    var chev = function(dir){
+      var pts = dir < 0 ? "15 18 9 12 15 6" : "9 18 15 12 9 6";
+      return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + pts + '"></polyline></svg>';
+    };
+    var nav = multi
+      ? '<button type="button" class="car-nav car-prev" aria-label="上一張" data-dir="-1">' + chev(-1) + '</button>' +
+        '<button type="button" class="car-nav car-next" aria-label="下一張" data-dir="1">' + chev(1) + '</button>'
+      : "";
+    var dots = multi
+      ? '<div class="car-dots">' + images.map(function(_, i){ return '<button type="button" class="car-dot' + (i === 0 ? ' on' : '') + '" data-n="' + (i + 1) + '" aria-label="第 ' + (i + 1) + ' 張"></button>'; }).join("") + '</div>'
+      : "";
+    var counter = multi ? '<div class="counter">1/' + images.length + '</div>' : "";
+    return '<div class="carousel' + (multi ? " is-multi" : "") + '"><div class="track' + (multi ? " multi" : " single") + '">' + slides + '</div>' + counter + nav + '</div>' + dots;
+  }
+
+  function render(){
+    renderCalendar();
+    updateDayFilterBar();
+    var q = query.trim().toLowerCase();
+    var filtered = getDiaryFiltered();
+
+    feedEl.innerHTML = "";
+    stateEl.innerHTML = "";
+
+    if(!allPosts.length){
+      stateEl.innerHTML = '<div class="state"><p class="big">還沒有公開的日記</p><p>第一篇公開之後，會出現在這裡。</p></div>';
+      return;
+    }
+    if(!filtered.length){
+      if(q){
+        stateEl.innerHTML = '<div class="state"><p class="big">找不到「' + esc(query.trim()) + '」</p><p>' +
+          (selectedDay ? "這一天的日記裡沒有這個關鍵字。清除搜尋或按「顯示全部」看其他日子。" : "換個關鍵字試試，或清除搜尋看全部。") + "</p></div>";
+      } else {
+        stateEl.innerHTML = '<div class="state"><p class="big">這一天沒有日記</p><p>按「顯示全部」回到完整列表。</p></div>';
+      }
+      return;
+    }
+
+    // 先依日期分組，標題的篇數／張數依目前可見（篩選後）資料計算，與相簿一致
+    var groups = [];
+    var byDay = {};
+    filtered.forEach(function(p){
+      var d = postDate(p);
+      var dayKey = d ? isoDay(d) : "unknown";
+      if(!byDay[dayKey]){ byDay[dayKey] = { key: dayKey, date: d, posts: [] }; groups.push(byDay[dayKey]); }
+      byDay[dayKey].posts.push(p);
+      p._resolved = postImages(p).map(function(s){ return isDemo ? s : resolveImage(s); });
+    });
+    var html = "";
+    var prevMonth = null;
+    groups.forEach(function(g){
+      if(g.date){
+        var mk = monthKey(g.date);
+        if(mk !== prevMonth){
+          // 第一個月份（最上面）不放分隔；只在往下滾、月份真的切換時才出現。
+          if(prevMonth !== null){
+            html += '<div class="month-divider" aria-hidden="true"><span class="md-label">' + g.date.getFullYear() + ' 年 ' + (g.date.getMonth() + 1) + ' 月</span></div>';
+          }
+          prevMonth = mk;
+        }
+        var dl = dayLabel(g.date);
+        var photoCount = 0;
+        g.posts.forEach(function(p){ photoCount += (p._resolved || []).length; });
+        var hasAlbum = photoCount > 0;
+        var nowD = nowTpe();
+        var isToday = sameDay(g.date, nowD);
+        var yest = new Date(nowD); yest.setDate(nowD.getDate() - 1);
+        var rel = isToday ? "今天" : (sameDay(g.date, yest) ? "昨天" : "");
+        var dateText =(g.date.getFullYear() !== nowD.getFullYear() ? g.date.getFullYear() + " 年 " : "") + (g.date.getMonth() + 1) + " 月 " + g.date.getDate() + " 日";
+        html += '<section class="day-page"><div class="day-head' + (hasAlbum ? " has-album" : "") + '" data-day="' + esc(g.key) + '"' + (hasAlbum ? ' data-album-day="' + esc(g.key) + '" role="button" tabindex="0" aria-label="開啟 ' + esc(dl.label) + ' 相簿"' : "") + '>' +
+          '<span class="day-date">' + esc(dateText) + '</span>' +
+          '<span class="day-dow">' + esc(dl.dow) + '</span>' +
+          (rel ? '<span class="day-rel">' + rel + '</span>' : "") +
+          (hasAlbum ? '<button type="button" class="album-link" data-album-day="' + esc(g.key) + '">相簿 ›</button>' : "") +
+          '</div>';
+      }
+      g.posts.forEach(function(p){
+        var d = postDate(p);
+        var imgs = p._resolved || [];
+        var timeStr = d ? dateTimeLabel(d) : "";
+        var dtAttr = d ? d.toISOString() : "";
+        var body = postBody(p);
+        html += '<article class="post" data-pidx="' + allPosts.indexOf(p) + '">' +
+          (timeStr ? '<time class="post-time" datetime="' + esc(dtAttr) + '">' + esc(timeStr) + '</time>' : "") +
+          (body.text ? '<p class="post-text">' + esc(body.text) + '</p>' : "") +
+          linkCardsHTML(body.links) +
+          carouselHTML(imgs, allPosts.indexOf(p)) +
+          '</article>';
+      });
+      if(g.date) html += '</section>';
+    });
+    feedEl.innerHTML = html;
+    // 當日相簿入口：封面、相簿鈕、或整列標題（有照片才有）
+    feedEl.querySelectorAll("[data-album-day]").forEach(function(el){
+      el.addEventListener("click", function(e){
+        e.stopPropagation();
+        openAlbum(el.getAttribute("data-album-day"), getDiaryFiltered());
+      });
+    });
+    feedEl.querySelectorAll(".day-head.has-album").forEach(function(el){
+      el.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openAlbum(el.getAttribute("data-album-day"), getDiaryFiltered()); }
+      });
+    });
+
+    // wire carousels: counter on scroll + click to lightbox
+    var tracks = feedEl.querySelectorAll(".track");
+    tracks.forEach(function(track){
+      var carousel = track.parentElement;
+      var dotsWrap = carousel.nextElementSibling;
+      var dots = (dotsWrap && dotsWrap.classList.contains("car-dots")) ? dotsWrap.querySelectorAll(".car-dot") : [];
+      var prevBtn = carousel.querySelector(".car-prev");
+      var nextBtn = carousel.querySelector(".car-next");
+      var winStart = 0;
+      function syncCar(){
+        var slides = track.querySelectorAll(".slide");
+        var idx = 0;
+        for(var i=0;i<slides.length;i++){
+          if(slides[i].offsetLeft - track.scrollLeft < track.clientWidth * 0.5) idx = i;
+        }
+        for(var j=0;j<dots.length;j++){ dots[j].classList.toggle("on", j === idx); }
+        // IG 式有限視窗:多圖時只亮一段(最多 5 顆)。視窗「黏著」:目前這張在中段時不動,
+        // 只有滑到邊緣才移一格,避免每次都重排整排點(那會閃)。兩端還有更多就縮小一顆提示。
+        var WIN = 5, n = dots.length;
+        if(n > WIN){
+          var m = 1;
+          if(idx < winStart + m) winStart = idx - m;
+          if(idx > winStart + WIN - 1 - m) winStart = idx - (WIN - 1 - m);
+          winStart = Math.min(Math.max(winStart, 0), n - WIN);
+          var start = winStart, end = start + WIN - 1;
+          for(var k=0;k<n;k++){
+            var vis = k >= start && k <= end;
+            dots[k].classList.toggle("hide", !vis);
+            dots[k].classList.toggle("edge", vis && ((k === start && start > 0) || (k === end && end < n - 1)));
+          }
+        }
+        if(prevBtn) prevBtn.classList.toggle("is-end", idx === 0);
+        if(nextBtn) nextBtn.classList.toggle("is-end", idx === slides.length - 1);
+        var counter = carousel.querySelector(".counter");
+        if(counter) counter.textContent = (idx + 1) + "/" + slides.length;
+      }
+      track.addEventListener("scroll", syncCar, {passive:true});
+      syncCar();
+      function curIndex(){
+        var slides = track.querySelectorAll(".slide");
+        var cur = 0, best = Infinity;
+        for(var i=0;i<slides.length;i++){
+          var dd = Math.abs(slides[i].offsetLeft - track.scrollLeft);
+          if(dd < best){ best = dd; cur = i; }
+        }
+        return cur;
+      }
+      Array.prototype.forEach.call(carousel.querySelectorAll(".car-nav"), function(btn){
+        btn.addEventListener("click", function(e){
+          e.stopPropagation();
+          var slides = track.querySelectorAll(".slide");
+          var ni = Math.max(0, Math.min(slides.length - 1, curIndex() + parseInt(btn.getAttribute("data-dir"), 10)));
+          if(slides[ni]){ track.scrollTo({ left: slides[ni].offsetLeft, behavior: "auto" }); syncCar(); }
+        });
+      });
+      // 圓點也能點:直接跳到對應那張,方便切換。
+      Array.prototype.forEach.call(dots, function(dot, k){
+        dot.addEventListener("click", function(e){
+          e.stopPropagation();
+          var slides = track.querySelectorAll(".slide");
+          if(slides[k]){ track.scrollTo({ left: slides[k].offsetLeft, behavior: "auto" }); syncCar(); }
+        });
+      });
+    });
+    feedEl.querySelectorAll(".slide").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var p = allPosts[parseInt(btn.getAttribute("data-post"),10)];
+        if(p && p._resolved) openLightbox(p._resolved, parseInt(btn.getAttribute("data-img"),10), "日記照片");
+      });
+    });
+  }
+
+  function showSkeleton(){
+    renderCalendar();
+    feedEl.innerHTML = "";
+    var s = "";
+    for(var i=0;i<3;i++){
+      s += '<div class="skel"><div class="bar w30"></div><div class="bar w90"></div><div class="bar w70"></div>' + (i===0 ? '<div class="bar img"></div>' : "") + '</div>';
+    }
+    stateEl.innerHTML = s;
+  }
+  function showError(msg){
+    renderCalendar();
+    updateDayFilterBar();
+    feedEl.innerHTML = "";
+    stateEl.innerHTML = '<div class="error-card" role="alert"><p class="big">日記載入失敗</p><p>' +
+      esc(msg) + '</p><p style="margin-top:8px">可能是網路不穩，或公開資料還沒設定好。檢查網路後再試一次。</p>' +
+      '<button type="button" class="retry-btn" id="retryBtn">重試</button></div>';
+    document.getElementById("retryBtn").addEventListener("click", function(){ load(true); });
+  }
+
+  /* ---------- data loading ---------- */
+  function normalize(data){
+    var arr = Array.isArray(data) ? data : (data && (data.posts || data.items || data.data)) || [];
+    if(!Array.isArray(arr)) arr = [];
+    return arr
+      .filter(function(p){ return p && typeof p === "object"; })
+      // front-end only ever shows published posts if a status field exists
+      .filter(function(p){
+        var st = p.status || p.state || "";
+        return !st || st === "published" || st === "public" || st === "公開";
+      })
+      .sort(function(a,b){
+        var da = postDate(a), db = postDate(b);
+        return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+      });
+  }
+
+  // 預設走瀏覽器快取：60 秒內直接用，過了就帶 ETag 問一次（沒變回 304，不重傳）。
+  // 按「重試」才強制重抓（force）。
+  function load(force){
+    showSkeleton();
+    var url = base + "/pub/posts.json";
+    fetch(url, { cache: force === true ? "reload" : "default" })
+      .then(function(res){
+        if(!res.ok) throw new Error("讀不到公開資料（HTTP " + res.status + "）。公開日記服務可能暫時無法連線，請稍後再試。");
+        return res.json();
+      })
+      .then(function(data){ allPosts = normalize(data); refreshChrome(); render(); })
+      .catch(function(err){
+        if(err instanceof SyntaxError) showError("公開資料格式不正確，無法讀取。");
+        else showError(err && err.message ? err.message : "連不上公開資料。");
+      });
+  }
+
+  /* ---------- search ---------- */
+  var headsearch = document.getElementById("headsearch");
+  var hsToggle = document.getElementById("hsToggle");
+  function openSearch(){
+    headsearch.classList.add("is-open");
+    hsToggle.setAttribute("aria-expanded", "true");
+    searchInput.focus();
+  }
+  function closeSearch(){
+    headsearch.classList.remove("is-open");
+    hsToggle.setAttribute("aria-expanded", "false");
+    var pending = cancelSearchRender();  // 還有沒畫出來的輸入時，也要補畫一次，避免停在舊結果
+    if(query){ searchInput.value = ""; query = ""; clearBtn.classList.remove("show"); render(); }
+    else if(pending){ render(); }
+  }
+  // 放大鏡：收合時展開並聚焦；已展開時收起（順手清掉搜尋）
+  hsToggle.addEventListener("click", function(){
+    if(headsearch.classList.contains("is-open")) closeSearch(); else openSearch();
+  });
+  // 展開狀態下點到搜尋框外、且沒有輸入時自動收起
+  searchInput.addEventListener("blur", function(){
+    if(!searchInput.value) closeSearch();
+  });
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeSearch(); hsToggle.focus(); }
+  });
+  // 每打一個字就重建整個 feed 太貴：輸入停 200ms 才重繪（清除、Esc 等動作仍立即重繪）。
+  var searchTimer = null;
+  function cancelSearchRender(){ var was = !!searchTimer; if(searchTimer){ clearTimeout(searchTimer); searchTimer = null; } return was; }
+  searchInput.addEventListener("input", function(){
+    query = searchInput.value;
+    clearBtn.classList.toggle("show", query.length > 0);
+    cancelSearchRender();
+    searchTimer = setTimeout(function(){
+      searchTimer = null;
+      if(query && activeTab !== "diary") switchTab("diary");  // 其他分頁搜尋時切回日記看結果
+      render();
+    }, 200);
+  });
+  clearBtn.addEventListener("click", function(){
+    cancelSearchRender();
+    searchInput.value = ""; query = "";
+    clearBtn.classList.remove("show");
+    render(); searchInput.focus();
+  });
+
+  /* ---------- 右欄:最近在聽(封面 facade,點了才載入播放器) ---------- */
+  function initPlaylist(){
+    var pl = SITE.playlist;
+    var vid = encodeURIComponent(pl.videoId), list = encodeURIComponent(pl.listId);
+    var embed = document.getElementById("ytEmbed");
+    var facade = document.getElementById("playlistFacade");
+    document.getElementById("ytCoverImg").src = "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg";
+    facade.setAttribute("aria-label", "播放歌單「" + pl.title + "」");
+    document.getElementById("ytTitle").textContent = pl.title;
+    document.getElementById("ytOpen").href = "https://www.youtube.com/playlist?list=" + list;
+    facade.addEventListener("click", function(){
+      // 不用 videoseries／youtube-nocookie 嵌入(最容易中 Error 153);保留 referrerPolicy。
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube.com/embed/" + vid + "?list=" + list + "&autoplay=1&rel=0&playsinline=1";
+      iframe.title = pl.title + "（YouTube 歌單）";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      facade.replaceWith(iframe);
+      embed.classList.add("playing");
+    });
+    // 游標進到播放器上時收起月牙(iframe 吃掉滑鼠事件,月牙會停在邊緣)
+    embed.addEventListener("mouseenter", function(){ if(embed.classList.contains("playing")) document.body.classList.add("cfx-embed"); });
+    embed.addEventListener("mouseleave", function(){ document.body.classList.remove("cfx-embed"); });
+  }
+
+  /* ---------- 右欄:詩句卡 ---------- */
+  var poems = SITE.poems;
+  var poemIndex = 0, poemAnimating = false;
+  var poemCard = document.getElementById("poemCard");
+  var poemStage = document.getElementById("poemStage");
+  var poemBody = document.getElementById("poemBody");
+  var poemText = document.getElementById("poemText");
+  var poemSource = document.getElementById("poemSource");
+  var poemDots = document.getElementById("poemDots");
+
+  function renderPoemDots(){
+    poemDots.innerHTML = "";
+    poems.forEach(function(_, i){
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "poem-dot" + (i === poemIndex ? " active" : "");
+      d.setAttribute("aria-label", "第 " + (i + 1) + " 句詩句");
+      d.setAttribute("aria-current", i === poemIndex ? "true" : "false");
+      d.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(i !== poemIndex) goToPoem(i, i > poemIndex ? "next" : "prev");
+      });
+      poemDots.appendChild(d);
+    });
+  }
+  function applyPoem(){
+    var p = poems[poemIndex];
+    poemText.innerHTML = p.lines.map(esc).join("<br />");
+    poemSource.textContent = p.source;
+    renderPoemDots();
+  }
+  function goToPoem(nextIndex, dir){
+    if(poemAnimating || nextIndex === poemIndex) return;
+    poemAnimating = true;
+    var direction = dir || (nextIndex > poemIndex ? "next" : "prev");
+    poemBody.classList.add(direction === "next" ? "leaving-next" : "leaving-prev");
+    setTimeout(function(){
+      poemIndex = (nextIndex + poems.length) % poems.length;
+      applyPoem();
+      poemBody.classList.remove("leaving-next", "leaving-prev");
+      poemBody.classList.add(direction === "next" ? "entering-next" : "entering-prev");
+      void poemBody.offsetWidth;   // 強制重排:先讓進場起點生效,再移掉 entering 淡入
+      poemBody.classList.remove("entering-next", "entering-prev");
+      setTimeout(function(){ poemAnimating = false; }, 300);
+    }, 200);
+  }
+  function poemGoNext(){ goToPoem((poemIndex + 1) % poems.length, "next"); }
+  function poemGoPrev(){ goToPoem((poemIndex - 1 + poems.length) % poems.length, "prev"); }
+  function initPoems(){
+    applyPoem();
+    poemStage.addEventListener("click", poemGoNext);                    // 點詩句本身 = 下一句
+    document.getElementById("poemPrev").addEventListener("click", function(e){ e.stopPropagation(); poemGoPrev(); });
+    document.getElementById("poemNext").addEventListener("click", function(e){ e.stopPropagation(); poemGoNext(); });
+    document.getElementById("poemNextBtn").addEventListener("click", function(e){ e.stopPropagation(); poemGoNext(); });
+    poemCard.addEventListener("keydown", function(e){
+      if(e.key === "ArrowRight"){ e.preventDefault(); poemGoNext(); }
+      else if(e.key === "ArrowLeft"){ e.preventDefault(); poemGoPrev(); }
+    });
+    var sx = null, sy = null;                                           // 整張卡都能左右滑動
+    poemCard.addEventListener("touchstart", function(e){
+      if(!e.changedTouches[0]) return;
+      sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY;
+    }, { passive: true });
+    poemCard.addEventListener("touchend", function(e){
+      if(sx === null || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null; sy = null;
+      if(Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      if(dx < 0) poemGoNext(); else poemGoPrev();
+    }, { passive: true });
+  }
+
+  /* ---------- 右欄:隨機回憶(從公開日記的照片隨機挑一張;沒有照片就整張不顯示) ---------- */
+  var memoryCard = document.getElementById("memoryCard");
+  var memoryImg = document.getElementById("memoryImg");
+  var memoryPool = [], memoryCur = null;
+  function buildMemoryPool(){
+    memoryPool = [];
+    memoryCur = null;
+    allPosts.forEach(function(p, pi){
+      var n = postImages(p).length;
+      for(var i = 0; i < n; i++) memoryPool.push({ pidx: pi, img: i });
+    });
+    pickMemory();
+  }
+  function pickMemory(){
+    if(!memoryPool.length){ memoryCard.classList.add("hidden"); return; }
+    var next;
+    do { next = memoryPool[Math.floor(Math.random() * memoryPool.length)]; }
+    while(memoryPool.length > 1 && memoryCur && next.pidx === memoryCur.pidx && next.img === memoryCur.img);
+    memoryCur = next;
+    var p = allPosts[next.pidx];
+    var imgs = p._resolved || resolvedImages(p);
+    var d = postDate(p);
+    var firstLine = cleanText(p).split("\n")[0].trim();
+    var title = firstLine ? (firstLine.length > 18 ? firstLine.slice(0, 18) + "…" : firstLine) : "一張照片";
+    memoryImg.src = imgs[next.img];
+    memoryImg.alt = title;
+    document.getElementById("memoryTitle").textContent = title;
+    document.getElementById("memoryDate").textContent = d ? d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日" : "";
+    memoryCard.classList.remove("hidden");
+  }
+  document.getElementById("shuffleBtn").addEventListener("click", pickMemory);
+  document.getElementById("memoryPhoto").addEventListener("click", function(){
+    if(!memoryCur) return;
+    var p = allPosts[memoryCur.pidx];
+    openLightbox(p._resolved || resolvedImages(p), memoryCur.img, "回憶照片", { caption: postCaption(p), postIndex: memoryCur.pidx });
+  });
+
+  /* ---------- App 外殼:把量到的尺寸寫進 :root(捲軸寬、內容區高、分頁列高),側欄與頂部對齊要用 ---------- */
+  function syncShell(){
+    var s = document.documentElement.style;
+    s.setProperty("--sbw", (scroller.offsetWidth - scroller.clientWidth) + "px");
+    s.setProperty("--scroller-h", scroller.clientHeight + "px");
+    s.setProperty("--tabs-h", tabsBar.offsetHeight + "px");
+  }
+  if(window.ResizeObserver){
+    var shellRO = new ResizeObserver(syncShell);
+    shellRO.observe(scroller);
+    shellRO.observe(scroller.firstElementChild);   // 內容高度變動 → 捲軸出現/消失 → 捲軸寬改變
+    shellRO.observe(tabsBar);
+  }
+  window.addEventListener("resize", syncShell);
+  syncShell();
+
+  initPlaylist();
+  initPoems();
+  load();
+})();
+</script>
+
+<!-- ══ Daily 專屬可愛游標：月牙 + 點擊灑星 ══ -->
+<script>
+(function(){
+  "use strict";
+  var mq = window.matchMedia;
+  // 觸控／粗指標裝置不裝（沒有滑鼠游標可追）
+  if(!mq || !mq("(hover:hover) and (pointer:fine)").matches) return;
+  // 尊重「減少動態」：直接不啟用
+  if(mq("(prefers-reduced-motion: reduce)").matches) return;
+
+  var HOT_SEL = 'a,button,[role="button"],input,textarea,select,summary,label,.tab,.cal-day.has-post,.circle-item,.photo-cell,.slide,.car-dot';
+  var MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 15A9 9 0 1 1 11 4a7 7 0 0 0 9 11z"/></svg>';
+  var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.5 4.6 2.8 6.9 7 7-4.2.1-6.5 2.4-7 7-.5-4.6-2.8-6.9-7-7 4.2-.1 6.5-2.4 7-7z"/></svg>';
+
+  // 藏掉系統箭頭，讓月牙成為唯一游標
+  document.documentElement.classList.add("cfx-on");
+
+  // 游標本體：一彎月牙（平順跟隨、不縮放、不彈跳）
+  var SZ = 26;
+  var moon = document.createElement("div");
+  moon.className = "cfx-moon cfx-off";
+  moon.style.width = SZ + "px"; moon.style.height = SZ + "px";
+  moon.style.marginLeft = (-SZ / 2) + "px"; moon.style.marginTop = (-SZ / 2) + "px";
+  moon.innerHTML = MOON;
+  document.body.appendChild(moon);
+
+  var mx = innerWidth / 2, my = innerHeight / 2;
+  var x = mx, y = my, seen = false, raf = null;
+
+  function loop(){
+    x += (mx - x) * 0.35; y += (my - y) * 0.35;   // 柔順追隨，無縮放
+    moon.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    raf = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("mousemove", function(e){
+    mx = e.clientX; my = e.clientY;
+    if(!seen){
+      seen = true; x = mx; y = my;
+      moon.classList.remove("cfx-off");
+      if(!raf) raf = requestAnimationFrame(loop);
+    }
+    var hot = !!(e.target && e.target.closest && e.target.closest(HOT_SEL));
+    document.body.classList.toggle("cfx-hot", hot);
+  }, { passive: true });
+
+  // 游標離開視窗就淡出，回來再出現
+  document.addEventListener("mouseleave", function(){ moon.classList.add("cfx-off"); });
+  document.addEventListener("mouseenter", function(){ if(seen) moon.classList.remove("cfx-off"); });
+
+  // 點擊：灑出一圈小星星，往外飛、邊轉邊淡出（森綠／金交錯）
+  window.addEventListener("pointerdown", function(e){
+    if(e.pointerType && e.pointerType !== "mouse") return;
+    var n = 6, base = Math.random() * Math.PI;
+    for(var i = 0; i < n; i++){
+      var ang = base + (Math.PI * 2 * i / n) + (Math.random() - 0.5) * 0.5;
+      var dist = 20 + Math.random() * 16;
+      var sz = 9 + Math.random() * 7;
+      var st = document.createElement("div");
+      st.className = "cfx-star" + (i % 2 ? " alt" : "");
+      st.style.left = e.clientX + "px"; st.style.top = e.clientY + "px";
+      st.style.width = sz + "px"; st.style.height = sz + "px";
+      st.style.marginLeft = (-sz / 2) + "px"; st.style.marginTop = (-sz / 2) + "px";
+      st.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      st.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+      st.innerHTML = STAR;
+      document.body.appendChild(st);
+      (function(el){ setTimeout(function(){ el.remove(); }, 660); })(st);
+    }
+  });
+})();
+</script>
+</body>
+</html>
