@@ -9,11 +9,11 @@ excerpt: cama 的伺服器從 Node 搬到 Cloudflare 的 Durable Object，板子
 badge: CF
 ---
 
-我在做一台放在打工店裡的小戶動機。客人在 LINE 群組下單，店裡的圓形螢幕板子跳出訊息，店員按 OK 或拒絕，系統再回 LINE。板子和伺服器之間靠一條 WebSocket。
+我在做一台放在打工店裡的小機器。客人在 LINE 群組下單，店裡的圓形螢幕板子跳出訊息，店員按 OK 或拒絕，系統再回 LINE。板子和伺服器之間靠一條 WebSocket。
 
 原本的伺服器是 Node，跑在一台 VPS 上。我想搬到 Cloudflare，資料庫、訂單、板子連線都放進**一個 Durable Object**。它是 Cloudflare 的一種有名字的小程式，同一個名字都會對到同一個實體，自帶一個 SQLite，所以同一張單不會被兩個請求同時改。
 
-真正卡住我的，是DurableObject它會休眠。
+真正卡住我的，是 Durable Object 會休眠。
 
 板子連的是 `wss://`，但 TLS 加密在 Cloudflare 的邊緣就解開了，Worker 和 Durable Object 收到的只是一個 `Upgrade: websocket` 的普通請求。Durable Object 這側只負責接 WebSocket，不碰憑證。
 
