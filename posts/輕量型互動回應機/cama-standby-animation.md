@@ -7,7 +7,7 @@ wordCount: 1800
 readingTime: 6
 excerpt: 我在做一台圓形螢幕的小機器，客人在 LINE 下單、店員在板子上按 OK 或拒絕。沒有訂單的時候，板子上有一隻會發呆、走路、睡覺的像素貓熊。這篇記它的待機動畫怎麼設計，以及我怎麼把版面對齊。
 badge: UI
-cover: /bloger/images/cama-standby-animation/cover.webp
+cover: /bloger/images/_shared/cama-cover.webp
 ---
 
 我在做一台放在打工店裡的小機器。
