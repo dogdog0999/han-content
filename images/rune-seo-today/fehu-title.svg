@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="324" viewBox="0 0 800 316" role="img" aria-label="Fehu 頁標題改前與改後">
+  <!-- 版面與 language-urls.svg 同一套：窄螢幕只放大字級。width 820 是內文欄最寬值，再寬的欄位由站台 img max-width 縮回 -->
+  <style>
+    text { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #23302a; font-size: 26px; text-anchor: middle; }
+    .h { font-weight: 700; }
+    .add { fill: #86601f; font-weight: 700; }
+    .box { fill: #ffffff; stroke: #cfccbd; stroke-width: 2; }
+    @media (max-width: 559px) { text { font-size: 35px; } }
+  </style>
+  <rect width="800" height="316" rx="18" fill="#faf9f3"/>
+
+  <text class="h" x="200" y="52">改前</text>
+  <rect class="box" x="16" y="76" width="368" height="220" rx="14"/>
+  <text x="200" y="126">費胡（Fehu）</text>
+  <text x="200" y="174">符石意義｜</text>
+  <text x="200" y="222">盧恩符石</text>
+  <text x="200" y="270">完整解析</text>
+
+  <text class="h" x="600" y="52">改後</text>
+  <rect class="box" x="416" y="76" width="368" height="220" rx="14"/>
+  <text x="600" y="126">Fehu <tspan class="add">盧恩符文</tspan></text>
+  <text x="600" y="174">意義｜<tspan class="add">招財、</tspan></text>
+  <text x="600" y="222"><tspan class="add">財運</tspan>、正位</text>
+  <text x="600" y="270">逆位（費胡）</text>
+</svg>
