@@ -118,15 +118,20 @@ export const EXCLUDED_AMBIGUOUS = Object.freeze({
   全局: '全域',   // 全局 在台灣=大局/全局
 });
 
+// 整個詞照舊、裡面的白名單詞也不換:詞本身在台灣就是這樣寫。
+export const KEEP_WORDS = Object.freeze([
+  '比特幣', // 裡面的「比特」單獨出現才換成「位元」
+]);
+
 // 把一段 Markdown 的大陸詞換成台灣詞,只動散文、不碰程式碼與 HTML 標籤。
 // 回傳 { text, changes:[{from,to,count}] }。原本的換行(含 CRLF 的 \r)原樣保留。
 export function applyTwTerms(input, map = TW_TERMS) {
   const keys = Object.keys(map).sort((a, b) => b.length - a.length); // longest-first:防 打印機/打印、字符串/字符 誤換
   const counts = Object.create(null);
-  // 行內要保護的區段:行內程式碼 `...`、HTML 標籤 <...>(含屬性)、以及 Markdown link/image 的 URL 段
-  // `](url)`(連結文字仍是散文、照換;URL 不碰,免得把 /images/視頻封面.png 這種路徑改壞)。
-  // 用 capture group 讓 split 保留分隔段。
-  const protectedInline = /(`[^`\n]*`|<[^>\n]+>|\]\([^)\n]*\))/;
+  // 行內要保護的區段:行內程式碼 `...`、HTML 標籤 <...>(含屬性)、Markdown link/image 的 URL 段
+  // `](url)`(連結文字仍是散文、照換;URL 不碰,免得把 /images/視頻封面.png 這種路徑改壞)、
+  // 以及 KEEP_WORDS。用 capture group 讓 split 保留分隔段。
+  const protectedInline = new RegExp(`(\`[^\`\\n]*\`|<[^>\\n]+>|\\]\\([^)\\n]*\\)|${KEEP_WORDS.join('|')})`);
   let fence = false;
   const lines = String(input).split('\n'); // 不正規化 \r\n:CRLF 的 \r 會留在該行尾,一起保留
   const outLines = lines.map((line) => {
