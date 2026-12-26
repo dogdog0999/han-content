@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="492" viewBox="0 0 1024 492" font-family="'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif">
+<defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#5b6354"/></marker><marker id="aV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#3f6b4f"/></marker><marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#b98a3e"/></marker></defs>
+<rect x="1" y="1" width="1022" height="490" rx="20" fill="#faf9f3" stroke="#e7e3d5" stroke-width="1"/>
+<text x="512" y="36" text-anchor="middle" fill="#2d5139" font-size="18" font-weight="bold">休眠前後:什麼不見了,什麼還在</text>
+<text x="410" y="70" text-anchor="middle" fill="#2d5139" font-size="14" font-weight="bold">① 連線建好、板子通過認證</text>
+<text x="642" y="70" text-anchor="middle" fill="#2d5139" font-size="14" font-weight="bold">② 約十秒沒動靜,休眠</text>
+<text x="642" y="88" text-anchor="middle" fill="#5b6354" font-size="11" font-weight="normal">(官方文件寫「目前」是 10 秒)</text>
+<text x="874" y="70" text-anchor="middle" fill="#2d5139" font-size="14" font-weight="bold">③ 板子又送來一則訊息</text>
+<text x="40" y="126" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">板子的 wss 連線</text>
+<text x="40" y="145" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">TLS 在 Cloudflare 邊緣結束</text>
+<text x="40" y="192" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">Durable Object 在記憶體裡</text>
+<text x="40" y="258" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">記憶體裡的變數、計時器</text>
+<text x="40" y="277" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">Node 版把認證狀態放這裡</text>
+<text x="40" y="324" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">連線的 attachment</text>
+<text x="40" y="343" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal" font-family="Consolas,'Courier New',monospace">{ authed: true, … }</text>
+<text x="40" y="390" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">SQLite(訂單、設定)</text>
+<line x1="40" y1="162" x2="984" y2="162" stroke="#e7e3d5" stroke-width="1"/>
+<line x1="40" y1="228" x2="984" y2="228" stroke="#e7e3d5" stroke-width="1"/>
+<line x1="40" y1="294" x2="984" y2="294" stroke="#e7e3d5" stroke-width="1"/>
+<line x1="40" y1="360" x2="984" y2="360" stroke="#e7e3d5" stroke-width="1"/>
+<rect x="300" y="104" width="684" height="40" rx="8" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="642" y="128.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">連線一直開著,Cloudflare 幫你撐著,板子不會知道物件睡了</text>
+<rect x="300" y="170" width="220" height="40" rx="8" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="410" y="194.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">在記憶體裡</text>
+<rect x="532" y="170" width="220" height="40" rx="8" fill="#ece9dd" stroke="#9aa092" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="642" y="194.55" text-anchor="middle" fill="#5b6354" font-size="13" font-weight="normal">被收掉</text>
+<rect x="764" y="170" width="220" height="40" rx="8" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="874" y="194.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">重新建立,constructor 再跑</text>
+<rect x="300" y="236" width="220" height="40" rx="8" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="410" y="260.55" text-anchor="middle" fill="#232a20" font-size="13" font-weight="normal">有</text>
+<rect x="532" y="236" width="220" height="40" rx="8" fill="#ece9dd" stroke="#9aa092" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="642" y="260.55" text-anchor="middle" fill="#5b6354" font-size="13" font-weight="normal">清空(計時器也沒了)</text>
+<rect x="764" y="236" width="220" height="40" rx="8" fill="#ece9dd" stroke="#9aa092" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="874" y="260.55" text-anchor="middle" fill="#5b6354" font-size="13" font-weight="normal">是空的</text>
+<rect x="300" y="302" width="684" height="40" rx="8" fill="#f6ecd2" stroke="#b98a3e" stroke-width="2"/>
+<text x="642" y="326.55" text-anchor="middle" fill="#8a6520" font-size="13" font-weight="bold">一直在:休眠前寫進去,醒來照樣讀得到</text>
+<rect x="300" y="368" width="684" height="40" rx="8" fill="#f6ecd2" stroke="#b98a3e" stroke-width="2"/>
+<text x="642" y="392.55" text-anchor="middle" fill="#8a6520" font-size="13" font-weight="bold">一直在:醒來時 constructor 從這裡把設定與菜單載回來</text>
+<rect x="40" y="426" width="26" height="16" rx="4" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="76" y="440" text-anchor="start" fill="#232a20" font-size="12.5" font-weight="normal">運作中</text>
+<rect x="150" y="426" width="26" height="16" rx="4" fill="#ece9dd" stroke="#9aa092" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="186" y="440" text-anchor="start" fill="#232a20" font-size="12.5" font-weight="normal">不見了</text>
+<rect x="260" y="426" width="26" height="16" rx="4" fill="#f6ecd2" stroke="#b98a3e" stroke-width="2"/>
+<text x="296" y="440" text-anchor="start" fill="#232a20" font-size="12.5" font-weight="normal">休眠也不受影響,要留的東西放這裡</text>
+<text x="40" y="468" text-anchor="start" fill="#5b6354" font-size="12" font-weight="normal">有計時器在跑(setTimeout、setInterval)的 Durable Object 不會休眠,所以 Node 版的心跳與逾時計時器得拿掉,沒辦法照搬。</text>
+</svg>

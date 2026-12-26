@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="406" viewBox="0 0 760 406" font-family="'Microsoft JhengHei','Noto Sans TC','PingFang TC',sans-serif">
+<rect width="760" height="406" rx="14" fill="#faf9f3"/>
+<text x="40" y="42" font-size="19" font-weight="700" fill="#2b2b26">各指令的記憶體峰值</text>
+<text x="720" y="42" font-size="14" text-anchor="end" fill="#6b6b60">Xmas.jpg · 每次重新啟動程序 · 右側為耗時</text>
+<text x="156" y="97" font-size="16" text-anchor="end" fill="#2b2b26">workflow read</text>
+<rect x="170" y="78" width="416" height="26" rx="3" fill="#3f6b4f"/>
+<text x="596" y="97" font-size="15" font-weight="700" fill="#2b2b26">871 MB</text>
+<text x="720" y="97" font-size="14" text-anchor="end" fill="#6b6b60">約 9 秒</text>
+<text x="156" y="145" font-size="16" text-anchor="end" fill="#2b2b26">detect</text>
+<rect x="170" y="126" width="328" height="26" rx="3" fill="#b98a3e"/>
+<text x="508" y="145" font-size="15" font-weight="700" fill="#2b2b26">687 MB</text>
+<text x="720" y="145" font-size="14" text-anchor="end" fill="#6b6b60">4.7–6.3 秒</text>
+<text x="156" y="193" font-size="16" text-anchor="end" fill="#2b2b26">region foreground</text>
+<rect x="170" y="174" width="232" height="26" rx="3" fill="#3f6b4f"/>
+<text x="412" y="193" font-size="15" font-weight="700" fill="#2b2b26">486 MB</text>
+<text x="720" y="193" font-size="14" text-anchor="end" fill="#6b6b60">3.4–6.2 秒</text>
+<text x="156" y="241" font-size="16" text-anchor="end" fill="#2b2b26">ocr</text>
+<rect x="170" y="222" width="118" height="26" rx="3" fill="#3f6b4f"/>
+<text x="298" y="241" font-size="15" font-weight="700" fill="#2b2b26">246 MB</text>
+<text x="720" y="241" font-size="14" text-anchor="end" fill="#6b6b60">2.4 秒</text>
+<text x="156" y="289" font-size="16" text-anchor="end" fill="#2b2b26">colors</text>
+<rect x="170" y="270" width="78" height="26" rx="3" fill="#3f6b4f"/>
+<text x="258" y="289" font-size="15" font-weight="700" fill="#2b2b26">164 MB</text>
+<text x="720" y="289" font-size="14" text-anchor="end" fill="#6b6b60">2.6 秒</text>
+<text x="156" y="337" font-size="16" text-anchor="end" fill="#2b2b26">region mosaic</text>
+<rect x="170" y="318" width="75" height="26" rx="3" fill="#3f6b4f"/>
+<text x="255" y="337" font-size="15" font-weight="700" fill="#2b2b26">156 MB</text>
+<text x="720" y="337" font-size="14" text-anchor="end" fill="#6b6b60">3.2 秒</text>
+<line x1="170" y1="68" x2="170" y2="354" stroke="#bdb9a8" stroke-width="1.5"/>
+<text x="40" y="392" font-size="13" fill="#b98a3e">金色是單一零件裡最吃記憶體的 detect；workflow read 會依序跑 ocr、detect、colors。</text>
+</svg>

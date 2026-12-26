@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="430" viewBox="0 0 520 430" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif" role="img" aria-label="訓練和判斷用同一支向量化函式：訓練時用編出來的句子調整權重、存成模型檔；模型檔跟程式一起部署，判斷時把客人的一句話向量化後乘上三組權重打出三個分數，再進問題串。">
+<rect width="520" height="430" rx="16" fill="#faf9f3"/>
+<text x="120" y="34" text-anchor="middle" font-size="16" fill="#5b6354" font-weight="700">訓練（在我的電腦上）</text>
+<text x="400" y="34" text-anchor="middle" font-size="16" fill="#5b6354" font-weight="700">判斷（在 Cloudflare 上）</text>
+<rect x="20" y="48" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="120" y="74" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">287 句編出來的句子</text>
+<text x="120" y="95" text-anchor="middle" font-size="14" fill="#5b6354">每句標好三類之一</text>
+<rect x="300" y="48" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="400" y="74" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">客人傳來的一句話</text>
+<text x="400" y="95" text-anchor="middle" font-size="14" fill="#5b6354">一次一則</text>
+<rect x="20" y="140" width="480" height="68" rx="12" fill="#f8efd9" stroke="#b98a3e" stroke-width="3"/>
+<text x="260" y="168" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">同一支向量化函式</text>
+<text x="260" y="193" text-anchor="middle" font-size="16" fill="#232a20">正規化 → 切片段 → 雜湊進 2048 格</text>
+<rect x="20" y="240" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="120" y="266" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">一步步調整權重</text>
+<text x="120" y="287" text-anchor="middle" font-size="14" fill="#5b6354">固定亂數種子</text>
+<rect x="300" y="240" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="400" y="266" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">乘上三組權重</text>
+<text x="400" y="287" text-anchor="middle" font-size="14" fill="#5b6354">打出三個分數</text>
+<rect x="20" y="352" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="120" y="378" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">模型檔</text>
+<text x="120" y="399" text-anchor="middle" font-size="14" fill="#5b6354">三組權重、偏差、資料指紋</text>
+<rect x="300" y="352" width="200" height="60" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="400" y="378" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">一題一題問</text>
+<text x="400" y="399" text-anchor="middle" font-size="14" fill="#5b6354">分數只是其中幾題</text>
+<g><polyline points="120,108 120,138" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="120,138 115,129 125,129" fill="#5b6354"/></g>
+<g><polyline points="120,208 120,238" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="120,238 115,229 125,229" fill="#5b6354"/></g>
+<g><polyline points="400,108 400,138" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="400,138 395,129 405,129" fill="#5b6354"/></g>
+<g><polyline points="400,208 400,238" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="400,238 395,229 405,229" fill="#5b6354"/></g>
+<g><polyline points="120,300 120,350" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="120,350 115,341 125,341" fill="#5b6354"/></g>
+<g><polyline points="400,300 400,350" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="400,350 395,341 405,341" fill="#5b6354"/></g>
+<g><polyline points="220,382 260,382 260,270 298,270" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="298,270 289,265 289,275" fill="#3f6b4f"/></g>
+<text x="260" y="408" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">跟程式部署</text>
+</svg>

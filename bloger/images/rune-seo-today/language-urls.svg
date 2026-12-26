@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="480" viewBox="0 0 800 468" role="img" aria-label="改前是一個網址照瀏覽器語言換字，改後是三個網址各固定一種語言">
+  <!-- 同一份版面，只有字級隨圖的顯示寬度切換：窄螢幕放大，手機上仍有 14px 左右 -->
+  <style>
+    text { font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif; fill: #23302a; font-size: 24px; text-anchor: middle; }
+    .h { font-weight: 700; }
+    .u { font-family: ui-monospace, Consolas, "Courier New", monospace; font-weight: 700; }
+    .s { fill: #5d6b63; }
+    .box { fill: #ffffff; stroke: #cfccbd; stroke-width: 2; }
+    .bad { fill: #f7ecd6; stroke: #b98a3e; stroke-width: 4; }
+    .line { fill: none; stroke: #8d968f; stroke-width: 3; }
+    @media (max-width: 559px) { text { font-size: 35px; } }
+  </style>
+  <rect width="800" height="468" rx="18" fill="#faf9f3"/>
+
+  <text class="h" x="200" y="56">改前：一個網址</text>
+  <rect class="box" x="16" y="82" width="368" height="108" rx="14"/>
+  <text class="u" x="200" y="126">/runes/fehu</text>
+  <text class="s" x="200" y="170">照瀏覽器語言換字</text>
+
+  <path class="line" d="M36 190 V390 H64 M36 264 H64"/>
+  <rect class="box" x="64" y="210" width="320" height="108" rx="14"/>
+  <text x="224" y="254">中文瀏覽器</text>
+  <text x="224" y="298">看到中文</text>
+  <rect class="bad" x="64" y="338" width="320" height="108" rx="14"/>
+  <text x="224" y="382">Google 爬蟲</text>
+  <text class="h" x="224" y="426">看到英文</text>
+
+  <text class="h" x="600" y="56">改後：三個網址</text>
+  <rect class="box" x="416" y="82" width="368" height="108" rx="14"/>
+  <text class="u" x="600" y="126">/runes/fehu</text>
+  <text x="600" y="170">固定中文</text>
+  <rect class="box" x="416" y="210" width="368" height="108" rx="14"/>
+  <text class="u" x="600" y="254">/en/runes/fehu</text>
+  <text x="600" y="298">固定英文</text>
+  <rect class="box" x="416" y="338" width="368" height="108" rx="14"/>
+  <text class="u" x="600" y="382">/ja/runes/fehu</text>
+  <text x="600" y="426">固定日文</text>
+</svg>

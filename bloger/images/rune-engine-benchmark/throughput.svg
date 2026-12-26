@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" role="img" aria-label="單次呼叫每秒約 43.8 萬次,批量產生每秒約 4 萬筆,差約 10.9 倍">
+  <rect width="640" height="250" rx="14" fill="#faf9f3"/>
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" fill="#2f3a33">
+    <text x="32" y="40" font-size="15" font-weight="600">每秒能處理幾筆</text>
+
+    <text x="32" y="82" font-size="13">單次呼叫(只算、不寫檔)</text>
+    <rect x="32" y="92" width="400" height="26" rx="4" fill="#3f6b4f"/>
+    <text x="444" y="111" font-size="14" font-weight="600">438,389 次/秒</text>
+
+    <text x="32" y="150" font-size="13">批量產生(序列化 + 寫檔)</text>
+    <rect x="32" y="160" width="37" height="26" rx="4" fill="#b98a3e"/>
+    <text x="82" y="179" font-size="14" font-weight="600">40,307 筆/秒</text>
+
+    <line x1="432" y1="122" x2="432" y2="222" stroke="#b98a3e" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="69" y1="214" x2="432" y2="214" stroke="#b98a3e" stroke-width="1.5"/>
+    <path d="M69 214 l8 -5 v10 z" fill="#b98a3e"/>
+    <path d="M432 214 l-8 -5 v10 z" fill="#b98a3e"/>
+    <text x="250" y="206" font-size="13" font-weight="600" fill="#8a6521" text-anchor="middle">差約 10.9 倍</text>
+  </g>
+</svg>
