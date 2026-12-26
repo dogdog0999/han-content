@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 424" width="600" height="530" role="img" aria-label="兩種 CSS 寫法排出相同的三塊，Grid 加 margin-bottom 的容器底部多出 16px">
+  <rect width="480" height="424" rx="14" fill="#faf9f3"/>
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="17" font-weight="700" fill="#24301f" text-anchor="middle">
+    <text x="122" y="32">這次</text>
+    <text x="358" y="32">下次</text>
+  </g>
+
+  <g fill="#f1f0e6" stroke="#cfccbb">
+    <rect x="8" y="46" width="228" height="124" rx="8"/>
+    <rect x="244" y="46" width="228" height="124" rx="8"/>
+  </g>
+  <g font-family="Consolas,'SFMono-Regular',Menlo,monospace" font-size="14.5" fill="#24301f" style="white-space:pre">
+    <text x="16" y="72" xml:space="preserve">.list {</text>
+    <text x="16" y="94" xml:space="preserve">  display: flex;</text>
+    <text x="16" y="116" xml:space="preserve">  flex-direction: column;</text>
+    <text x="16" y="138" xml:space="preserve">  gap: 16px;</text>
+    <text x="16" y="160" xml:space="preserve">}</text>
+    <text x="252" y="72" xml:space="preserve">.list { display: grid; }</text>
+    <text x="252" y="94" xml:space="preserve">.list &gt; * {</text>
+    <text x="252" y="116" xml:space="preserve">  margin-bottom: 16px;</text>
+    <text x="252" y="138" xml:space="preserve">}</text>
+  </g>
+
+  <g stroke="#3f6b4f" stroke-width="1.5" fill="none">
+    <path d="M122 176 V210 M116 203 L122 210 L128 203"/>
+    <path d="M358 176 V210 M352 203 L358 210 L364 203"/>
+  </g>
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="14" fill="#55604f">
+    <text x="132" y="197">排出來</text>
+    <text x="368" y="197">排出來</text>
+  </g>
+
+  <!-- 右邊容器多出來的 16px -->
+  <rect x="283" y="360" width="150" height="16" fill="#b98a3e"/>
+
+  <g fill="none" stroke="#24301f" stroke-width="1.2" stroke-dasharray="5 4">
+    <rect x="47" y="220" width="150" height="140"/>
+    <rect x="283" y="220" width="150" height="156"/>
+  </g>
+  <g fill="#dbe4d8" stroke="#3f6b4f">
+    <rect x="47" y="220" width="150" height="36"/>
+    <rect x="47" y="272" width="150" height="36"/>
+    <rect x="47" y="324" width="150" height="36"/>
+    <rect x="283" y="220" width="150" height="36"/>
+    <rect x="283" y="272" width="150" height="36"/>
+    <rect x="283" y="324" width="150" height="36"/>
+  </g>
+
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="15" text-anchor="middle">
+    <text x="122" y="404" fill="#55604f">容器剛好包住三塊</text>
+    <text x="358" y="404" fill="#8a6222" font-weight="700">容器底部多出 16px</text>
+  </g>
+</svg>
