@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="640" viewBox="0 0 940 640" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<title>橫切關注點與回饋迴路</title>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6b6a5a"/></marker>
+<marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3f6b4f"/></marker>
+<marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b98a3e"/></marker>
+</defs>
+<rect x="1" y="1" width="938" height="638" rx="16" fill="#faf9f3"/>
+<rect x="560" y="40" width="360" height="540" rx="14" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="740" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#3f6b4f">橫切關注點:每層都要問</text>
+<rect x="576" y="84" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="656" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">安全</text>
+<text x="656" y="152" text-anchor="middle" font-size="12" fill="#4d4c40">權限、機密、個資</text>
+<rect x="744" y="84" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="824" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">快取</text>
+<text x="824" y="152" text-anchor="middle" font-size="12" fill="#4d4c40">失效、一致性容忍度</text>
+<rect x="576" y="208" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="656" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">效能</text>
+<text x="656" y="276" text-anchor="middle" font-size="12" fill="#4d4c40">延遲、吞吐、上限</text>
+<rect x="744" y="208" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="824" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">可觀測性</text>
+<text x="824" y="276" text-anchor="middle" font-size="12" fill="#4d4c40">日誌、監控、追蹤</text>
+<rect x="576" y="332" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="656" y="374" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">容錯</text>
+<text x="656" y="400" text-anchor="middle" font-size="12" fill="#4d4c40">重試、降級、逾時</text>
+<rect x="744" y="332" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="824" y="374" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">資料一致性</text>
+<text x="824" y="400" text-anchor="middle" font-size="12" fill="#4d4c40">交易、冪等、衝突</text>
+<rect x="576" y="456" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="656" y="498" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">合規與保存</text>
+<text x="656" y="524" text-anchor="middle" font-size="12" fill="#4d4c40">保存期限、刪除路徑</text>
+<rect x="744" y="456" width="160" height="96" rx="10" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="824" y="498" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">相容與版本</text>
+<text x="824" y="524" text-anchor="middle" font-size="12" fill="#4d4c40">API、資料遷移</text>
+<rect x="120" y="66" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">需求</text>
+<text x="235" y="112" text-anchor="middle" font-size="12" fill="#5d5c4e">有什麼要求</text>
+<line x1="235" y1="124" x2="235" y2="149" stroke="#6b6a5a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="560" y1="95" x2="353" y2="95" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<rect x="120" y="152" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">Plan 討論</text>
+<text x="235" y="198" text-anchor="middle" font-size="12" fill="#5d5c4e">取捨由人定</text>
+<line x1="235" y1="210" x2="235" y2="235" stroke="#6b6a5a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="560" y1="181" x2="353" y2="181" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<rect x="120" y="238" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">規格</text>
+<text x="235" y="284" text-anchor="middle" font-size="12" fill="#5d5c4e">寫成可檢查的規則</text>
+<line x1="235" y1="296" x2="235" y2="321" stroke="#6b6a5a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="560" y1="267" x2="353" y2="267" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<rect x="120" y="324" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="350" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">架構</text>
+<text x="235" y="370" text-anchor="middle" font-size="12" fill="#5d5c4e">決定放在哪一層</text>
+<line x1="235" y1="382" x2="235" y2="407" stroke="#6b6a5a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="560" y1="353" x2="353" y2="353" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<rect x="120" y="410" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">驗證</text>
+<text x="235" y="456" text-anchor="middle" font-size="12" fill="#5d5c4e">寫成自動檢查</text>
+<line x1="235" y1="468" x2="235" y2="493" stroke="#6b6a5a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="560" y1="439" x2="353" y2="439" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<rect x="120" y="496" width="230" height="58" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="235" y="522" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">實作與維護</text>
+<text x="235" y="542" text-anchor="middle" font-size="12" fill="#5d5c4e">漂移時收斂</text>
+<line x1="560" y1="525" x2="353" y2="525" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<path d="M120 439 H84 V278 H117" fill="none" stroke="#b98a3e" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#aro)"/>
+<path d="M120 525 H44 V258 H117" fill="none" stroke="#b98a3e" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#aro)"/>
+<line x1="24" y1="604" x2="64" y2="604" stroke="#b98a3e" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#aro)"/>
+<text x="76" y="609" font-size="13" fill="#2b2b25">虛線:發現落差,回補規格與登記表</text>
+<line x1="400" y1="604" x2="440" y2="604" stroke="#3f6b4f" stroke-width="1.8" marker-end="url(#arg)"/>
+<text x="452" y="609" font-size="13" fill="#2b2b25">每一層都要問這八件事</text>
+</svg>

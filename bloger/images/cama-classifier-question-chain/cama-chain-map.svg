@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="612" viewBox="0 0 600 612" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif" role="img" aria-label="問題串全圖：由上往下依序問七題，不是就問下一題。老樣子這類說法、店裡沒有的東西，答是就需再確認；聊訂位停車營業與模型判閒聊這兩題，答是之後先問兩道否決：提到有賣的品項改需再確認、在問事情改詢問、都不是才是非訂單；整句客套話答是就非訂單；模型判要再確認答是就需再確認；最後一題是訂單嗎，是就訂單，不知道就需再確認。">
+<rect width="600" height="612" rx="16" fill="#faf9f3"/>
+<rect x="16" y="16" width="280" height="52" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="39" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">① 是「老樣子」這類說法嗎</text>
+<text x="52" y="59" text-anchor="start" font-size="15" fill="#5b6354">規則：比對說法清單</text>
+<g><polyline points="156,68 156,92" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,92 151,83 161,83" fill="#5b6354"/></g>
+<text x="168" y="86" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="92" width="280" height="52" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="115" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">② 點的是店裡沒有的東西嗎</text>
+<text x="52" y="135" text-anchor="start" font-size="15" fill="#5b6354">規則：比對詞表（珍珠、加料）</text>
+<g><polyline points="156,144 156,168" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,168 151,159 161,159" fill="#5b6354"/></g>
+<text x="168" y="162" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="168" width="280" height="52" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="191" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">③ 在聊訂位、停車、營業嗎</text>
+<text x="52" y="211" text-anchor="start" font-size="15" fill="#5b6354">規則：比對詞表；有「杯」就跳過</text>
+<g><polyline points="156,220 156,244" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,244 151,235 161,235" fill="#5b6354"/></g>
+<text x="168" y="238" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="244" width="280" height="52" rx="10" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="267" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">④ 整句只有客套話嗎</text>
+<text x="52" y="287" text-anchor="start" font-size="15" fill="#5b6354">規則：整句只有道謝、問候、道別</text>
+<g><polyline points="156,296 156,320" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,320 151,311 161,311" fill="#5b6354"/></g>
+<text x="168" y="314" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="320" width="280" height="52" rx="10" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="343" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">⑤ 是閒聊嗎</text>
+<text x="52" y="363" text-anchor="start" font-size="15" fill="#5b6354">模型：非訂單分數 ≥ 0.8，而且最高</text>
+<g><polyline points="156,372 156,396" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,396 151,387 161,387" fill="#5b6354"/></g>
+<text x="168" y="390" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="396" width="280" height="52" rx="10" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="419" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">⑥ 要再確認嗎</text>
+<text x="52" y="439" text-anchor="start" font-size="15" fill="#5b6354">模型：分數 ≥ 0.5，而且高過訂單</text>
+<g><polyline points="156,448 156,472" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,472 151,463 161,463" fill="#5b6354"/></g>
+<text x="168" y="466" text-anchor="start" font-size="14" fill="#5b6354">不是</text>
+<rect x="16" y="472" width="280" height="52" rx="10" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="30" y="495" text-anchor="start" font-size="17" fill="#232a20" font-weight="700">⑦ 是訂單嗎</text>
+<text x="52" y="515" text-anchor="start" font-size="15" fill="#5b6354">模型：訂單分數 ≥ 0.5</text>
+<g><polyline points="296,42 330,42" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="330,42 321,37 321,47" fill="#3f6b4f"/></g>
+<text x="312" y="36" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<rect x="332" y="24" width="104" height="36" rx="18" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="384" y="48" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">需再確認</text>
+<g><polyline points="296,118 330,118" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="330,118 321,113 321,123" fill="#3f6b4f"/></g>
+<text x="312" y="112" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<rect x="332" y="100" width="104" height="36" rx="18" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="384" y="124" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">需再確認</text>
+<g><polyline points="296,270 330,270" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="330,270 321,265 321,275" fill="#3f6b4f"/></g>
+<text x="312" y="264" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<rect x="332" y="252" width="104" height="36" rx="18" fill="#efebe3" stroke="#b3aa97" stroke-width="1.5"/>
+<text x="384" y="276" text-anchor="middle" font-size="17" fill="#5b6354" font-weight="700">非訂單</text>
+<g><polyline points="296,422 330,422" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="330,422 321,417 321,427" fill="#3f6b4f"/></g>
+<text x="312" y="416" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<rect x="332" y="404" width="104" height="36" rx="18" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="384" y="428" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">需再確認</text>
+<g><polyline points="296,498 330,498" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="330,498 321,493 321,503" fill="#3f6b4f"/></g>
+<text x="312" y="492" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<rect x="332" y="480" width="104" height="36" rx="18" fill="#2d5139" stroke="#2d5139" stroke-width="1.5"/>
+<text x="384" y="504" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="700">訂單</text>
+<rect x="450" y="168" width="138" height="204" rx="12" fill="#f8efd9" stroke="#b98a3e" stroke-width="2.5"/>
+<text x="519" y="194" text-anchor="middle" font-size="17" fill="#2d5139" font-weight="700">丟之前再問</text>
+<text x="519" y="228" text-anchor="middle" font-size="15" fill="#232a20">有賣的品項？</text>
+<text x="519" y="250" text-anchor="middle" font-size="15" fill="#2d5139" font-weight="700">是 → 需再確認</text>
+<text x="519" y="284" text-anchor="middle" font-size="15" fill="#232a20">在問事情？</text>
+<text x="519" y="306" text-anchor="middle" font-size="15" fill="#2d5139" font-weight="700">是 → 詢問</text>
+<line x1="462" y1="326" x2="576" y2="326" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="519" y="354" text-anchor="middle" font-size="15" fill="#232a20" font-weight="700">都不是 → 非訂單</text>
+<g><polyline points="296,194 448,194" fill="none" stroke="#b98a3e" stroke-width="2" stroke-linejoin="round"/><polygon points="448,194 439,189 439,199" fill="#b98a3e"/></g>
+<text x="312" y="188" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<g><polyline points="296,346 448,346" fill="none" stroke="#b98a3e" stroke-width="2" stroke-linejoin="round"/><polygon points="448,346 439,341 439,351" fill="#b98a3e"/></g>
+<text x="312" y="340" text-anchor="middle" font-size="14" fill="#2d5139" font-weight="700">是</text>
+<g><polyline points="156,524 156,556" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="156,556 151,547 161,547" fill="#5b6354"/></g>
+<text x="168" y="546" text-anchor="start" font-size="14" fill="#2d5139" font-weight="700">不知道</text>
+<rect x="104" y="558" width="104" height="36" rx="18" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="156" y="582" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">需再確認</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" data-duration="14" data-starts="0,3,7,10.6" data-rests="2.8,6.7,10.5,13.5" data-labels="① 送 hello|② 閒置休眠|③ 同連線送 sync|④ 讀回訂單" role="img" aria-label="驗證流程動畫：假 LINE 送出匣有一筆；閒置 20 秒後 Durable Object 休眠，記憶體清空；板子用同一條連線送 sync，物件醒來，從 attachment 讀到已認證，從 SQLite 讀回訂單；送出匣是空的，證明真的睡過。">
+<style>.vf-t{font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif}
+.vf-m{font-family:ui-monospace,Consolas,'SFMono-Regular',monospace}
+.vf-c1,.vf-c2,.vf-c3{opacity:0} .vf-c4{opacity:1}
+.vf-awake{opacity:1} .vf-asleep{opacity:0} .vf-zzz{opacity:0}
+.vf-memfull{opacity:0} .vf-memempty{opacity:1} .vf-memglow{opacity:1}
+.vf-attf{opacity:0} .vf-attt{opacity:1} .vf-attglow,.vf-sqlglow{opacity:0}
+.vf-p-hello,.vf-p-sync,.vf-p-reply{opacity:0}
+.vf-d1,.vf-d2,.vf-d3{opacity:0} .vf-d4{opacity:1}
+@keyframes vf-c1{0.0%{opacity:0}2.143%{opacity:1}21.429%{opacity:1}23.571%{opacity:0}100.0%{opacity:0}}@keyframes vf-c2{0.0%{opacity:0}21.429%{opacity:0}23.571%{opacity:1}50.0%{opacity:1}52.143%{opacity:0}100.0%{opacity:0}}@keyframes vf-c3{0.0%{opacity:0}50.0%{opacity:0}52.143%{opacity:1}75.714%{opacity:1}77.857%{opacity:0}100.0%{opacity:0}}@keyframes vf-c4{0.0%{opacity:0}75.714%{opacity:0}77.857%{opacity:1}97.857%{opacity:1}100.0%{opacity:0}}@keyframes vf-awake{0.0%{opacity:1}23.571%{opacity:1}25.714%{opacity:0}50.0%{opacity:0}52.143%{opacity:1}100.0%{opacity:1}}@keyframes vf-asleep{0.0%{opacity:0}23.571%{opacity:0}25.714%{opacity:1}50.0%{opacity:1}52.143%{opacity:0}100.0%{opacity:0}}@keyframes vf-zzz{0.0%{opacity:0}25.714%{opacity:0}30.0%{opacity:1}48.571%{opacity:1}51.429%{opacity:0}100.0%{opacity:0}}@keyframes vf-memfull{0.0%{opacity:1}24.286%{opacity:1}27.857%{opacity:0}97.857%{opacity:0}100.0%{opacity:1}}@keyframes vf-memempty{0.0%{opacity:0}24.286%{opacity:0}27.857%{opacity:1}97.857%{opacity:1}100.0%{opacity:0}}@keyframes vf-memglow{0.0%{opacity:0}77.143%{opacity:0}81.429%{opacity:1}97.857%{opacity:1}100.0%{opacity:0}}@keyframes vf-attf{0.0%{opacity:1}10.0%{opacity:1}12.857%{opacity:0}97.857%{opacity:0}100.0%{opacity:1}}@keyframes vf-attt{0.0%{opacity:0}10.0%{opacity:0}12.857%{opacity:1}97.857%{opacity:1}100.0%{opacity:0}}@keyframes vf-attglow{0.0%{opacity:0}58.571%{opacity:0}60.714%{opacity:1}68.571%{opacity:1}71.429%{opacity:0}100.0%{opacity:0}}@keyframes vf-sqlglow{0.0%{opacity:0}62.857%{opacity:0}65.0%{opacity:1}71.429%{opacity:1}74.286%{opacity:0}100.0%{opacity:0}}@keyframes vf-p-hello{0.0%{opacity:0;transform:translateX(0px)}3.5%{opacity:0;transform:translateX(0px)}3.571%{opacity:1;transform:translateX(0px)}10.714%{opacity:1;transform:translateX(110px)}12.5%{opacity:0;transform:translateX(110px)}100.0%{opacity:0;transform:translateX(110px)}}@keyframes vf-p-sync{0.0%{opacity:0;transform:translateX(0px)}52.071%{opacity:0;transform:translateX(0px)}52.143%{opacity:1;transform:translateX(0px)}59.286%{opacity:1;transform:translateX(110px)}61.071%{opacity:0;transform:translateX(110px)}100.0%{opacity:0;transform:translateX(110px)}}@keyframes vf-p-reply{0.0%{opacity:0;transform:translateX(110px)}67.071%{opacity:0;transform:translateX(110px)}67.143%{opacity:1;transform:translateX(110px)}75.714%{opacity:1;transform:translateX(0px)}77.5%{opacity:0;transform:translateX(0px)}100.0%{opacity:0;transform:translateX(0px)}}
+@media (prefers-reduced-motion:no-preference){
+.vf-c1{animation:vf-c1 14.0s linear infinite}.vf-c2{animation:vf-c2 14.0s linear infinite}.vf-c3{animation:vf-c3 14.0s linear infinite}.vf-c4{animation:vf-c4 14.0s linear infinite}.vf-awake{animation:vf-awake 14.0s linear infinite}.vf-asleep{animation:vf-asleep 14.0s linear infinite}.vf-zzz{animation:vf-zzz 14.0s linear infinite}.vf-memfull{animation:vf-memfull 14.0s linear infinite}.vf-memempty{animation:vf-memempty 14.0s linear infinite}.vf-memglow{animation:vf-memglow 14.0s linear infinite}.vf-attf{animation:vf-attf 14.0s linear infinite}.vf-attt{animation:vf-attt 14.0s linear infinite}.vf-attglow{animation:vf-attglow 14.0s linear infinite}.vf-sqlglow{animation:vf-sqlglow 14.0s linear infinite}.vf-p-hello{animation:vf-p-hello 14.0s linear infinite}.vf-p-sync{animation:vf-p-sync 14.0s linear infinite}.vf-p-reply{animation:vf-p-reply 14.0s linear infinite}.vf-d1{animation:vf-c1 14.0s linear infinite}.vf-d2{animation:vf-c2 14.0s linear infinite}.vf-d3{animation:vf-c3 14.0s linear infinite}.vf-d4{animation:vf-c4 14.0s linear infinite}
+}
+svg.vf-live .vf-c1{animation:vf-c1 14.0s linear infinite}svg.vf-live .vf-c2{animation:vf-c2 14.0s linear infinite}svg.vf-live .vf-c3{animation:vf-c3 14.0s linear infinite}svg.vf-live .vf-c4{animation:vf-c4 14.0s linear infinite}svg.vf-live .vf-awake{animation:vf-awake 14.0s linear infinite}svg.vf-live .vf-asleep{animation:vf-asleep 14.0s linear infinite}svg.vf-live .vf-zzz{animation:vf-zzz 14.0s linear infinite}svg.vf-live .vf-memfull{animation:vf-memfull 14.0s linear infinite}svg.vf-live .vf-memempty{animation:vf-memempty 14.0s linear infinite}svg.vf-live .vf-memglow{animation:vf-memglow 14.0s linear infinite}svg.vf-live .vf-attf{animation:vf-attf 14.0s linear infinite}svg.vf-live .vf-attt{animation:vf-attt 14.0s linear infinite}svg.vf-live .vf-attglow{animation:vf-attglow 14.0s linear infinite}svg.vf-live .vf-sqlglow{animation:vf-sqlglow 14.0s linear infinite}svg.vf-live .vf-p-hello{animation:vf-p-hello 14.0s linear infinite}svg.vf-live .vf-p-sync{animation:vf-p-sync 14.0s linear infinite}svg.vf-live .vf-p-reply{animation:vf-p-reply 14.0s linear infinite}svg.vf-live .vf-d1{animation:vf-c1 14.0s linear infinite}svg.vf-live .vf-d2{animation:vf-c2 14.0s linear infinite}svg.vf-live .vf-d3{animation:vf-c3 14.0s linear infinite}svg.vf-live .vf-d4{animation:vf-c4 14.0s linear infinite}</style>
+<rect width="780" height="440" rx="16" fill="#faf9f3"/>
+
+<!-- 板子 -->
+<rect x="28" y="140" width="132" height="100" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="2"/>
+<text class="vf-t" x="94" y="184" text-anchor="middle" font-size="17" font-weight="700" fill="#232a20">假板子</text>
+<text class="vf-t" x="94" y="208" text-anchor="middle" font-size="12.5" fill="#5b6354">測試腳本扮的</text>
+
+<!-- 連線 -->
+<line x1="160" y1="190" x2="330" y2="190" stroke="#3f6b4f" stroke-width="3"/>
+<text class="vf-t" x="245" y="152" text-anchor="middle" font-size="12.5" fill="#5b6354">同一條 wss 連線</text>
+<text class="vf-t" x="245" y="169" text-anchor="middle" font-size="12.5" fill="#5b6354">全程沒斷、沒重連</text>
+
+<!-- Durable Object 外框:醒著 / 休眠 -->
+<rect class="vf-awake" x="330" y="36" width="422" height="270" rx="16" fill="#ffffff" stroke="#3f6b4f" stroke-width="2.5"/>
+<rect class="vf-asleep" x="330" y="36" width="422" height="270" rx="16" fill="#f0efe6" stroke="#9aa093" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text class="vf-t" x="350" y="64" font-size="16" font-weight="700" fill="#232a20">Durable Object</text>
+<text class="vf-t vf-awake" x="732" y="64" text-anchor="end" font-size="13" fill="#3f6b4f" font-weight="700">醒著</text>
+<text class="vf-t vf-asleep" x="732" y="64" text-anchor="end" font-size="13" fill="#5b6354" font-weight="700">休眠中</text>
+<text class="vf-t vf-zzz" x="640" y="64" text-anchor="end" font-size="15" fill="#5b6354">z z z</text>
+
+<!-- 記憶體:休眠就清空 -->
+<rect x="350" y="82" width="382" height="62" rx="10" fill="#f6f5ec" stroke="#9aa093" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect class="vf-memglow" x="350" y="82" width="382" height="62" rx="10" fill="none" stroke="#b98a3e" stroke-width="3"/>
+<text class="vf-t" x="366" y="106" font-size="13.5" font-weight="700" fill="#232a20">記憶體：假 LINE 送出匣</text>
+<text class="vf-t" x="716" y="106" text-anchor="end" font-size="12" fill="#5b6354">休眠就清空</text>
+<text class="vf-t vf-memfull" x="366" y="130" font-size="14" fill="#232a20">1 筆待送</text>
+<text class="vf-t vf-memempty" x="366" y="130" font-size="14" font-weight="700" fill="#b98a3e">0 筆（空的）</text>
+
+<!-- attachment -->
+<rect x="350" y="154" width="382" height="62" rx="10" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<rect class="vf-attglow" x="350" y="154" width="382" height="62" rx="10" fill="none" stroke="#3f6b4f" stroke-width="3.5"/>
+<text class="vf-t" x="366" y="178" font-size="13.5" font-weight="700" fill="#232a20">這條連線的 attachment</text>
+<text class="vf-t" x="716" y="178" text-anchor="end" font-size="12" fill="#5b6354">連線還在就還在</text>
+<text class="vf-t vf-m vf-attf" x="366" y="202" font-size="14" fill="#232a20">authed: false</text>
+<text class="vf-t vf-m vf-attt" x="366" y="202" font-size="14" font-weight="700" fill="#2d5139">authed: true</text>
+
+<!-- SQLite -->
+<rect x="350" y="226" width="382" height="62" rx="10" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<rect class="vf-sqlglow" x="350" y="226" width="382" height="62" rx="10" fill="none" stroke="#3f6b4f" stroke-width="3.5"/>
+<text class="vf-t" x="366" y="250" font-size="13.5" font-weight="700" fill="#232a20">SQLite</text>
+<text class="vf-t" x="716" y="250" text-anchor="end" font-size="12" fill="#5b6354">一直都在</text>
+<text class="vf-t vf-m" x="366" y="274" font-size="14" fill="#232a20">訂單 #1（待店員確認）</text>
+
+<!-- 封包 -->
+<g class="vf-p-hello"><g transform="translate(166,176)"><rect width="64" height="28" rx="14" fill="#3f6b4f"/><text class="vf-t vf-m" x="32" y="19" text-anchor="middle" font-size="13" fill="#fff">hello</text></g></g>
+<g class="vf-p-sync"><g transform="translate(166,176)"><rect width="64" height="28" rx="14" fill="#2d5139"/><text class="vf-t vf-m" x="32" y="19" text-anchor="middle" font-size="13" fill="#fff">sync</text></g></g>
+<g class="vf-p-reply"><g transform="translate(166,176)"><rect width="64" height="28" rx="14" fill="#b98a3e"/><text class="vf-t" x="32" y="19" text-anchor="middle" font-size="13" fill="#fff">訂單 #1</text></g></g>
+
+<!-- 說明字幕 -->
+<g class="vf-c1"><text class="vf-t" x="390" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#2d5139">① 板子送 hello，認證通過</text><text class="vf-t" x="390" y="374" text-anchor="middle" font-size="14" fill="#5b6354">認證結果寫進這條連線的 attachment</text></g>
+<g class="vf-c2"><text class="vf-t" x="390" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#2d5139">② 閒置 20 秒，物件被收出記憶體</text><text class="vf-t" x="390" y="374" text-anchor="middle" font-size="14" fill="#5b6354">送出匣清空了；attachment 和 SQLite 沒動，連線也沒斷</text></g>
+<g class="vf-c3"><text class="vf-t" x="390" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#2d5139">③ 同一條連線直接送 sync，不重新 hello</text><text class="vf-t" x="390" y="374" text-anchor="middle" font-size="14" fill="#5b6354">物件醒來，從 attachment 讀到「已認證」，再去 SQLite 撈訂單</text></g>
+<g class="vf-c4"><text class="vf-t" x="390" y="346" text-anchor="middle" font-size="18" font-weight="700" fill="#2d5139">④ 板子收到訂單 #1，送出匣卻是空的</text><text class="vf-t" x="390" y="374" text-anchor="middle" font-size="14" fill="#5b6354">訂單是從 SQLite 讀回來的，不是記憶體裡的舊資料，所以真的睡過</text></g>
+
+<!-- 步驟點 -->
+<g>
+<circle cx="354" cy="408" r="5" fill="#c9cdbf"/><circle cx="378" cy="408" r="5" fill="#c9cdbf"/><circle cx="402" cy="408" r="5" fill="#c9cdbf"/><circle cx="426" cy="408" r="5" fill="#c9cdbf"/>
+<circle class="vf-d1" cx="354" cy="408" r="5" fill="#3f6b4f"/><circle class="vf-d2" cx="378" cy="408" r="5" fill="#3f6b4f"/><circle class="vf-d3" cx="402" cy="408" r="5" fill="#3f6b4f"/><circle class="vf-d4" cx="426" cy="408" r="5" fill="#3f6b4f"/>
+</g>
+</svg>

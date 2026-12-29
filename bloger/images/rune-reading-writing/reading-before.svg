@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 520" width="408" height="663" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect width="320" height="520" rx="12" fill="#faf9f3"/>
+<text x="18" y="34" font-size="21" fill="#2b332d" font-weight="700">改版前</text>
+<text x="18" y="62" font-size="16" fill="#5f6a62" font-weight="400">抽到：財富（逆位）、豐饒、禮物、空白</text>
+<rect data-box="1" x="8" y="80" width="304" height="206" rx="8" fill="#ffffff" stroke="#d9d6c6" stroke-width="1"/>
+<text x="18" y="106" font-size="16" fill="#3f6b4f" font-weight="700">第一段：景色描寫（節錄）</text>
+<text x="18" y="134" font-size="16" fill="#2b332d" font-weight="400">你正站在一片剛經歷過修剪的田地裡，</text>
+<text x="18" y="160" font-size="16" fill="#2b332d" font-weight="400">腳下的泥土還帶著翻耕後的鬆軟氣息。</text>
+<text x="18" y="186" font-size="16" fill="#2b332d" font-weight="400">財富（逆位）提示你當下的物質層面正</text>
+<text x="18" y="212" font-size="16" fill="#2b332d" font-weight="400">在經歷一段收縮期……</text>
+<rect data-box="1" x="8" y="296" width="304" height="102" rx="8" fill="#ffffff" stroke="#d9d6c6" stroke-width="1"/>
+<text x="18" y="322" font-size="16" fill="#3f6b4f" font-weight="700">第二段：過去到未來擠在一起</text>
+<rect x="18" y="338" width="284" height="7" rx="3.5" fill="#d9d6c6"/>
+<rect x="18" y="354" width="284" height="7" rx="3.5" fill="#d9d6c6"/>
+<rect x="18" y="370" width="156.20000000000002" height="7" rx="3.5" fill="#d9d6c6"/>
+<rect data-box="1" x="8" y="408" width="304" height="98" rx="8" fill="#f6ead2" stroke="#b98a3e" stroke-width="2.5"/>
+<text x="18" y="434" font-size="16" fill="#7a5618" font-weight="700">最後一段：建議才出現</text>
+<rect x="18" y="450" width="284" height="7" rx="3.5" fill="#dcc190"/>
+<rect x="18" y="466" width="284" height="7" rx="3.5" fill="#dcc190"/>
+<rect x="18" y="482" width="156.20000000000002" height="7" rx="3.5" fill="#dcc190"/>
+</svg>

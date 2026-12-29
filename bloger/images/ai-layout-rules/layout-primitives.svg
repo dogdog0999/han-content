@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="600" height="550" role="img" aria-label="四種版面元件:Stack 上下排、Cluster 放不下就換行、Sidebar 窄欄配寬欄、Grid 格子一樣寬">
+<rect width="480" height="440" rx="14" fill="#faf9f3"/>
+<g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect x="8" y="8" width="228" height="208" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="122" y="36" font-size="18" fill="#24301f" text-anchor="middle" font-weight="700">Stack</text>
+<text x="122" y="200" font-size="16" fill="#55604f" text-anchor="middle">上下排，間距固定</text>
+<rect x="52" y="52" width="140" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="52" y="96" width="140" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="52" y="140" width="140" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="119" y="83" width="6" height="12" fill="#b98a3e" rx="3"/>
+<rect x="119" y="127" width="6" height="12" fill="#b98a3e" rx="3"/>
+<rect x="244" y="8" width="228" height="208" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="358" y="36" font-size="18" fill="#24301f" text-anchor="middle" font-weight="700">Cluster</text>
+<text x="358" y="200" font-size="16" fill="#55604f" text-anchor="middle">放不下就換行</text>
+<rect x="264" y="66" width="70" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="342" y="66" width="48" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="398" y="66" width="54" height="30" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="264" y="106" width="84" height="30" fill="#b98a3e" rx="3"/>
+<rect x="356" y="106" width="56" height="30" fill="#b98a3e" rx="3"/>
+<rect x="8" y="224" width="228" height="208" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="122" y="252" font-size="18" fill="#24301f" text-anchor="middle" font-weight="700">Sidebar</text>
+<text x="122" y="416" font-size="16" fill="#55604f" text-anchor="middle">窄欄配寬欄</text>
+<rect x="30" y="268" width="52" height="104" fill="#b98a3e" rx="3"/>
+<rect x="94" y="268" width="128" height="104" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="244" y="224" width="228" height="208" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="358" y="252" font-size="18" fill="#24301f" text-anchor="middle" font-weight="700">Grid</text>
+<text x="358" y="416" font-size="16" fill="#55604f" text-anchor="middle">格子一樣寬</text>
+<rect x="264" y="268" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="328" y="268" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="392" y="268" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="264" y="324" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="328" y="324" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+<rect x="392" y="324" width="60" height="48" fill="#dbe4d8" rx="3" stroke="#3f6b4f"/>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="624" viewBox="0 0 600 624" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif" role="img" aria-label="整體架構圖：事先用編出來的句子訓練出模型檔，跟程式一起部署到 Cloudflare；客人的 LINE 訊息進來，分類器先問規則題、問不出來才讓小模型打分數，再建通知給店員看板顯示客人原文；店員的回應存成學到的說法，不會讓訊息更容易被丟，也不改模型。">
+<rect width="600" height="624" rx="16" fill="#faf9f3"/>
+<rect x="20" y="20" width="560" height="112" rx="12" fill="none" stroke="#c9cdbf" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="38" y="46" text-anchor="start" font-size="16" fill="#5b6354">事先做好（在我的電腦上）</text>
+<rect x="40" y="60" width="144" height="56" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="112" y="84" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">編出來的句子</text>
+<text x="112" y="105" text-anchor="middle" font-size="15" fill="#5b6354">標好三種分類</text>
+<rect x="228" y="60" width="144" height="56" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="300" y="84" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">訓練</text>
+<text x="300" y="105" text-anchor="middle" font-size="15" fill="#5b6354">固定種子</text>
+<rect x="416" y="60" width="144" height="56" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="488" y="84" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">模型檔</text>
+<text x="488" y="105" text-anchor="middle" font-size="15" fill="#5b6354">只有權重</text>
+<g><polyline points="184,88 226,88" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="226,88 217,83 217,93" fill="#5b6354"/></g>
+<g><polyline points="372,88 414,88" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="414,88 405,83 405,93" fill="#5b6354"/></g>
+<rect x="40" y="154" width="200" height="52" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="140" y="177" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">客人的 LINE 訊息</text>
+<text x="140" y="196" text-anchor="middle" font-size="15" fill="#5b6354">群組或私訊</text>
+<rect x="20" y="238" width="560" height="260" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="2"/>
+<text x="562" y="260" text-anchor="end" font-size="16" fill="#5b6354">跑在 Cloudflare 上</text>
+<rect x="40" y="270" width="520" height="92" rx="12" fill="#f8efd9" stroke="#b98a3e" stroke-width="3"/>
+<text x="300" y="298" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">分類器</text>
+<text x="300" y="322" text-anchor="middle" font-size="16" fill="#232a20">先問規則題，問不出來才讓小模型打分數</text>
+<text x="300" y="346" text-anchor="middle" font-size="15" fill="#5b6354">判斷時不呼叫外部的 AI 服務</text>
+<rect x="40" y="404" width="244" height="58" rx="12" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="162" y="429" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">建通知、存訂單</text>
+<text x="162" y="450" text-anchor="middle" font-size="15" fill="#5b6354">原文照存，不改寫</text>
+<rect x="316" y="404" width="244" height="58" rx="12" fill="#eef3ec" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="438" y="429" text-anchor="middle" font-size="17" fill="#232a20" font-weight="700">學到的說法</text>
+<text x="438" y="450" text-anchor="middle" font-size="15" fill="#5b6354">存在資料庫，不改模型</text>
+<rect x="120" y="542" width="360" height="62" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="2"/>
+<text x="300" y="569" text-anchor="middle" font-size="18" fill="#232a20" font-weight="700">店員看板（目前是網頁版）</text>
+<text x="300" y="591" text-anchor="middle" font-size="15" fill="#5b6354">顯示客人原文</text>
+<g><polyline points="140,208 140,268" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="140,268 135,259 145,259" fill="#5b6354"/></g>
+<g><polyline points="488,118 488,218 340,218 340,268" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="340,268 335,259 345,259" fill="#3f6b4f"/></g>
+<text x="414" y="208" text-anchor="middle" font-size="15" fill="#2d5139" font-weight="700">跟程式一起部署</text>
+<g><polyline points="162,364 162,402" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="162,402 157,393 167,393" fill="#5b6354"/></g>
+<g><polyline points="438,402 438,364" fill="none" stroke="#5b6354" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/><polygon points="438,364 433,373 443,373" fill="#5b6354"/></g>
+<text x="450" y="388" text-anchor="start" font-size="15" fill="#5b6354">不會多丟</text>
+<g><polyline points="162,464 162,540" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="162,540 157,531 167,531" fill="#5b6354"/></g>
+<text x="174" y="524" text-anchor="start" font-size="15" fill="#5b6354">通知</text>
+<g><polyline points="438,540 438,464" fill="none" stroke="#5b6354" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/><polygon points="438,464 433,473 443,473" fill="#5b6354"/></g>
+<text x="450" y="524" text-anchor="start" font-size="15" fill="#5b6354">店員按 OK 當證據</text>
+</svg>

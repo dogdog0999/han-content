@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聽歌畫圖</title>
+<style>
+  :root { color-scheme: dark; --bg: #12141c; --card: #1c1f2b; --line: #2f3446; --text: #eef0f6; --soft: #9aa2b8; --accent: #ffb454; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Microsoft JhengHei", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 0; }
+  .soft { color: var(--soft); font-size: 14px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .need { border-color: var(--accent); }
+  .need strong { color: var(--accent); }
+  .need ul { margin: 4px 0 0; padding-left: 20px; }
+  .volume { display: flex; align-items: center; gap: 12px; }
+  .volume input { flex: 1; min-width: 0; accent-color: var(--accent); }
+  .volume output { width: 3.5em; text-align: right; }
+  button { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1200; }
+  button:disabled { opacity: .4; cursor: default; }
+  #mute { font-size: 22px; line-height: 1; }
+  #songs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  #songs button { padding-inline: 0; white-space: nowrap; }
+  #status { min-height: 1.6em; text-align: center; }
+  .progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  progress { flex: 1; min-width: 0; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--line); }
+  progress::-webkit-progress-bar { background: var(--line); }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  #time { font-variant-numeric: tabular-nums; }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  canvas { display: block; width: 100%; background: #000; border-radius: 10px; }
+  #pic { aspect-ratio: 4 / 3; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>聽歌畫圖</h1>
+    <p class="soft">每首歌裡藏了一張圖。邊放邊聽，圖就從左到右畫出來。</p>
+  </header>
+
+  <div class="box need">
+    <p><strong>要開喇叭和麥克風，才會畫圖</strong></p>
+    <ul>
+      <li>喇叭：音量開到最大，太小聲圖會很淡。耳機和藍牙喇叭先拔掉。</li>
+      <li>麥克風：跳出詢問時按「允許」。聲音只在這台裝置上處理，不存檔、不上傳。</li>
+    </ul>
+  </div>
+
+  <div class="box volume">
+    <button id="mute" aria-pressed="false" aria-label="靜音">🔊</button>
+    <input id="volume" type="range" min="0" max="100" value="100" aria-label="喇叭音量">
+    <output id="percent" for="volume">100%</output>
+  </div>
+
+  <div id="songs" role="group" aria-label="選一首歌"></div>
+  <p id="status" role="status">按一首歌開始。</p>
+  <div>
+    <canvas id="pic" width="240" height="180" aria-label="藏在歌裡的圖"></canvas>
+    <div class="progress">
+      <progress id="bar" max="1" value="0" aria-label="播放進度"></progress>
+      <span id="time" class="soft">0:00 / 0:00</span>
+    </div>
+  </div>
+  <div>
+    <p class="soft">麥克風聽到的音波</p>
+    <canvas id="wave" width="600" height="100" aria-label="音波圖"></canvas>
+  </div>
+  <div class="actions">
+    <button id="toggle" disabled>播放</button>
+    <button id="replay" disabled>重畫</button>
+  </div>
+  <p class="soft">玩法：放到一半按靜音，那一段就畫不出來，因為圖只從聲音來。</p>
+</main>
+
+<script src="listen.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const wave = $("wave").getContext("2d");
+  const files = new Map(); // 抓過的歌不重抓
+  let run = 0; // 每按一次加一，舊的那輪看到號碼不同就收手
+  let playing = null;
+  let muted = false;
+  let last = null; // 最後按的那首，給「播放」和「重畫」用
+  let live = null; // 正在放歌和收音的 AudioContext，暫停時還在
+  let before = ""; // 暫停前的狀態文字
+
+  const say = (text) => ($("status").textContent = text);
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const level = () => (muted ? 0 : Number($("volume").value) / 100);
+
+  function flatWave() {
+    wave.clearRect(0, 0, 600, 100);
+    wave.fillStyle = "#3a4056";
+    wave.fillRect(0, 49, 600, 2);
+  }
+
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  function progress(seconds, total) {
+    const at = Math.max(0, Math.min(seconds, total));
+    $("bar").value = total ? at / total : 0;
+    $("time").textContent = `${clock(at)} / ${clock(total)}`;
+  }
+
+  // 照歌自己的時間等，暫停時不往下走
+  async function until(context, time, mine) {
+    while (mine === run && context.currentTime < time) await wait(100);
+  }
+
+  const painter = createPainter({
+    canvas: $("pic"),
+    onState: (state) => {
+      if (state === "drawing") say("聽到了，正在畫…");
+      if (state === "done") {
+        say("畫完了！猜得出來是什麼嗎？");
+        if (playing) progress(playing.duration, playing.duration);
+        finish();
+      }
+    },
+    onFrame: (data, hz, analyser) => {
+      if (playing) progress(analyser.context.currentTime - playing.when, playing.duration);
+      const samples = new Float32Array(analyser.fftSize);
+      analyser.getFloatTimeDomainData(samples);
+      wave.clearRect(0, 0, 600, 100);
+      wave.strokeStyle = "#ffb454";
+      wave.lineWidth = 2;
+      wave.beginPath();
+      for (let x = 0; x < 600; x++) {
+        const v = samples[Math.floor((x / 600) * samples.length)];
+        wave.lineTo(x, 50 - Math.max(-1, Math.min(1, v * 4)) * 46);
+      }
+      wave.stroke();
+    },
+    // 麥克風關掉時（畫完、換歌、切走分頁）一律收乾淨
+    onClose: () => {
+      if (painter.state !== "done" && playing) say("停了。按「播放」從頭再來。");
+      tidy();
+    },
+  });
+
+  function tidy() {
+    run++;
+    playing = null;
+    live = null;
+    $("toggle").textContent = "播放";
+    $("toggle").disabled = !last;
+    for (const b of $("songs").children) b.setAttribute("aria-pressed", "false");
+    flatWave();
+  }
+
+  // 麥克風一關，同一個 AudioContext 裡的歌也跟著停
+  function finish() {
+    painter.close();
+  }
+
+  async function play(song, button) {
+    finish();
+    tidy(); // 上一首還在開麥克風時不會有 onClose，按鈕要自己放開
+    last = { song, button };
+    $("toggle").disabled = $("replay").disabled = false;
+    progress(0, song.seconds);
+    if (!level()) return say("喇叭靜音中，畫不出來。先把音量打開。");
+    if (!navigator.mediaDevices) return say("這個網址用不了麥克風。要用 https 或 localhost 開。");
+    const mine = ++run;
+    button.setAttribute("aria-pressed", "true");
+    $("toggle").disabled = true; // 麥克風開好才能按暫停
+    say("開麥克風…");
+    // 手機上圖在畫面外：捲到音量列，音量、歌單和圖就同時看得到
+    document.querySelector(".volume").scrollIntoView({ behavior: "smooth", block: "start" });
+    let context, buffer;
+    try {
+      context = await painter.open();
+      if (!files.has(song.file)) {
+        const response = await fetch(`songs/${song.file}`);
+        if (!response.ok) throw new Error(`歌抓不到（${response.status}）`);
+        files.set(song.file, await response.arrayBuffer());
+      }
+      buffer = await context.decodeAudioData(files.get(song.file).slice(0));
+    } catch (error) {
+      if (mine !== run) return; // 已經按了別的，這次的錯不用管
+      finish();
+      tidy(); // 麥克風沒開成時不會有 onClose
+      if (error.name === "NotAllowedError") return say("麥克風沒開。到瀏覽器的網站設定改成「允許」，再按一次。");
+      if (error.name === "NotFoundError") return say("這台裝置找不到麥克風。");
+      return say(`開不了：${error.message}`);
+    }
+    if (mine !== run) return;
+    painter.reset(song);
+    live = context;
+    $("toggle").textContent = "暫停";
+    $("toggle").disabled = false;
+    say("先聽一下環境音…");
+    await until(context, context.currentTime + 1.5, mine);
+    if (mine !== run) return;
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    source.buffer = buffer;
+    gain.gain.value = level();
+    source.connect(gain).connect(context.destination);
+    const when = context.currentTime + 0.1;
+    source.start(when);
+    painter.expect(when);
+    playing = { gain, when, duration: buffer.duration };
+    say("放歌中，等開始訊號…");
+    source.onended = async () => {
+      await until(context, context.currentTime + 1, mine);
+      if (mine === run) finish();
+    };
+    await until(context, when + 5, mine);
+    if (mine === run && painter.state === "waiting") {
+      finish();
+      say("麥克風聽不到歌。喇叭音量調大一點、耳機拔掉，再按一次。");
+    }
+  }
+
+  function setVolume() {
+    $("percent").textContent = `${Math.round(level() * 100)}%`;
+    $("mute").textContent = level() ? "🔊" : "🔇";
+    $("mute").setAttribute("aria-pressed", String(muted));
+    if (playing) playing.gain.gain.value = level();
+  }
+
+  $("volume").addEventListener("input", () => {
+    muted = false;
+    setVolume();
+  });
+  $("mute").addEventListener("click", () => {
+    muted = !muted;
+    setVolume();
+  });
+  $("toggle").addEventListener("click", async () => {
+    if (!live) return play(last.song, last.button); // 沒在放：從頭放最後那首
+    const context = live;
+    const pause = context.state === "running";
+    await (pause ? context.suspend() : context.resume());
+    if (live !== context) return;
+    $("toggle").textContent = pause ? "播放" : "暫停";
+    if (pause) before = $("status").textContent;
+    say(pause ? "暫停了。按「播放」接著畫。" : before);
+  });
+
+  $("replay").addEventListener("click", () => play(last.song, last.button));
+  flatWave();
+  (async () => {
+    try {
+      const songs = await (await fetch("songs/songs.json")).json();
+      songs.forEach((song, i) => {
+        const button = document.createElement("button");
+        button.textContent = `第 ${i + 1} 首`;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => play(song, button));
+        $("songs").append(button);
+      });
+    } catch {
+      say("歌單讀不到。這一頁要放在網頁伺服器上開。");
+    }
+  })();
+</script>
+</body>
+</html>

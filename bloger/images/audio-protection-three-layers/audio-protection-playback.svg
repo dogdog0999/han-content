@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="890" viewBox="0 0 820 890" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8a9a8f"/></marker>
+    <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#b98a3e"/></marker>
+  </defs>
+  <rect width="820" height="890" rx="18" fill="#faf9f3"/>
+
+  <!-- 起點 -->
+  <rect x="320" y="24" width="160" height="40" rx="20" fill="#fbf3e0" stroke="#b98a3e" stroke-width="2"/>
+  <text x="400" y="49" font-size="14" font-weight="700" fill="#4a3a14" text-anchor="middle">播放器建立</text>
+  <line x1="400" y1="64" x2="400" y2="86" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+
+  <!-- 判斷 1 -->
+  <polygon points="400,88 550,140 400,192 250,140" fill="#ffffff" stroke="#b98a3e" stroke-width="2"/>
+  <text x="400" y="136" font-size="14" font-weight="700" fill="#4a3a14" text-anchor="middle">瀏覽器裡有存過</text>
+  <text x="400" y="156" font-size="14" font-weight="700" fill="#4a3a14" text-anchor="middle">這首音樂?</text>
+
+  <!-- 有 → Cache Storage -->
+  <path d="M250 140 H140 V328" fill="none" stroke="#b98a3e" stroke-width="2.2" marker-end="url(#ad)"/>
+  <text x="195" y="130" font-size="13" font-weight="700" fill="#2b3a30" text-anchor="middle">有</text>
+  <text x="152" y="262" font-size="12" fill="#7a6a3a">直接讀本機那份</text>
+  <text x="152" y="279" font-size="12" fill="#7a6a3a">不打 Worker</text>
+
+  <rect x="40" y="330" width="200" height="82" rx="12" fill="#fbf3e0" stroke="#b98a3e" stroke-width="2"/>
+  <text x="140" y="364" font-size="16" font-weight="700" fill="#4a3a14" text-anchor="middle">Cache Storage</text>
+  <text x="140" y="388" font-size="12" fill="#7a6a3a" text-anchor="middle">瀏覽器自己的快取</text>
+
+  <!-- 沒有 → token -->
+  <path d="M550 140 H660 V228" fill="none" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="605" y="130" font-size="13" font-weight="700" fill="#2b3a30" text-anchor="middle">沒有</text>
+
+  <rect x="540" y="230" width="240" height="64" rx="12" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.8"/>
+  <text x="660" y="257" font-size="14" font-weight="700" fill="#2b3a30" text-anchor="middle">跟 Worker 要 token</text>
+  <text x="660" y="277" font-size="12" fill="#6b7a70" text-anchor="middle">10 分鐘有效</text>
+  <line x1="660" y1="294" x2="660" y2="336" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+
+  <rect x="540" y="338" width="240" height="64" rx="12" fill="#3f6b4f" stroke="#2f5239" stroke-width="2"/>
+  <text x="660" y="365" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">帶 token 抓整個檔案</text>
+  <text x="660" y="385" font-size="12" fill="#dfeadf" text-anchor="middle">一個請求,邊收邊用</text>
+
+  <!-- 背景順手存 -->
+  <line x1="540" y1="370" x2="242" y2="370" stroke="#b98a3e" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ad)"/>
+  <text x="391" y="360" font-size="12.5" font-weight="700" fill="#4a3a14" text-anchor="middle">背景順手存一份</text>
+  <text x="391" y="391" font-size="11.5" fill="#7a6a3a" text-anchor="middle">下次就會命中</text>
+
+  <!-- 匯流 -->
+  <path d="M140 412 V525 H268" fill="none" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <path d="M660 402 V525 H532" fill="none" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+
+  <rect x="270" y="488" width="260" height="74" rx="12" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.8"/>
+  <text x="400" y="518" font-size="14" font-weight="700" fill="#2b3a30" text-anchor="middle">一小塊一小塊餵給播放器</text>
+  <text x="400" y="540" font-size="12" fill="#6b7a70" text-anchor="middle">MediaSource,不用等整個檔案收完</text>
+  <line x1="400" y1="562" x2="400" y2="618" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+
+  <!-- 判斷 2 -->
+  <polygon points="400,620 550,675 400,730 250,675" fill="#ffffff" stroke="#b98a3e" stroke-width="2"/>
+  <text x="400" y="671" font-size="14" font-weight="700" fill="#4a3a14" text-anchor="middle">使用者已經</text>
+  <text x="400" y="691" font-size="14" font-weight="700" fill="#4a3a14" text-anchor="middle">按播放了嗎?</text>
+
+  <line x1="250" y1="675" x2="202" y2="675" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="226" y="665" font-size="13" font-weight="700" fill="#2b3a30" text-anchor="middle">還沒</text>
+  <rect x="30" y="650" width="170" height="50" rx="12" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.8"/>
+  <text x="115" y="680" font-size="13.5" font-weight="700" fill="#2b3a30" text-anchor="middle">先備妥,等按下去</text>
+
+  <line x1="550" y1="675" x2="618" y2="675" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="584" y="665" font-size="13" font-weight="700" fill="#2b3a30" text-anchor="middle">按了</text>
+  <rect x="620" y="650" width="170" height="50" rx="12" fill="#3f6b4f" stroke="#2f5239" stroke-width="2"/>
+  <text x="705" y="681" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">開始播放</text>
+
+  <!-- 等按下去 → 播放 -->
+  <path d="M115 700 V770 H705 V702" fill="none" stroke="#8a9a8f" stroke-width="1.8" marker-end="url(#ag)"/>
+  <text x="410" y="760" font-size="12.5" fill="#2b3a30" text-anchor="middle">使用者按下播放</text>
+
+  <!-- 暫停 -->
+  <rect x="620" y="566" width="170" height="46" rx="12" fill="#f1f0e6" stroke="#8a9a8f" stroke-width="1.8"/>
+  <text x="705" y="594" font-size="13.5" font-weight="700" fill="#2b3a30" text-anchor="middle">暫停</text>
+  <line x1="705" y1="648" x2="705" y2="614" stroke="#8a9a8f" stroke-width="1.8" marker-start="url(#ag)" marker-end="url(#ag)"/>
+  <text x="693" y="636" font-size="12" fill="#6b7a70" text-anchor="end">離開分頁就暫停,回來接著播</text>
+
+  <!-- 出錯 -->
+  <rect x="30" y="806" width="760" height="64" rx="12" fill="#ffffff" stroke="#9aa79e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="410" y="832" font-size="13.5" font-weight="700" fill="#4a5a50" text-anchor="middle">不管卡在哪一步,只要出錯(要不到 token、抓檔失敗、瀏覽器不支援 MSE…)</text>
+  <text x="410" y="854" font-size="12.5" fill="#6b7a70" text-anchor="middle">就放棄這個播放器,換原始 mp3,再不行換合成底噪</text>
+</svg>

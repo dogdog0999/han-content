@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-label="選石階段（t0 ＝ 交棒進選石）">
+  <rect width="900" height="238" rx="14" fill="#faf9f3"/>
+  <g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" fill="#2f3a33" font-size="13">
+    <text x="32" y="34" font-size="16" font-weight="600">選石階段（t0 ＝ 交棒進選石）</text>
+    <text x="32" y="56" font-size="12" fill="#6b7468">使用者互動，時間因人而異；箭頭表示一直持續到選滿三顆</text>
+    <rect x="680" y="22" width="14" height="14" rx="3" fill="#3f6b4f"/><text x="700" y="34" font-size="12" fill="#6b7468">穩定的狀態</text>
+    <rect x="782" y="22" width="14" height="14" rx="3" fill="#a9c4b2"/><text x="802" y="34" font-size="12" fill="#6b7468">轉場、淡入淡出</text>
+    <line x1="32" y1="130" x2="868" y2="130" stroke="#ece9dc"/>
+    <text x="32" y="109" font-size="13.5">石頭舞台</text>
+    <text x="32" y="125" font-size="11" fill="#6b7468">stones</text>
+    <rect x="150" y="96" width="690" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,96 851,108 839,120" fill="#3f6b4f"/>
+    <text x="157" y="112.5" font-size="12" fill="#faf9f3">石頭由上而下逐顆淡入，持續落石</text>
+    <text x="150" y="91" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">0s</text>
+    <text x="32" y="155" font-size="13.5">提示、計數、槽位</text>
+    <text x="32" y="171" font-size="11" fill="#6b7468">ui</text>
+    <rect x="322.5" y="142" width="517.5" height="24" rx="4" fill="#3f6b4f" stroke="#faf9f3" stroke-width="1.5"/>
+    <polygon points="839,142 851,154 839,166" fill="#3f6b4f"/>
+    <text x="329.5" y="158.5" font-size="12" fill="#faf9f3">淡入後常駐</text>
+    <text x="322.5" y="137" font-size="11" fill="#6b7468" stroke="#faf9f3" stroke-width="3" paint-order="stroke">0.8s</text>
+    <line x1="150" y1="194" x2="840" y2="194" stroke="#9aa396"/>
+    <g fill="#6b7468" font-size="12" text-anchor="middle">
+      <text x="150" y="214">0</text>
+      <text x="257.8" y="214">0.5</text>
+      <text x="365.6" y="214">1</text>
+      <text x="473.4" y="214">1.5</text>
+      <text x="581.3" y="214">2</text>
+      <text x="689.1" y="214">2.5</text>
+      <text x="796.9" y="214">3</text>
+      <text x="854" y="214">秒</text>
+    </g>
+  </g>
+</svg>

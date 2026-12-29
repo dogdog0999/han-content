@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="838" viewBox="0 0 940 838" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+<title>治理落地心智圖</title>
+<rect x="1" y="1" width="938" height="836" rx="16" fill="#faf9f3"/>
+<rect x="24" y="356" width="150" height="96" rx="12" fill="#3a3a30"/>
+<text x="99" y="398" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">資料治理</text>
+<text x="99" y="422" text-anchor="middle" font-size="12" fill="#d8d6c4">data-governance</text>
+<path d="M174 404 C202 404, 198 94, 226 94" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 94 C430 94, 436 56, 470 56" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 94 C430 94, 436 94, 470 94" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 94 C430 94, 436 132, 470 132" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M174 404 C202 404, 198 218, 226 218" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 218 C430 218, 436 180, 470 180" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 218 C430 218, 436 218, 470 218" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 218 C430 218, 436 256, 470 256" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M174 404 C202 404, 198 342, 226 342" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 342 C430 342, 436 304, 470 304" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 342 C430 342, 436 342, 470 342" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 342 C430 342, 436 380, 470 380" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M174 404 C202 404, 198 466, 226 466" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 466 C430 466, 436 428, 470 428" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 466 C430 466, 436 466, 470 466" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 466 C430 466, 436 504, 470 504" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M174 404 C202 404, 198 590, 226 590" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 590 C430 590, 436 552, 470 552" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 590 C430 590, 436 590, 470 590" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 590 C430 590, 436 628, 470 628" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M174 404 C202 404, 198 714, 226 714" fill="none" stroke="#8c8b7a" stroke-width="1.5"/>
+<path d="M396 714 C430 714, 436 676, 470 676" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 714 C430 714, 436 714, 470 714" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<path d="M396 714 C430 714, 436 752, 470 752" fill="none" stroke="#8c8b7a" stroke-width="1.2"/>
+<rect x="226" y="64" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">需求</text>
+<text x="311" y="110" text-anchor="middle" font-size="12" fill="#5d5c4e">5W1H</text>
+<rect x="470" y="40" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="61" font-size="14" fill="#2b2b25">每個思考點填 5W1H</text>
+<rect x="470" y="78" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="99" font-size="14" fill="#2b2b25">答不出的標「待確認」,不亂補</text>
+<rect x="470" y="116" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="137" font-size="14" fill="#2b2b25">Why、角色、條件由人定</text>
+<rect x="226" y="188" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">Plan 討論</text>
+<text x="311" y="234" text-anchor="middle" font-size="12" fill="#5d5c4e">決策只做一次</text>
+<rect x="470" y="164" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="185" font-size="14" fill="#2b2b25">正本是誰、名詞怎麼定義</text>
+<rect x="470" y="202" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="223" font-size="14" fill="#2b2b25">各橫切關注點的取捨</text>
+<rect x="470" y="240" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="261" font-size="14" fill="#2b2b25">慣例類:AI 給預設與理由</text>
+<rect x="226" y="312" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="338" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">規格</text>
+<text x="311" y="358" text-anchor="middle" font-size="12" fill="#5d5c4e">DDD · SDD</text>
+<rect x="470" y="288" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="309" font-size="14" fill="#2b2b25">詞彙表 + 動作表</text>
+<rect x="470" y="326" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="347" font-size="14" fill="#2b2b25">狀態轉移表、查詢規則</text>
+<rect x="470" y="364" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="385" font-size="14" fill="#2b2b25">登記表:概念 → 正本 → 使用處</text>
+<rect x="226" y="436" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="462" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">架構</text>
+<text x="311" y="482" text-anchor="middle" font-size="12" fill="#5d5c4e">含橫切關注點</text>
+<rect x="470" y="412" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="433" font-size="14" fill="#2b2b25">單一來源、共用元件、型別窮舉</text>
+<rect x="470" y="450" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="471" font-size="14" fill="#2b2b25">分層與依賴方向</text>
+<rect x="470" y="488" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="509" font-size="14" fill="#2b2b25">橫切關注點:每層都要問(見圖 2)</text>
+<rect x="226" y="560" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="586" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">驗證</text>
+<text x="311" y="606" text-anchor="middle" font-size="12" fill="#5d5c4e">BDD · E2E · TDD</text>
+<rect x="470" y="536" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="557" font-size="14" fill="#2b2b25">BDD 以動作為單位</text>
+<rect x="470" y="574" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="595" font-size="14" fill="#2b2b25">E2E 跨頁對照規格</text>
+<rect x="470" y="612" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="633" font-size="14" fill="#2b2b25">TDD 保護規則的實作</text>
+<rect x="226" y="684" width="170" height="60" rx="10" fill="#f1f0e6" stroke="#8c8b7a" stroke-width="1.5"/>
+<text x="311" y="710" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2b25">實作與維護</text>
+<text x="311" y="730" text-anchor="middle" font-size="12" fill="#5d5c4e">按鈕 · 收斂</text>
+<rect x="470" y="660" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="681" font-size="14" fill="#2b2b25">按鈕 = 動作入口,指向動作 ID</text>
+<rect x="470" y="698" width="446" height="32" rx="8" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="484" y="719" font-size="14" fill="#2b2b25">改共用概念前先同伴搜尋</text>
+<rect x="470" y="736" width="446" height="32" rx="8" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="484" y="757" font-size="14" fill="#2b2b25">收斂作業:正本由人拍板</text>
+<rect x="24" y="792" width="22" height="16" rx="4" fill="#e1ece5" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="54" y="805" font-size="13" fill="#2b2b25">AI 可以自己做</text>
+<rect x="194" y="792" width="22" height="16" rx="4" fill="#f6ead0" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="224" y="805" font-size="13" fill="#2b2b25">要人拍板</text>
+</svg>

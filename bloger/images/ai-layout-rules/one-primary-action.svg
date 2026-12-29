@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 316" width="600" height="395" role="img" aria-label="左邊三顆按鈕一樣重、字級相近;右邊只有一顆主要按鈕、字級分出層次">
+<rect width="480" height="316" rx="14" fill="#faf9f3"/>
+<g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<text x="126" y="30" font-size="17" fill="#24301f" text-anchor="middle" font-weight="700">沒定規則</text>
+<text x="354" y="30" font-size="17" fill="#24301f" text-anchor="middle" font-weight="700">有定規則</text>
+<rect x="8" y="44" width="228" height="96" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<rect x="244" y="44" width="228" height="96" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<rect x="8" y="152" width="228" height="156" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<rect x="244" y="152" width="228" height="156" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<rect x="22" y="76" width="62" height="34" fill="#3f6b4f" rx="6"/>
+<text x="53" y="99" font-size="16" fill="#faf9f3" text-anchor="middle">儲存</text>
+<rect x="92" y="76" width="62" height="34" fill="#3f6b4f" rx="6"/>
+<text x="123" y="99" font-size="16" fill="#faf9f3" text-anchor="middle">匯出</text>
+<rect x="162" y="76" width="62" height="34" fill="#3f6b4f" rx="6"/>
+<text x="193" y="99" font-size="16" fill="#faf9f3" text-anchor="middle">取消</text>
+<rect x="258" y="76" width="62" height="34" fill="#3f6b4f" rx="6"/>
+<text x="289" y="99" font-size="16" fill="#faf9f3" text-anchor="middle">儲存</text>
+<rect x="328" y="76" width="62" height="34" fill="none" rx="6" stroke="#3f6b4f"/>
+<text x="359" y="99" font-size="16" fill="#3f6b4f" text-anchor="middle">匯出</text>
+<text x="429" y="99" font-size="16" fill="#55604f" text-anchor="middle">取消</text>
+<text x="24" y="190" font-size="19" fill="#24301f" text-anchor="start">頁面標題</text>
+<text x="24" y="222" font-size="17" fill="#24301f" text-anchor="start">區塊小標</text>
+<text x="24" y="254" font-size="18" fill="#24301f" text-anchor="start">一段內文一段內文</text>
+<text x="24" y="286" font-size="16" fill="#24301f" text-anchor="start">補充說明</text>
+<text x="260" y="192" font-size="26" fill="#24301f" text-anchor="start" font-weight="700">頁面標題</text>
+<text x="260" y="228" font-size="20" fill="#24301f" text-anchor="start" font-weight="700">區塊小標</text>
+<text x="260" y="260" font-size="16" fill="#24301f" text-anchor="start">一段內文一段內文</text>
+<text x="260" y="288" font-size="13" fill="#55604f" text-anchor="start">補充說明</text>
+</g>
+</svg>

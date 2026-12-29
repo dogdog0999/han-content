@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" font-family="'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif">
+<defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#5b6354"/></marker><marker id="aV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#3f6b4f"/></marker><marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#b98a3e"/></marker></defs>
+<rect x="1" y="1" width="1078" height="538" rx="20" fill="#faf9f3" stroke="#e7e3d5" stroke-width="1"/>
+<text x="540" y="36" text-anchor="middle" fill="#2d5139" font-size="18" font-weight="bold">狀態轉換圖:載入畫面 → 待機錶面</text>
+<circle cx="22" cy="170" r="8" fill="#232a20"/>
+<polyline points="30,170 46,170" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="46" y="128" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">開機 / 重新載入</text>
+<rect x="48" y="96" width="160" height="150" rx="14" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="128" y="133.2" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">載入畫面 loading</text>
+<text x="128" y="154.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">吉祥物輪替動作</text>
+<text x="128" y="175.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">(19 種,不連續重複)</text>
+<text x="128" y="196.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">圓環填滿 = 載入進度</text>
+<text x="128" y="217.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">品牌字 + 百分比</text>
+<rect x="240" y="70" width="504" height="390" rx="18" fill="none" stroke="#b98a3e" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="256" y="96" text-anchor="start" fill="#8a6520" font-size="15" font-weight="bold">待機(standby)</text>
+<rect x="430" y="110" width="140" height="80" rx="14" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="500" y="135.2" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">喚醒 awake</text>
+<text x="500" y="154.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">照習性行動</text>
+<text x="500" y="173.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">整點揮手</text>
+<rect x="298" y="340" width="140" height="72" rx="14" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="368" y="361.2" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">變暗 dim</text>
+<text x="368" y="380.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">亮度 0.42</text>
+<text x="368" y="399.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">吉祥物只發呆</text>
+<rect x="566" y="340" width="160" height="72" rx="14" fill="#f1f0e6" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="646" y="361.2" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">夜間 night</text>
+<text x="646" y="380.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">亮度 0.3,睡覺、冒 zzz</text>
+<text x="646" y="399.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">(23–6 時)</text>
+<rect x="880" y="110" width="170" height="130" rx="14" fill="#f6ecd2" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="965" y="137.2" text-anchor="middle" fill="#232a20" font-size="15" font-weight="bold">頁籤 tabs</text>
+<text x="965" y="158.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">新訊息 | 回復紀錄</text>
+<text x="965" y="179.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">沒有秒數圈</text>
+<text x="965" y="200.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">處理中的畫面</text>
+<text x="965" y="221.2" text-anchor="middle" fill="#232a20" font-size="12" font-weight="normal">不自動回錶面</text>
+<polyline points="208,150 428,150" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#aV)" stroke-linejoin="round"/>
+<text x="260" y="140" text-anchor="start" fill="#3f6b4f" font-size="12" font-weight="normal">載完 → 揮手 1 秒</text>
+<text x="260" y="170" text-anchor="start" fill="#3f6b4f" font-size="12" font-weight="normal">→ 淡入(0.7 秒)</text>
+<polyline points="445,190 368,340" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="398" y="262" text-anchor="end" fill="#5b6354" font-size="12" font-weight="normal">白天沒人碰 30 秒</text>
+<polyline points="418,340 470,190" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#aV)" stroke-linejoin="round"/>
+<text x="452" y="270" text-anchor="start" fill="#3f6b4f" font-size="12" font-weight="normal">碰一下</text>
+<polyline points="555,190 646,340" fill="none" stroke="#5b6354" stroke-width="2" marker-end="url(#aG)" stroke-linejoin="round"/>
+<text x="610" y="262" text-anchor="start" fill="#5b6354" font-size="12" font-weight="normal">夜間沒人碰 30 秒</text>
+<polyline points="596,340 530,192" fill="none" stroke="#3f6b4f" stroke-width="2" marker-end="url(#aV)" stroke-linejoin="round"/>
+<text x="555" y="270" text-anchor="end" fill="#3f6b4f" font-size="12" font-weight="normal">碰一下</text>
+<polyline points="570,134 878,134" fill="none" stroke="#b98a3e" stroke-width="2" marker-end="url(#aD)" stroke-linejoin="round"/>
+<text x="580" y="124" text-anchor="start" fill="#8a6520" font-size="12" font-weight="normal">上滑,或點日期、時間</text>
+<polyline points="878,176 570,176" fill="none" stroke="#b98a3e" stroke-width="2" marker-end="url(#aD)" stroke-linejoin="round"/>
+<text x="580" y="196" text-anchor="start" fill="#8a6520" font-size="12" font-weight="normal">下滑,或放著不動 12 秒</text>
+<polyline points="744,236 878,236" fill="none" stroke="#b98a3e" stroke-width="2" marker-end="url(#aD)" stroke-linejoin="round"/>
+<text x="752" y="212" text-anchor="start" fill="#8a6520" font-size="12" font-weight="normal">新訊息進來</text>
+<text x="752" y="228" text-anchor="start" fill="#8a6520" font-size="12" font-weight="normal">(不管亮度)</text>
+<text x="30" y="492" text-anchor="start" fill="#5b6354" font-size="12" font-weight="normal">碰一下:變暗、夜間時,第一下只負責喚醒,不會同時走路或進頁籤。</text>
+<text x="30" y="512" text-anchor="start" fill="#5b6354" font-size="12" font-weight="normal">「待機畫面」(idle)是頁籤裡寫「尚無訂單」的那一頁,跟這裡的待機錶面(standby)不是同一個東西。</text>
+</svg>

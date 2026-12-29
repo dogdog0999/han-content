@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 400 600" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif" role="img" aria-label="架構圖：客人的訊息先走七題問題串分群；結果能學的才查學習表，學過就改成訂單，不能學的照原結果；看板顯示原文，店員按 OK 或拒絕會在學習表記一筆，同一句 3 次、3 天才升級，之後查得到；虛線是店員在群組打字這條還沒驗證的路。">
+<rect width="400" height="600" rx="14" fill="#faf9f3"/>
+<rect x="90" y="14" width="220" height="46" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="200.0" y="44.0" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">客人傳來一句話</text>
+<g><polyline points="200,62 200,84" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="200,84 195,75 205,75" fill="#5b6354"/></g>
+<rect x="50" y="86" width="300" height="68" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="200.0" y="115" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">問題串問七題</text>
+<text x="200.0" y="140" text-anchor="middle" font-size="16" fill="#5b6354">先分出一群</text>
+<g><polyline points="200,156 200,178" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="200,178 195,169 205,169" fill="#5b6354"/></g>
+<rect x="50" y="180" width="300" height="46" rx="12" fill="#f8efd9" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="200.0" y="210.0" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">這個結果能學嗎？</text>
+<g><polyline points="108,228 108,266" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="108,266 103,257 113,257" fill="#5b6354"/></g>
+<g><polyline points="282,228 282,266" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="282,266 277,257 287,257" fill="#5b6354"/></g>
+<text x="100" y="252" text-anchor="end" font-size="16" fill="#5b6354">不能</text>
+<text x="290" y="252" text-anchor="start" font-size="16" fill="#5b6354">能</text>
+<rect x="10" y="268" width="178" height="100" rx="12" fill="#eef3ec" stroke="#c9cdbf" stroke-width="1.5"/>
+<text x="99.0" y="297" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">照原結果</text>
+<text x="99.0" y="322" text-anchor="middle" font-size="16" fill="#5b6354">老樣子、詢問、</text>
+<text x="99.0" y="345" text-anchor="middle" font-size="16" fill="#5b6354">一般訂單…</text>
+<rect x="204" y="268" width="174" height="100" rx="12" fill="#2d5139" stroke="#2d5139" stroke-width="1.5"/>
+<text x="291.0" y="297" text-anchor="middle" font-size="19" fill="#ffffff" font-weight="700">查學習表</text>
+<text x="291.0" y="322" text-anchor="middle" font-size="16" fill="#e4ece0">學過：改成訂單</text>
+<text x="291.0" y="345" text-anchor="middle" font-size="16" fill="#e4ece0">沒有：照原結果</text>
+<polyline points="99,368 99,386 262,386" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="291,368 291,386 262,386" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/>
+<g><polyline points="262,386 262,406" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="262,406 257,397 267,397" fill="#5b6354"/></g>
+<rect x="148" y="408" width="230" height="74" rx="12" fill="#ffffff" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="263.0" y="437" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">看板顯示原文</text>
+<text x="263.0" y="462" text-anchor="middle" font-size="16" fill="#5b6354">店員按 OK 或拒絕</text>
+<rect x="10" y="408" width="126" height="74" rx="12" fill="#ffffff" stroke="#5b6354" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="73.0" y="437" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">群組打字</text>
+<text x="73.0" y="462" text-anchor="middle" font-size="16" fill="#5b6354">還沒驗證</text>
+<g><polyline points="262,484 262,514" fill="none" stroke="#5b6354" stroke-width="2" stroke-linejoin="round"/><polygon points="262,514 257,505 267,505" fill="#5b6354"/></g>
+<text x="254" y="504" text-anchor="end" font-size="16" fill="#5b6354">記一筆</text>
+<g><polyline points="73,484 73,514" fill="none" stroke="#5b6354" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/><polygon points="73,514 68,505 78,505" fill="#5b6354"/></g>
+<rect x="10" y="516" width="340" height="72" rx="12" fill="#f8efd9" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="180.0" y="545" text-anchor="middle" font-size="19" fill="#232a20" font-weight="700">學習表</text>
+<text x="180.0" y="570" text-anchor="middle" font-size="16" fill="#5b6354">同一句 3 次、3 天才升級</text>
+<g><polyline points="352,552 390,552 390,318 380,318" fill="none" stroke="#3f6b4f" stroke-width="2" stroke-linejoin="round"/><polygon points="380,318 389,313 389,323" fill="#3f6b4f"/></g>
+</svg>

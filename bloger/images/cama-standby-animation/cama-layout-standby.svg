@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="572" viewBox="0 0 940 572" font-family="'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif">
+<defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#5b6354"/></marker><marker id="aV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#3f6b4f"/></marker><marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#b98a3e"/></marker></defs>
+<rect x="1" y="1" width="938" height="570" rx="20" fill="#faf9f3" stroke="#e7e3d5" stroke-width="1"/>
+<text x="470" y="36" text-anchor="middle" fill="#2d5139" font-size="18" font-weight="bold">設計圖(1/3):待機錶面的版面規格</text>
+<circle cx="303" cy="303" r="233" fill="#1e2128" stroke="#4a4e5e" stroke-width="3"/>
+<path d="M304.88 87.01 A216 216 0 0 1 323.70 87.99" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M327.45 88.39 A216 216 0 0 1 346.06 91.34" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M349.75 92.12 A216 216 0 0 1 367.95 97.00" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M371.54 98.16 A216 216 0 0 1 389.13 104.92" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M392.57 106.45 A216 216 0 0 1 409.36 115.00" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M412.63 116.89 A216 216 0 0 1 428.43 127.15" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M431.48 129.37 A216 216 0 0 1 446.13 141.23" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M448.93 143.75 A216 216 0 0 1 462.25 157.07" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M464.77 159.87 A216 216 0 0 1 476.63 174.52" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M478.85 177.57 A216 216 0 0 1 489.11 193.37" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M491.00 196.64 A216 216 0 0 1 499.55 213.43" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M501.08 216.87 A216 216 0 0 1 507.84 234.46" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M509.00 238.05 A216 216 0 0 1 513.88 256.25" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M514.66 259.94 A216 216 0 0 1 517.61 278.55" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M518.01 282.30 A216 216 0 0 1 518.99 301.12" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M518.99 304.88 A216 216 0 0 1 518.01 323.70" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M517.61 327.45 A216 216 0 0 1 514.66 346.06" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M513.88 349.75 A216 216 0 0 1 509.00 367.95" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M507.84 371.54 A216 216 0 0 1 501.08 389.13" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M499.55 392.57 A216 216 0 0 1 491.00 409.36" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M489.11 412.63 A216 216 0 0 1 478.85 428.43" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M476.63 431.48 A216 216 0 0 1 464.77 446.13" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M462.25 448.93 A216 216 0 0 1 448.93 462.25" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M446.13 464.77 A216 216 0 0 1 431.48 476.63" fill="none" stroke="#e6b93c" stroke-width="10"/>
+<path d="M428.43 478.85 A216 216 0 0 1 412.63 489.11" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M409.36 491.00 A216 216 0 0 1 392.57 499.55" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M389.13 501.08 A216 216 0 0 1 371.54 507.84" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M367.95 509.00 A216 216 0 0 1 349.75 513.88" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M346.06 514.66 A216 216 0 0 1 327.45 517.61" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M323.70 518.01 A216 216 0 0 1 304.88 518.99" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M301.12 518.99 A216 216 0 0 1 282.30 518.01" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M278.55 517.61 A216 216 0 0 1 259.94 514.66" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M256.25 513.88 A216 216 0 0 1 238.05 509.00" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M234.46 507.84 A216 216 0 0 1 216.87 501.08" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M213.43 499.55 A216 216 0 0 1 196.64 491.00" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M193.37 489.11 A216 216 0 0 1 177.57 478.85" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M174.52 476.63 A216 216 0 0 1 159.87 464.77" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M157.07 462.25 A216 216 0 0 1 143.75 448.93" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M141.23 446.13 A216 216 0 0 1 129.37 431.48" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M127.15 428.43 A216 216 0 0 1 116.89 412.63" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M115.00 409.36 A216 216 0 0 1 106.45 392.57" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M104.92 389.13 A216 216 0 0 1 98.16 371.54" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M97.00 367.95 A216 216 0 0 1 92.12 349.75" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M91.34 346.06 A216 216 0 0 1 88.39 327.45" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M87.99 323.70 A216 216 0 0 1 87.01 304.88" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M87.01 301.12 A216 216 0 0 1 87.99 282.30" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M88.39 278.55 A216 216 0 0 1 91.34 259.94" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M92.12 256.25 A216 216 0 0 1 97.00 238.05" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M98.16 234.46 A216 216 0 0 1 104.92 216.87" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M106.45 213.43 A216 216 0 0 1 115.00 196.64" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M116.89 193.37 A216 216 0 0 1 127.15 177.57" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M129.37 174.52 A216 216 0 0 1 141.23 159.87" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M143.75 157.07 A216 216 0 0 1 157.07 143.75" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M159.87 141.23 A216 216 0 0 1 174.52 129.37" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M177.57 127.15 A216 216 0 0 1 193.37 116.89" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M196.64 115.00 A216 216 0 0 1 213.43 106.45" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M216.87 104.92 A216 216 0 0 1 234.46 98.16" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M238.05 97.00 A216 216 0 0 1 256.25 92.12" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M259.94 91.34 A216 216 0 0 1 278.55 88.39" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<path d="M282.30 87.99 A216 216 0 0 1 301.12 87.01" fill="none" stroke="#3a3d4a" stroke-width="10"/>
+<circle cx="303" cy="303" r="203" fill="none" stroke="#b98a3e" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="213" y="154" width="180" height="30" fill="none" stroke="#8fd0a8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="303" y="175" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="bold">12月20日 週日</text>
+<rect x="141" y="194" width="324" height="120" fill="none" stroke="#8fd0a8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="303" y="292" text-anchor="middle" font-size="92" font-weight="900" font-family="Arial,sans-serif"><tspan fill="#fff">12</tspan><tspan fill="#777">:</tspan><tspan fill="#e6b93c">34</tspan></text>
+<rect x="173" y="360" width="260" height="90" fill="none" stroke="#8fb7e8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<rect x="263" y="360" width="80" height="80" fill="#c76a2b" fill-opacity=".25" stroke="#e08a4a" stroke-width="1.2"/>
+<text x="303" y="396" text-anchor="middle" fill="#f2b27c" font-size="12" font-weight="bold">吉祥物</text>
+<text x="303" y="410" text-anchor="middle" fill="#f2b27c" font-size="10" font-weight="normal">64×64 ×1.25</text>
+<line x1="173" y1="437.5" x2="433" y2="437.5" stroke="#9aa0b8" stroke-width="2"/>
+<circle cx="455.735" cy="150.265" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="455.735" y="154.265" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">1</text>
+<circle cx="159.457" cy="159.457" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="159.457" y="163.457" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">2</text>
+<circle cx="201" cy="169" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="201" y="173" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">3</text>
+<circle cx="465" cy="314" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="465" y="318" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">4</text>
+<circle cx="173" cy="360" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="173" y="364" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">5</text>
+<circle cx="443" cy="437.5" r="9.5" fill="#b98a3e" stroke="#ffffff" stroke-width="1.5"/><text x="443" y="441.5" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">6</text>
+<line x1="54" y1="70" x2="54" y2="536" stroke="#5b6354" stroke-width="1"/>
+<line x1="49" y1="154" x2="59" y2="154" stroke="#5b6354" stroke-width="1.2"/>
+<text x="45" y="158" text-anchor="end" fill="#5b6354" font-size="11" font-weight="normal" font-family="Consolas,'Courier New',monospace">84</text>
+<line x1="59" y1="154" x2="66" y2="154" stroke="#b98a3e" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="49" y1="194" x2="59" y2="194" stroke="#5b6354" stroke-width="1.2"/>
+<text x="45" y="198" text-anchor="end" fill="#5b6354" font-size="11" font-weight="normal" font-family="Consolas,'Courier New',monospace">124</text>
+<line x1="59" y1="194" x2="66" y2="194" stroke="#b98a3e" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="49" y1="360" x2="59" y2="360" stroke="#5b6354" stroke-width="1.2"/>
+<text x="45" y="364" text-anchor="end" fill="#5b6354" font-size="11" font-weight="normal" font-family="Consolas,'Courier New',monospace">290</text>
+<line x1="59" y1="360" x2="66" y2="360" stroke="#b98a3e" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="49" y1="438" x2="59" y2="438" stroke="#5b6354" stroke-width="1.2"/>
+<text x="45" y="442" text-anchor="end" fill="#5b6354" font-size="11" font-weight="normal" font-family="Consolas,'Courier New',monospace">368</text>
+<line x1="59" y1="438" x2="66" y2="438" stroke="#b98a3e" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="600" cy="96" r="9.5" fill="#b98a3e"/><text x="600" y="100" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">1</text>
+<text x="620" y="96" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">圓環</text>
+<text x="620" y="114" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">60 段、半徑 216、線寬 10、段間隔 1°</text>
+<text x="620" y="130" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">亮到幾格 = 現在第幾秒</text>
+<circle cx="600" cy="164" r="9.5" fill="#b98a3e"/><text x="600" y="168" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">2</text>
+<text x="620" y="164" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">安全縫(金色點線)</text>
+<text x="620" y="182" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">圓環內緣(半徑 211)再縮 8</text>
+<text x="620" y="198" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">東西不准越過</text>
+<circle cx="600" cy="232" r="9.5" fill="#b98a3e"/><text x="600" y="236" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">3</text>
+<text x="620" y="232" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">日期</text>
+<text x="620" y="250" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">top 84、寬 180、字級 20</text>
+<circle cx="600" cy="300" r="9.5" fill="#b98a3e"/><text x="600" y="304" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">4</text>
+<text x="620" y="300" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">時間</text>
+<text x="620" y="318" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">top 124、字級 120、24 小時制</text>
+<text x="620" y="334" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">時白分黃,中間冒號每秒閃一次</text>
+<circle cx="600" cy="368" r="9.5" fill="#b98a3e"/><text x="600" y="372" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">5</text>
+<text x="620" y="368" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">吉祥物舞台</text>
+<text x="620" y="386" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">top 290、高 90、left 103、寬 260</text>
+<text x="620" y="402" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">每格 64×64,放大 1.25 倍</text>
+<circle cx="600" cy="436" r="9.5" fill="#b98a3e"/><text x="600" y="440" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">6</text>
+<text x="620" y="436" text-anchor="start" fill="#232a20" font-size="14" font-weight="bold">地平線</text>
+<text x="620" y="454" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">290 + 62 × 1.25 = 367.5</text>
+<text x="620" y="470" text-anchor="start" fill="#5b6354" font-size="12.5" font-weight="normal">腳底踩的線,寬同舞台 260</text>
+<text x="590" y="530" text-anchor="start" fill="#5b6354" font-size="11.5" font-weight="normal">座標都是設計座標(466×466);y 刻度在圓的左邊;字與吉祥物為示意。</text>
+</svg>

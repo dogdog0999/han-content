@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="660" viewBox="0 0 1260 660" font-family="'Microsoft JhengHei','Noto Sans TC',system-ui,sans-serif">
+<defs><marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#5b6354"/></marker><marker id="aV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#3f6b4f"/></marker><marker id="aD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 Z" fill="#b98a3e"/></marker></defs>
+<rect x="1" y="1" width="1258" height="658" rx="20" fill="#faf9f3" stroke="#e7e3d5" stroke-width="1"/>
+<text x="630" y="36" text-anchor="middle" fill="#2d5139" font-size="18" font-weight="bold">心智圖:cama 的待機動畫</text>
+<path d="M545 330 C 522.5 330, 522.5 120, 500 120" fill="none" stroke="#3f6b4f" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M380 120 C 363.0 120, 363.0 63.0, 346 63.0" fill="none" stroke="#3f6b4f" stroke-width="2" opacity=".55"/>
+<rect x="121" y="47" width="225" height="32" rx="16" fill="#3f6b4f" fill-opacity=".13"/>
+<text x="233.5" y="68.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">日期、時間、吉祥物、秒數圈</text>
+<path d="M380 120 C 363.0 120, 363.0 101.0, 346 101.0" fill="none" stroke="#3f6b4f" stroke-width="2" opacity=".55"/>
+<rect x="175.6" y="85" width="170.4" height="32" rx="16" fill="#3f6b4f" fill-opacity=".13"/>
+<text x="260.8" y="106.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">發呆 → 動作 → 發呆</text>
+<path d="M380 120 C 363.0 120, 363.0 139.0, 346 139.0" fill="none" stroke="#3f6b4f" stroke-width="2" opacity=".55"/>
+<rect x="256" y="123" width="90" height="32" rx="16" fill="#3f6b4f" fill-opacity=".13"/>
+<text x="301" y="144.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">整點揮手</text>
+<path d="M380 120 C 363.0 120, 363.0 177.0, 346 177.0" fill="none" stroke="#3f6b4f" stroke-width="2" opacity=".55"/>
+<rect x="132.4" y="161" width="213.6" height="32" rx="16" fill="#3f6b4f" fill-opacity=".13"/>
+<text x="239.2" y="182.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">30 秒沒人碰變暗,夜間睡覺</text>
+<rect x="380" y="94" width="120" height="52" rx="26" fill="#3f6b4f" stroke="#3f6b4f" stroke-width="1.5"/>
+<text x="440" y="127" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">待機錶面</text>
+<path d="M545 330 C 522.5 330, 522.5 330, 500 330" fill="none" stroke="#4a7c8a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M380 330 C 363.0 330, 363.0 273.0, 346 273.0" fill="none" stroke="#4a7c8a" stroke-width="2" opacity=".55"/>
+<rect x="170.2" y="257" width="175.8" height="32" rx="16" fill="#4a7c8a" fill-opacity=".13"/>
+<text x="258.1" y="278.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">品牌字 CAMA COFFEE</text>
+<path d="M380 330 C 363.0 330, 363.0 311.0, 346 311.0" fill="none" stroke="#4a7c8a" stroke-width="2" opacity=".55"/>
+<rect x="185.8" y="295" width="160.2" height="32" rx="16" fill="#4a7c8a" fill-opacity=".13"/>
+<text x="265.9" y="316.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">19 個動作隨機輪替</text>
+<path d="M380 330 C 363.0 330, 363.0 349.0, 346 349.0" fill="none" stroke="#4a7c8a" stroke-width="2" opacity=".55"/>
+<rect x="170.8" y="333" width="175.2" height="32" rx="16" fill="#4a7c8a" fill-opacity=".13"/>
+<text x="258.4" y="354.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">圓環填滿 = 載入進度</text>
+<path d="M380 330 C 363.0 330, 363.0 387.0, 346 387.0" fill="none" stroke="#4a7c8a" stroke-width="2" opacity=".55"/>
+<rect x="157.6" y="371" width="188.4" height="32" rx="16" fill="#4a7c8a" fill-opacity=".13"/>
+<text x="251.8" y="392.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">載完揮手,淡入待機錶面</text>
+<rect x="380" y="304" width="120" height="52" rx="26" fill="#4a7c8a" stroke="#4a7c8a" stroke-width="1.5"/>
+<text x="440" y="337" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">載入畫面</text>
+<path d="M545 330 C 522.5 330, 522.5 540, 500 540" fill="none" stroke="#a0623a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M380 540 C 363.0 540, 363.0 502.0, 346 502.0" fill="none" stroke="#a0623a" stroke-width="2" opacity=".55"/>
+<rect x="202.6" y="486" width="143.4" height="32" rx="16" fill="#a0623a" fill-opacity=".13"/>
+<text x="274.3" y="507.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">紅貓熊,自己設計</text>
+<path d="M380 540 C 363.0 540, 363.0 540.0, 346 540.0" fill="none" stroke="#a0623a" stroke-width="2" opacity=".55"/>
+<rect x="205.6" y="524" width="140.4" height="32" rx="16" fill="#a0623a" fill-opacity=".13"/>
+<text x="275.8" y="545.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">64×64 的像素圖</text>
+<path d="M380 540 C 363.0 540, 363.0 578.0, 346 578.0" fill="none" stroke="#a0623a" stroke-width="2" opacity=".55"/>
+<rect x="105.4" y="562" width="240.6" height="32" rx="16" fill="#a0623a" fill-opacity=".13"/>
+<text x="225.7" y="583.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">待機放大 1.25 倍、載入 3 倍</text>
+<rect x="380" y="514" width="120" height="52" rx="26" fill="#a0623a" stroke="#a0623a" stroke-width="1.5"/>
+<text x="440" y="547" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">吉祥物</text>
+<path d="M715 330 C 737.5 330, 737.5 120, 760 120" fill="none" stroke="#b98a3e" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M880 120 C 897.0 120, 897.0 63.0, 914 63.0" fill="none" stroke="#b98a3e" stroke-width="2" opacity=".55"/>
+<rect x="914" y="47" width="143.4" height="32" rx="16" fill="#b98a3e" fill-opacity=".13"/>
+<text x="985.7" y="68.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">點空白處:走過去</text>
+<path d="M880 120 C 897.0 120, 897.0 101.0, 914 101.0" fill="none" stroke="#b98a3e" stroke-width="2" opacity=".55"/>
+<rect x="914" y="85" width="143.4" height="32" rx="16" fill="#b98a3e" fill-opacity=".13"/>
+<text x="985.7" y="106.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">點吉祥物:打招呼</text>
+<path d="M880 120 C 897.0 120, 897.0 139.0, 914 139.0" fill="none" stroke="#b98a3e" stroke-width="2" opacity=".55"/>
+<rect x="914" y="123" width="203.4" height="32" rx="16" fill="#b98a3e" fill-opacity=".13"/>
+<text x="1015.7" y="144.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">點日期時間、上滑:進頁籤</text>
+<path d="M880 120 C 897.0 120, 897.0 177.0, 914 177.0" fill="none" stroke="#b98a3e" stroke-width="2" opacity=".55"/>
+<rect x="914" y="161" width="173.4" height="32" rx="16" fill="#b98a3e" fill-opacity=".13"/>
+<text x="1000.7" y="182.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">碰變暗的螢幕:只喚醒</text>
+<rect x="760" y="94" width="120" height="52" rx="26" fill="#b98a3e" stroke="#b98a3e" stroke-width="1.5"/>
+<text x="820" y="127" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">手勢</text>
+<path d="M715 330 C 737.5 330, 737.5 330, 760 330" fill="none" stroke="#8a5a7a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M880 330 C 897.0 330, 897.0 273.0, 914 273.0" fill="none" stroke="#8a5a7a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="257" width="202.2" height="32" rx="16" fill="#8a5a7a" fill-opacity=".13"/>
+<text x="1015.1" y="278.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">圓環 60 段、安全縫 8px</text>
+<path d="M880 330 C 897.0 330, 897.0 311.0, 914 311.0" fill="none" stroke="#8a5a7a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="295" width="153.6" height="32" rx="16" fill="#8a5a7a" fill-opacity=".13"/>
+<text x="990.8" y="316.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">上下左右至少 8px</text>
+<path d="M880 330 C 897.0 330, 897.0 349.0, 914 349.0" fill="none" stroke="#8a5a7a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="333" width="222" height="32" rx="16" fill="#8a5a7a" fill-opacity=".13"/>
+<text x="1025" y="354.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">吉祥物頭頂離時間至少 20px</text>
+<path d="M880 330 C 897.0 330, 897.0 387.0, 914 387.0" fill="none" stroke="#8a5a7a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="371" width="188.4" height="32" rx="16" fill="#8a5a7a" fill-opacity=".13"/>
+<text x="1008.2" y="392.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">全部量過,沒有低於規定</text>
+<rect x="760" y="304" width="120" height="52" rx="26" fill="#8a5a7a" stroke="#8a5a7a" stroke-width="1.5"/>
+<text x="820" y="337" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">版面與間距</text>
+<path d="M715 330 C 737.5 330, 737.5 540, 760 540" fill="none" stroke="#6f7f3a" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M880 540 C 897.0 540, 897.0 502.0, 914 502.0" fill="none" stroke="#6f7f3a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="486" width="188.4" height="32" rx="16" fill="#6f7f3a" fill-opacity=".13"/>
+<text x="1008.2" y="507.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">按鈕驅動:按鈕驅動什麼</text>
+<path d="M880 540 C 897.0 540, 897.0 540.0, 914 540.0" fill="none" stroke="#6f7f3a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="524" width="188.4" height="32" rx="16" fill="#6f7f3a" fill-opacity=".13"/>
+<text x="1008.2" y="545.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">元件驅動:屬於哪個元件</text>
+<path d="M880 540 C 897.0 540, 897.0 578.0, 914 578.0" fill="none" stroke="#6f7f3a" stroke-width="2" opacity=".55"/>
+<rect x="914" y="562" width="173.4" height="32" rx="16" fill="#6f7f3a" fill-opacity=".13"/>
+<text x="1000.7" y="583.5" text-anchor="middle" fill="#232a20" font-size="15" font-weight="normal">間距標註:東西隔多遠</text>
+<rect x="760" y="514" width="120" height="52" rx="26" fill="#6f7f3a" stroke="#6f7f3a" stroke-width="1.5"/>
+<text x="820" y="547" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">三套截圖</text>
+<rect x="545" y="286" width="170" height="88" rx="24" fill="#3f6b4f" stroke="#2d5139" stroke-width="2.5"/>
+<text x="630" y="326" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="bold">cama</text>
+<text x="630" y="355" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold">待機動畫</text>
+</svg>

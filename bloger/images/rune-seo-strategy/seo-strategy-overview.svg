@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+  <rect width="960" height="540" rx="16" fill="#faf9f3"/>
+  <text x="40" y="44" font-size="17" font-weight="700" fill="#2f4f3a">盧恩符石網站的 SEO 策略：三層做法，一條白帽原則</text>
+  <rect x="40" y="68" width="280" height="56" rx="10" fill="#3f6b4f"/>
+  <text x="56" y="93" font-size="16" font-weight="700" fill="#ffffff">找得到</text>
+  <text x="56" y="113" font-size="12.5" fill="#dbe8df">搜尋引擎能走到每一頁</text>
+  <rect x="40" y="136" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="56" cy="154" r="3.5" fill="#3f6b4f"/>
+  <text x="70" y="159" font-size="13.5" fill="#2b2b2b">首頁（介紹）和 /app（占卜）分開</text>
+  <rect x="40" y="180" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="56" cy="198" r="3.5" fill="#3f6b4f"/>
+  <text x="70" y="203" font-size="13.5" fill="#2b2b2b">sitemap.xml(28 個網址)</text>
+  <rect x="40" y="224" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="56" cy="242" r="3.5" fill="#3f6b4f"/>
+  <text x="70" y="247" font-size="13.5" fill="#2b2b2b">robots.txt 指向 sitemap</text>
+  <rect x="40" y="268" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="56" cy="286" r="3.5" fill="#3f6b4f"/>
+  <text x="70" y="291" font-size="13.5" fill="#2b2b2b">乾淨網址 + canonical</text>
+  <rect x="40" y="312" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="56" cy="330" r="3.5" fill="#3f6b4f"/>
+  <text x="70" y="335" font-size="13.5" fill="#2b2b2b">圖鑑連結、符石頁互連、麵包屑</text>
+  <rect x="340" y="68" width="280" height="56" rx="10" fill="#3f6b4f"/>
+  <text x="356" y="93" font-size="16" font-weight="700" fill="#ffffff">看得懂</text>
+  <text x="356" y="113" font-size="12.5" fill="#dbe8df">每一頁在講什麼很明確</text>
+  <rect x="340" y="136" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="356" cy="154" r="3.5" fill="#3f6b4f"/>
+  <text x="370" y="159" font-size="13.5" fill="#2b2b2b">25 個符石頁:詞源、神話、正逆位</text>
+  <rect x="340" y="180" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="356" cy="198" r="3.5" fill="#3f6b4f"/>
+  <text x="370" y="203" font-size="13.5" fill="#2b2b2b">h2 結構:每個面向一個標題</text>
+  <rect x="340" y="224" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="356" cy="242" r="3.5" fill="#3f6b4f"/>
+  <text x="370" y="247" font-size="13.5" fill="#2b2b2b">JSON-LD:WebSite、FAQPage、Article…</text>
+  <rect x="340" y="268" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="356" cy="286" r="3.5" fill="#3f6b4f"/>
+  <text x="370" y="291" font-size="13.5" fill="#2b2b2b">每頁客製 description、OG、Twitter</text>
+  <rect x="340" y="312" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="356" cy="330" r="3.5" fill="#3f6b4f"/>
+  <text x="370" y="335" font-size="13.5" fill="#2b2b2b">中英切換、白話命名(X族)</text>
+  <rect x="640" y="68" width="280" height="56" rx="10" fill="#3f6b4f"/>
+  <text x="656" y="93" font-size="16" font-weight="700" fill="#ffffff">用起來順</text>
+  <text x="656" y="113" font-size="12.5" fill="#dbe8df">點進來之後的體驗(間接)</text>
+  <rect x="640" y="136" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="656" cy="154" r="3.5" fill="#3f6b4f"/>
+  <text x="670" y="159" font-size="13.5" fill="#2b2b2b">效能治理:基準線、長任務檢查</text>
+  <rect x="640" y="180" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="656" cy="198" r="3.5" fill="#3f6b4f"/>
+  <text x="670" y="203" font-size="13.5" fill="#2b2b2b">介紹頁、符石頁對齊 app 視覺</text>
+  <rect x="640" y="224" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="656" cy="242" r="3.5" fill="#3f6b4f"/>
+  <text x="670" y="247" font-size="13.5" fill="#2b2b2b">CSP 安全標頭</text>
+  <rect x="640" y="268" width="280" height="36" rx="8" fill="#ffffff" stroke="#d6d3bd" stroke-width="1.2"/>
+  <circle cx="656" cy="286" r="3.5" fill="#3f6b4f"/>
+  <text x="670" y="291" font-size="13.5" fill="#2b2b2b">一個動作只有一個入口</text>
+  <rect x="40" y="376" width="880" height="140" rx="12" fill="#f6ecd6" stroke="#b98a3e" stroke-width="2"/>
+  <text x="62" y="406" font-size="15" font-weight="700" fill="#6b4f17">白帽原則：三層都照這四條做</text>
+  <line x1="62" y1="424" x2="62" y2="492" stroke="#b98a3e" stroke-width="2"/>
+  <text x="74" y="448" font-size="13.5" fill="#2b2b2b">內容寫給人看,</text>
+  <text x="74" y="468" font-size="13.5" fill="#2b2b2b">不為搜尋引擎另寫一版</text>
+  <line x1="274" y1="424" x2="274" y2="492" stroke="#b98a3e" stroke-width="2"/>
+  <text x="286" y="448" font-size="13.5" fill="#2b2b2b">JSON-LD 只放頁面上</text>
+  <text x="286" y="468" font-size="13.5" fill="#2b2b2b">看得到的內容</text>
+  <line x1="486" y1="424" x2="486" y2="492" stroke="#b98a3e" stroke-width="2"/>
+  <text x="498" y="448" font-size="13.5" fill="#2b2b2b">引用標出處,盧恩詩</text>
+  <text x="498" y="468" font-size="13.5" fill="#2b2b2b">註明公共領域文獻</text>
+  <line x1="698" y1="424" x2="698" y2="492" stroke="#b98a3e" stroke-width="2"/>
+  <text x="710" y="448" font-size="13.5" fill="#2b2b2b">不買連結、不堆關鍵字、</text>
+  <text x="710" y="468" font-size="13.5" fill="#2b2b2b">不藏文字</text>
+</svg>

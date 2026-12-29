@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="'Microsoft JhengHei','Noto Sans TC','PingFang TC',sans-serif">
+<rect width="760" height="270" rx="14" fill="#faf9f3"/>
+<text x="40" y="44" font-size="19" font-weight="700" fill="#2b2b26">全圖色盤（16 色塊分群）</text>
+<text x="720" y="44" font-size="15" text-anchor="end" fill="#6b6b60">Xmas.jpg · 色塊占整張圖的比例</text>
+<rect x="40.0" y="78" width="100.6" height="64" fill="#4f0e0f"/>
+<rect x="140.6" y="78" width="85.7" height="64" fill="#380405"/>
+<rect x="226.3" y="78" width="80.9" height="64" fill="#68191a"/>
+<rect x="307.2" y="78" width="59.8" height="64" fill="#882525"/>
+<rect x="367.1" y="78" width="45.6" height="64" fill="#b12a2b"/>
+<rect x="412.6" y="78" width="36.7" height="64" fill="#e03532"/>
+<rect x="449.4" y="78" width="42.8" height="64" fill="#d46d31"/>
+<rect x="492.2" y="78" width="40.1" height="64" fill="#dfa884"/>
+<rect x="532.3" y="78" width="36.7" height="64" fill="#f09332"/>
+<rect x="569.0" y="78" width="31.3" height="64" fill="#f0d3a8"/>
+<rect x="600.3" y="78" width="26.5" height="64" fill="#bd8a5f"/>
+<rect x="626.8" y="78" width="23.8" height="64" fill="#94623e"/>
+<rect x="650.6" y="78" width="19.7" height="64" fill="#edd050"/>
+<rect x="670.4" y="78" width="19.0" height="64" fill="#1c2410"/>
+<rect x="689.4" y="78" width="16.3" height="64" fill="#574d2b"/>
+<rect x="705.7" y="78" width="14.3" height="64" fill="#faf4ed"/>
+<path d="M41.0 152 v8 H448.4 v-8" fill="none" stroke="#8a8a7c" stroke-width="2.5"/>
+<path d="M450.4 152 v8 H669.4 v-8" fill="none" stroke="#8a8a7c" stroke-width="2.5"/>
+<path d="M671.4 152 v8 H719.0 v-8" fill="none" stroke="#3f6b4f" stroke-width="2.5"/>
+<text x="245" y="188" font-size="17" font-weight="700" text-anchor="middle" fill="#2b2b26">− 背景紅系 60.2%</text>
+<text x="455" y="188" font-size="17" font-weight="700" text-anchor="start" fill="#2b2b26">− 杯子橘黃 32.5%</text>
+<text x="720" y="188" font-size="17" font-weight="700" text-anchor="end" fill="#3f6b4f">= 剩下 7.3%</text>
+<text x="40" y="226" font-size="15" fill="#6b6b60">剩下的三個色塊：</text>
+<rect x="190" y="210" width="22" height="22" rx="3" fill="#1c2410" stroke="#bdb9a8" stroke-width="1"/>
+<text x="220" y="226" font-size="15" fill="#2b2b26">深橄欖綠　2.8%</text>
+<rect x="365" y="210" width="22" height="22" rx="3" fill="#574d2b" stroke="#bdb9a8" stroke-width="1"/>
+<text x="395" y="226" font-size="15" fill="#2b2b26">暗軍綠　2.4%</text>
+<rect x="540" y="210" width="22" height="22" rx="3" fill="#faf4ed" stroke="#bdb9a8" stroke-width="1"/>
+<text x="570" y="226" font-size="15" fill="#2b2b26">奶白　2.1%</text>
+<text x="40" y="256" font-size="15" fill="#b98a3e">緞帶要靠「已知的背景與杯子」排掉之後才會浮出來，它自己占的比例很小。</text>
+</svg>

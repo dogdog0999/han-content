@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 478" width="600" height="598" role="img" aria-label="和 AI 討論畫面的三層，由意義、組合到細節依序定下來" data-duration="15" data-starts="0,4,8" data-rests="3.4,7.4,14.4" data-labels="① 意義|② 組合|③ 細節" data-max-width="600">
+<style>
+.vf-s0-4-0{opacity:0}
+.vf-s0-8-0{opacity:0}
+.vf-s4-8-0{opacity:0}
+@keyframes vf-s4-14_7-1{0%,26.67%{opacity:0}28.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s8-14_7-1{0%,53.33%{opacity:0}55.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s0-4-0{0%{opacity:0}2%,26.67%{opacity:1}28.67%,100%{opacity:0}}
+@keyframes vf-s0-8-0{0%{opacity:0}2%,53.33%{opacity:1}55.33%,100%{opacity:0}}
+@keyframes vf-s0_5-14_7-1{0%,3.33%{opacity:0}5.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s0_9-14_7-1{0%,6%{opacity:0}8%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s1_3-14_7-1{0%,8.67%{opacity:0}10.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s1_9-14_7-1{0%,12.67%{opacity:0}14.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s2_6-14_7-1{0%,17.33%{opacity:0}19.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s4_4-14_7-1{0%,29.33%{opacity:0}31.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s5-14_7-1{0%,33.33%{opacity:0}35.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s6_4-14_7-1{0%,42.67%{opacity:0}44.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s8_4-14_7-1{0%,56%{opacity:0}58%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s8_8-14_7-1{0%,58.67%{opacity:0}60.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s10-14_7-1{0%,66.67%{opacity:0}68.67%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s11_4-14_7-1{0%,76%{opacity:0}78%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s12_2-14_7-1{0%,81.33%{opacity:0}83.33%,98%{opacity:1}100%,100%{opacity:0}}
+@keyframes vf-s4-8-0{0%,26.67%{opacity:0}28.67%,53.33%{opacity:1}55.33%,100%{opacity:0}}
+@media (prefers-reduced-motion: no-preference){.vf-s4-14_7-1{animation:vf-s4-14_7-1 15s linear infinite}.vf-s8-14_7-1{animation:vf-s8-14_7-1 15s linear infinite}.vf-s0-4-0{animation:vf-s0-4-0 15s linear infinite}.vf-s0-8-0{animation:vf-s0-8-0 15s linear infinite}.vf-s0_5-14_7-1{animation:vf-s0_5-14_7-1 15s linear infinite}.vf-s0_9-14_7-1{animation:vf-s0_9-14_7-1 15s linear infinite}.vf-s1_3-14_7-1{animation:vf-s1_3-14_7-1 15s linear infinite}.vf-s1_9-14_7-1{animation:vf-s1_9-14_7-1 15s linear infinite}.vf-s2_6-14_7-1{animation:vf-s2_6-14_7-1 15s linear infinite}.vf-s4_4-14_7-1{animation:vf-s4_4-14_7-1 15s linear infinite}.vf-s5-14_7-1{animation:vf-s5-14_7-1 15s linear infinite}.vf-s6_4-14_7-1{animation:vf-s6_4-14_7-1 15s linear infinite}.vf-s8_4-14_7-1{animation:vf-s8_4-14_7-1 15s linear infinite}.vf-s8_8-14_7-1{animation:vf-s8_8-14_7-1 15s linear infinite}.vf-s10-14_7-1{animation:vf-s10-14_7-1 15s linear infinite}.vf-s11_4-14_7-1{animation:vf-s11_4-14_7-1 15s linear infinite}.vf-s12_2-14_7-1{animation:vf-s12_2-14_7-1 15s linear infinite}.vf-s4-8-0{animation:vf-s4-8-0 15s linear infinite}}
+svg.vf-live .vf-s4-14_7-1{animation:vf-s4-14_7-1 15s linear infinite}svg.vf-live .vf-s8-14_7-1{animation:vf-s8-14_7-1 15s linear infinite}svg.vf-live .vf-s0-4-0{animation:vf-s0-4-0 15s linear infinite}svg.vf-live .vf-s0-8-0{animation:vf-s0-8-0 15s linear infinite}svg.vf-live .vf-s0_5-14_7-1{animation:vf-s0_5-14_7-1 15s linear infinite}svg.vf-live .vf-s0_9-14_7-1{animation:vf-s0_9-14_7-1 15s linear infinite}svg.vf-live .vf-s1_3-14_7-1{animation:vf-s1_3-14_7-1 15s linear infinite}svg.vf-live .vf-s1_9-14_7-1{animation:vf-s1_9-14_7-1 15s linear infinite}svg.vf-live .vf-s2_6-14_7-1{animation:vf-s2_6-14_7-1 15s linear infinite}svg.vf-live .vf-s4_4-14_7-1{animation:vf-s4_4-14_7-1 15s linear infinite}svg.vf-live .vf-s5-14_7-1{animation:vf-s5-14_7-1 15s linear infinite}svg.vf-live .vf-s6_4-14_7-1{animation:vf-s6_4-14_7-1 15s linear infinite}svg.vf-live .vf-s8_4-14_7-1{animation:vf-s8_4-14_7-1 15s linear infinite}svg.vf-live .vf-s8_8-14_7-1{animation:vf-s8_8-14_7-1 15s linear infinite}svg.vf-live .vf-s10-14_7-1{animation:vf-s10-14_7-1 15s linear infinite}svg.vf-live .vf-s11_4-14_7-1{animation:vf-s11_4-14_7-1 15s linear infinite}svg.vf-live .vf-s12_2-14_7-1{animation:vf-s12_2-14_7-1 15s linear infinite}svg.vf-live .vf-s4-8-0{animation:vf-s4-8-0 15s linear infinite}
+</style>
+<rect width="480" height="478" rx="14" fill="#faf9f3"/>
+<g font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<rect x="8" y="8" width="464" height="126" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="24" y="36" font-size="18" fill="#24301f" text-anchor="start" font-weight="700">1　意義</text>
+<rect x="8" y="146" width="464" height="172" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="24" y="174" font-size="18" fill="#24301f" text-anchor="start" font-weight="700">2　組合</text>
+<rect x="8" y="330" width="464" height="100" fill="#f1f0e6" rx="8" stroke="#cfccbb"/>
+<text x="24" y="358" font-size="18" fill="#24301f" text-anchor="start" font-weight="700">3　細節</text>
+<g class="vf-s4-14_7-1"><text x="456" y="36" font-size="15" fill="#3f6b4f" text-anchor="end" font-weight="700">✓ 定了</text></g>
+<g class="vf-s8-14_7-1"><text x="456" y="174" font-size="15" fill="#3f6b4f" text-anchor="end" font-weight="700">✓ 定了</text></g>
+<g class="vf-s0-4-0"><text x="240" y="242" font-size="17" fill="#55604f" text-anchor="middle">還不談</text></g>
+<g class="vf-s0-8-0"><text x="240" y="394" font-size="17" fill="#55604f" text-anchor="middle">還不談</text></g>
+<g class="vf-s0_5-14_7-1"><rect x="24" y="50" width="210" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="129" y="70" font-size="15" fill="#24301f" text-anchor="middle">主：接續上次的冒險</text></g>
+<g class="vf-s0_9-14_7-1"><rect x="242" y="50" width="100" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="292" y="70" font-size="15" fill="#24301f" text-anchor="middle">次：新故事</text></g>
+<g class="vf-s1_3-14_7-1"><rect x="350" y="50" width="106" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="403" y="70" font-size="15" fill="#24301f" text-anchor="middle">次：正在播放</text></g>
+<g class="vf-s1_9-14_7-1"><rect x="24" y="92" width="210" height="30" fill="none" rx="6" stroke="#b98a3e" stroke-dasharray="5 4"/><text x="129" y="112" font-size="15" fill="#55604f" text-anchor="middle">上次讀到哪裡</text></g>
+<g class="vf-s2_6-14_7-1"><text x="244" y="112" font-size="15" fill="#8a6222" text-anchor="start" font-weight="700">和主資訊重複，併掉</text><path d="M72 107 H186" stroke="#b98a3e" stroke-width="1.6"/></g>
+<g class="vf-s4_4-14_7-1"><text x="134" y="200" font-size="15" fill="#55604f" text-anchor="middle">組法 A</text><rect x="44" y="208" width="180" height="100" fill="#faf9f3" rx="8" stroke="#cfccbb"/><rect x="54" y="212" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="134" y="232" font-size="14" fill="#24301f" text-anchor="middle">ContinueCard</text><rect x="54" y="244" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="134" y="264" font-size="14" fill="#24301f" text-anchor="middle">StoryCard</text><rect x="54" y="276" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="134" y="296" font-size="14" fill="#24301f" text-anchor="middle">MiniPlayer</text></g>
+<g class="vf-s5-14_7-1"><text x="346" y="200" font-size="15" fill="#55604f" text-anchor="middle">組法 B</text><rect x="256" y="208" width="180" height="100" fill="#faf9f3" rx="8" stroke="#cfccbb"/><rect x="266" y="212" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="346" y="232" font-size="14" fill="#24301f" text-anchor="middle">ContinueCard</text><rect x="266" y="244" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="346" y="264" font-size="14" fill="#24301f" text-anchor="middle">Filter</text><rect x="266" y="276" width="160" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="346" y="296" font-size="14" fill="#24301f" text-anchor="middle">StoryCard</text></g>
+<g class="vf-s6_4-14_7-1"><rect x="44" y="208" width="180" height="100" fill="none" rx="8" stroke="#3f6b4f" stroke-width="3"/><text x="196" y="200" font-size="15" fill="#3f6b4f" text-anchor="start" font-weight="700">選這個</text></g>
+<g class="vf-s8_4-14_7-1"><rect x="24" y="376" width="112" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="80" y="396" font-size="15" fill="#24301f" text-anchor="middle">spacing-md</text></g>
+<g class="vf-s8_8-14_7-1"><rect x="146" y="376" width="112" height="30" fill="#dbe4d8" rx="6" stroke="#3f6b4f" /><text x="202" y="396" font-size="15" fill="#24301f" text-anchor="middle">spacing-lg</text></g>
+<g class="vf-s10-14_7-1"><rect x="24" y="376" width="112" height="30" fill="#3f6b4f" rx="6" stroke="#3f6b4f" /><text x="80" y="396" font-size="15" fill="#faf9f3" text-anchor="middle">spacing-md</text></g>
+<g class="vf-s11_4-14_7-1"><rect x="282" y="376" width="60" height="30" fill="none" rx="6" stroke="#b98a3e" stroke-dasharray="5 4"/><text x="312" y="396" font-size="15" fill="#55604f" text-anchor="middle">17px</text></g>
+<g class="vf-s12_2-14_7-1"><text x="352" y="396" font-size="15" fill="#8a6222" text-anchor="start" font-weight="700">停下來補規則</text></g>
+<g class="vf-s0-4-0"><text x="240" y="460" font-size="17" fill="#24301f" text-anchor="middle" font-weight="700">只談要傳達什麼，重複的併掉</text></g>
+<g class="vf-s4-8-0"><text x="240" y="460" font-size="17" fill="#24301f" text-anchor="middle" font-weight="700">用元件名排兩種組法，比取捨</text></g>
+<g class="vf-s8-14_7-1"><text x="240" y="460" font-size="17" fill="#24301f" text-anchor="middle" font-weight="700">間距從 token 挑，冒出裸數值就停</text></g>
+</g>
+</svg>
